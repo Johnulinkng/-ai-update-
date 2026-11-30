@@ -1,0 +1,77 @@
+{
+  "id": "gpt-6-2-sol",
+  "kind": "model-release",
+  "model": "GPT-6.2 Sol",
+  "family": "GPT-6",
+  "vendor": "OpenAI",
+  "eventDate": "2026-11-17",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-18",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入/输出",
+    "图像理解"
+  ],
+  "summary": "GPT-6.2 Sol 面向日常编程、写作和多步 Agent 工作，已进入 ChatGPT Work、Codex 与 API。它沿用 GPT-6.1 Sol 的 token 单价，官方报告任务质量和输出效率改善；对大量任务而言，值得检查的是整项工作费用与验收通过率。它支持文字和图像输入、文字输出，工具调用和子 Agent 分工走 Responses API。",
+  "changes": [
+    "新增 gpt-6.2-sol，支持 Responses 与 Chat Completions；工具调用需要 Responses API。",
+    "上下文窗口 1,050,000 token；最大输入 922,000、最大输出 128,000 token。",
+    "保持前代标准 token 单价，官方强调编程与多步工作的质量、效率改善。"
+  ],
+  "useCases": [
+    "日常软件开发与文稿工作",
+    "需要控制成本的工具协作和多 Agent 工作"
+  ],
+  "limits": [
+    "不直接支持音频或视频；生成图像需调用工具。",
+    "不支持微调；reasoning effort 不能设为 none。",
+    "超过 272K 输入 token 时，整次请求输入和缓存单价翻倍、输出乘 1.5；工具和加速层另计。",
+    "系统卡记录了遗漏任务阻碍等行为，Codex 新指令已降低相关发生率；模型能力仍需实际任务验收。",
+    "本轮未独立复现官方质量和任务成本评测，未见开放权重、自行部署许可或参数量披露。"
+  ],
+  "previousModel": "GPT-6.1 Sol",
+  "comparison": {
+    "capability": "官方报告其多步工作与写作改善；FrontierCode 2.0 中，max 档与 GPT-6.2 Astra 相差 0.5 分，任务费用约五分之一，这是该评测下的厂商报告。 另于 11 月 18 日核实：LiveBench Max 的 Coding／Long Agentic／Reasoning 为 83.7／63.6／90.6；AA Max 的代码库修改／终端任务／HLE-Diamond 为 44.4／60.1／64.0。不同题集分开阅读。",
+    "access": "ChatGPT Work、Codex 的 Plus、Pro、Enterprise、Edu 与 OpenAI API；企业具体启用和额度仍依计划及管理员设置。",
+    "cost": "标准每百万 token 输入 2 美元、缓存读取 0.10 美元、输出 10 美元，与 GPT-6.1 Sol 相同；输入和输出单价均为 GPT-6.2 Astra 四分之一，不能由此直接推断整项任务费用。",
+    "evidence": "2026-11-17 官方 API 更新日志与独立型号页；2026-11-18 核实。 同日实读 LiveBench 11 月 6 日版新增行、分类权重及 Max 配置；AA 同名 Max 原始评分记录。核实日不代表具体评测运行日。"
+  },
+  "sources": [
+    {
+      "title": "OpenAI API Changelog — Nov 17, 2026",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "date": "2026-11-17；官方日期未披露时区"
+    },
+    {
+      "title": "GPT-6.2 Sol 官方模型规格",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "date": "查阅于2026-11-18"
+    },
+    {
+      "title": "Introducing GPT-6.2 Astra and Sol",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "date": "2026-11-17；官方新闻索引日期"
+    },
+    {
+      "title": "GPT-6.2 System Card",
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "LiveBench 官方同名成绩",
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "date": "版本 2026-11-06；11-18 读取"
+    },
+    {
+      "title": "LiveBench Max 档元数据",
+      "url": "https://livebench.ai/static/js/main.cb056455.js",
+      "date": "2026-11-18 核实"
+    },
+    {
+      "title": "AA 同名 Max 型号页",
+      "url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+      "date": "2026-11-18 核实"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "gemini-omni-1-2-flash",
+  "model": "Gemini Omni 1.2 Flash",
+  "family": "Gemini Omni",
+  "vendor": "Google DeepMind",
+  "eventDate": "2026-11-05",
+  "eventType": "版本迭代",
+  "availability": "逐步开放",
+  "modalities": [
+    "文本/图像/短视频/音频参考输入",
+    "视频与音频输出"
+  ],
+  "summary": "Gemini Omni 1.2 Flash 把视频生成接成可多轮修改的制作流程，原生片段上限由上一版10秒延长到15秒，并强调人物与产品参考的一致性。你可以先做草稿，再逐轮改背景和细节，而不必全部重来。API与企业入口正式可用，应用端按订阅逐步开放；快速运动和复杂物理仍有限制，不能当准确模拟器。",
+  "changes": [
+    "原生片段由上一版最长10秒延长到15秒，支持多轮对话编辑。",
+    "强调人物、产品与参考素材的一致性，允许先低分辨率草拟，再放大选中的版本。"
+  ],
+  "useCases": [
+    "广告与产品短片草稿",
+    "保持角色一致的多轮改片",
+    "低成本试方案后输出高分辨率版本"
+  ],
+  "limits": [
+    "快速运动、复杂物理等仍有限制；不能当成准确物理模拟器。",
+    "1.2模型卡大量转引旧卡的训练与限制信息，未披露全新架构。",
+    "API与企业渠道为正式可用；Gemini应用向AI Ultra订阅者逐步开放，不能概括成所有账户已可用。"
+  ],
+  "previousModel": "Gemini Omni 1.1",
+  "comparison": {
+    "capability": "官方明确了最长原生时长10秒到15秒及编辑改善；除这些规格外，未提供可直接比较的数据来证明所有画质维度都提升。",
+    "access": "Gemini API与Gemini for business正式可用；应用端仍按订阅与 rollout 进度提供。",
+    "cost": "发布时官方称比Omni 1.1降价30%；需按生成规格、分辨率与当前渠道价核算。",
+    "evidence": "11月5日官方博客与模型卡；一致性改善为厂商说明，本轮未独立测评。"
+  },
+  "sources": [
+    {
+      "title": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "Gemini Omni 1.2 Flash Model Card",
+      "url": "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/",
+      "date": "2026-11-05"
+    }
+  ],
+  "kind": "model-release",
+  "checkedAt": "2026-11-06",
+  "dateBasis": "发布日"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "claude-haiku-5-5",
+  "model": "Claude Haiku 5.5",
+  "family": "Claude Haiku",
+  "vendor": "Anthropic",
+  "eventDate": "2026-10-07",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入/输出",
+    "图像理解"
+  ],
+  "summary": "Haiku 5.5 是面向高频、低延迟工作的轻量模型，适合摘要、分类、实时客服和编程助手的分工任务。这一代首次给 Haiku 加入可调思考力度，让开发者在速度、费用和解题能力之间选择；官方也给出相对 Haiku 4.5 的评测改善。它通过平台和云服务访问，并非开放权重，厂商的平均成本改善不能直接套用每个业务。",
+  "changes": [
+    "首次为Haiku系列加入可调思考力度，可在速度、费用与能力之间选择。",
+    "官方给出相对Haiku 4.5的知识工作、电脑操作和编程评测改善。"
+  ],
+  "useCases": [
+    "批量摘要与分类",
+    "实时客服、浏览器任务",
+    "编程任务中的资料检索与辅助子任务"
+  ],
+  "limits": [
+    "厂商评测与客户案例不等于所有业务都能复现；电脑操作表格含离线子集。",
+    "输入超过10万token采用另一档价格；平均成本降幅不能套用每次请求。"
+  ],
+  "previousModel": "Claude Haiku 4.5",
+  "comparison": {
+    "capability": "官方同表列出Haiku 4.5与5.5；示例Terminal-Bench 4.0由0.0%到39.2%。仅对该测试与配置成立。",
+    "access": "现可通过Claude Platform及AWS、Google Cloud、Azure等渠道访问；不是开放权重。",
+    "cost": "发布时官方估计平均运行成本比Haiku 4.5低约75%；价格随输入长度分档。",
+    "evidence": "官方发布文提供前代对照与评测说明链接；本轮未独立复测。"
+  },
+  "sources": [
+    {
+      "title": "Introducing Claude Haiku 5.5",
+      "url": "https://www.anthropic.com/claude-haiku-5-5",
+      "date": "2026-10-07"
+    }
+  ],
+  "kind": "model-release",
+  "checkedAt": "2026-11-06",
+  "dateBasis": "发布日"
+}

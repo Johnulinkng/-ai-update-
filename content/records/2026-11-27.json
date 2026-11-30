@@ -1,0 +1,449 @@
+{
+  "date": "2026-11-27",
+  "title": "AI 观察室日报｜机器人怎样从自己的失败里学会新动作",
+  "subtitle": "北京时间 2026 年 11 月 27 日。回看近一周的机器人 RSI、后训练、模型与推理工具。",
+  "tags": [
+    "机器人",
+    "递归自我改进",
+    "后训练",
+    "Agent",
+    "开放权重",
+    "推理工具"
+  ],
+  "summary": [
+    "RoboEvo² 让机器人在失败后先用外部技能补救，再把成功动作写回控制模型。作者在一个仿真基准上跑了八轮，独立运行成功率从 11.0% 升至 84.1%。",
+    "CARE-OPD 从长任务记录里挑关键决策反复学习。作者在同硬件的对照中报告训练用时少 45%，仍需外部教师与任务环境。",
+    "新增 5 条已核实模型档案。llama.cpp 发布 1.1.0 正式版，LiveBench 仍使用 11 月 6 日数据。"
+  ],
+  "sections": [
+    {
+      "id": "research",
+      "title": "从失败记录到更好的下一轮",
+      "kicker": "RESEARCH",
+      "items": [
+        {
+          "title": "RoboEvo² 让机器人先用技能补救，再把成功动作学回模型",
+          "label": "11 月 26 日首投（北京时间） · 作者实验／预印本",
+          "body": "RoboEvo² 遇到机器人失败时，让编程 Agent 调整动作流程，把通过验收的补救过程写进技能库，再用这些示范训练控制模型。训练后的控制模型继续尝试，剩下的失败决定下一轮先补什么。作者在 LIBERO-PRO 仿真中跑了八轮，控制模型独立运行的成功率从 11.0% 升到 84.1%。",
+          "meaning": "把模型外的技能和模型参数放进相互反馈的循环，可检验哪些临时补救能变成控制模型自己的本领。",
+          "limit": "实验从已用人工示范训练的模型出发，迭代没有新增人工示范。它依赖现成感知工具、基础动作和任务是否成功的判定。论文仍缺力控接触等技能，作者代码仓列有部分待发布运行时路径。",
+          "sources": [
+            {
+              "title": "Liu 等 · RoboEvo² 原论文、图 3 和附录 H",
+              "url": "https://arxiv.org/html/2611.34675v1",
+              "date": "2026-11-26 00:39 北京时间首投"
+            },
+            {
+              "title": "RoboEvo² 作者代码仓及运行依赖",
+              "url": "https://github.com/kaiknower/RoboEvo2",
+              "date": "2026-11-27 实读"
+            }
+          ]
+        },
+        {
+          "title": "CARE-OPD 从长任务旧记录里挑关键步骤给模型练习",
+          "label": "11 月 26 日首投（北京时间） · 作者实验／预印本",
+          "body": "CARE-OPD 先保留小模型自己做出决定的部分过程，让大模型续做，再按最终结果挑影响大的步骤反复蒸馏。在作者的 SWE-bench Verified 实验中，Qwen3.5-9B 的成功率为 59.5%，异步在线蒸馏为 57.1%。同硬件下，整段训练耗时少 45%，与环境交互的动作少 44%。",
+          "meaning": "开发长任务助手时，存下关键的改错、验证和恢复节点，可能减少为了训练而从头运行的次数。 今年初的 SDPO 研究怎样把反馈写进权重。这篇追问遇到更长的任务时，有限的训练预算该投在哪些步骤。",
+          "limit": "训练仍需外部教师。旧记录可能越来越不代表正在更新的小模型，重放时生成的新回答也没有真的执行，教师置信度不能证明答案正确。这里是研究设置中的成绩。",
+          "sources": [
+            {
+              "title": "Huang 等 · CARE-OPD 原论文、表 1–2 与第 5 节",
+              "url": "https://arxiv.org/html/2611.34756v1",
+              "date": "2026-11-26 01:27 北京时间首投"
+            },
+            {
+              "title": "年初的自蒸馏背景 · SDPO 论文集版本",
+              "url": "https://proceedings.mlr.press/v306/hubotter26a.html",
+              "date": "2026 年 ICML 论文集"
+            }
+          ]
+        },
+        {
+          "title": "EvoLink-Bench 测试 Agent 能否在下个任务用上旧经验",
+          "label": "11 月 25 日首投（北京时间） · 作者评测／预印本",
+          "body": "EvoLink-Bench 让连续任务共享工作区，后续任务需要用上先前保存的规则、代码或数据，并分别给记住事实和完成任务打分。作者比较五套 Agent 框架，计算了 19,635 个任务位置的成绩。在 GPT-6.1 Terra 加 OpenCode 的设置中，只保留旧状态相较于每题重置，事实层多 36.37 分，实操层只多 0.07 分。",
+          "meaning": "给长期助手验收时，可以设计真正依赖上一次结果的任务，分别检查找得到、用得上和做得对。",
+          "limit": "任务位置包含多种设置下的重复评测，不是 19,635 道独立题。不同模型选取的任务范围不同，测试也没有逐条移除某段经验以证明具体因果。",
+          "sources": [
+            {
+              "title": "Chen 等 · EvoLink-Bench 原论文、第 5.3–5.5 节",
+              "url": "https://arxiv.org/html/2611.34400v1",
+              "date": "2026-11-25 22:00 北京时间首投"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型迭代与开放权重",
+      "kicker": "MODEL UPDATES",
+      "items": [
+        {
+          "title": "SenseNova-RoboRSI-27B",
+          "label": "2026-11-23 发布日 · 开放权重",
+          "body": "商汤 11 月 23 日公开 RoboRSI-27B 正式版权重，11 月 26 日补齐 RoboDojo 评测代码和复现入口。团队先用失败记录改机器人工具框架，再用新框架生成的示范微调模型，连续做了三轮。厂商在同一个仿真设置下复测前代得到 10.0 分，正式版为 34.7 分，结果范围限于所测配置。",
+          "limit": "正式版与 Preview 的 34.7 与 10.0 是厂商同设置复测的进度分，单位不是成功率。 真机抓放与叠方块各只报告 10 次试验，不能外推到未测平台或任务。模型卡给出的 BF16 示例依赖 4 张 GPU，机器人还需匹配传感与控制接口。 公开了模型权重和一部分工具及复现代码，完整训练数据与训练流水线未核实。",
+          "sources": [
+            {
+              "title": "官方项目发布记录",
+              "url": "https://github.com/OpenSenseNova/SenseNova-RoboRSI#news",
+              "date": "2026-11-23 发布，11-26 复现代码"
+            },
+            {
+              "title": "商汤作者方法与实验说明",
+              "url": "https://huggingface.co/blog/sensenova/roborsi",
+              "date": "2026-11-25 发表于 HF"
+            },
+            {
+              "title": "正式版官方模型卡与许可声明",
+              "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "官方模型权重文件",
+              "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B/tree/main",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "RoboDojo 评测入口合并记录",
+              "url": "https://github.com/OpenSenseNova/SenseNova-RoboRSI/pull/52",
+              "date": "2026-11-26 合并"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=sensenova-roborsi-27b",
+              "date": "2026-11-27 入档"
+            }
+          ]
+        },
+        {
+          "title": "GigaChat 4 708B / 37B",
+          "label": "2026-11-26 发布日 · 开放权重",
+          "body": "Sber 发布 GigaChat 4 的 708B 和 37B 两款文本模型，同一份权重就能按请求切换直接回答与推理模式，两款都支持约百万 token 上下文和工具调用。旗舰版权重采用 MIT，较小的 37B 版采用个人非商业许可。厂商报告中的代码和工具任务成绩来自其评测流程，实际表现还受运行外壳及时间预算影响。",
+          "limit": "公开下载范围与授权用途有区别。37B 原许可限制商业使用，并明确列出不得使用的机构类别。 旗舰版 Terminal-Bench 2.0 表格采用 7 小时上限，同 2.1 或其他榜单的配置不可混用。 没有核实完整训练数据与可重建全流程，官方托管单价没有核实。",
+          "sources": [
+            {
+              "title": "GigaChat 4 官方发布",
+              "url": "https://giga.chat/blog/en/posts/gigachat-4",
+              "date": "2026-11-26 发布"
+            },
+            {
+              "title": "GigaChat 4 708B 技术报告",
+              "url": "https://giga.chat/blog/en/posts/gigachat-4-tech-report",
+              "date": "2026-11-26 发布"
+            },
+            {
+              "title": "708B 官方权重文件",
+              "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B/tree/main",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "708B MIT 原始许可",
+              "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B/raw/main/LICENSE.txt",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "37B 官方权重文件",
+              "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/tree/main",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "37B 个人非商业原始许可",
+              "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/raw/main/LICENSE.txt",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=gigachat-4-open-weights",
+              "date": "2026-11-27 入档"
+            }
+          ]
+        },
+        {
+          "title": "PrismML Ternary Bonsai 2.5 27B",
+          "label": "2026-11-24 发布日 · 开放权重",
+          "body": "PrismML 公开 Ternary Bonsai 2.5 27B 权重，沿用前代的三值压缩，把后训练重点放在代码库任务和多轮工具调用。官方目录中单个 PTQ1_0 文本权重约 5.99 GB，图像组件另存。厂商报告 SWE-bench Verified 从 60.8% 升到 75.6%，尚无可直接比较的独立复测。",
+          "limit": "SWE-bench Verified 为 PrismML 自测，本站官方榜源未见该精确型号。本轮未核实独立同条件结果。 PTQ1_0 权重文件大小约 5.99 GB。运行还需上下文缓存和框架内存，图片组件需额外加载。 开了模型权重和许可。训练数据及完整后训练流程的开放范围未核实。",
+          "sources": [
+            {
+              "title": "PrismML 正式发布与下载说明",
+              "url": "https://prismml.com/news/prismml-launches-ternary-bonsai-2-5-27b",
+              "date": "2026-11-24 美国公告日"
+            },
+            {
+              "title": "PrismML 官方模型卡及权重目录",
+              "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/tree/main",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "GGUF 模型卡与前代厂商对照",
+              "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "权重仓 Apache 2.0 许可",
+              "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/raw/main/LICENSE",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "PrismML 前代 Bonsai 2 27B 公告",
+              "url": "https://prismml.com/news/prismml-launches-bonsai-2-27b",
+              "date": "2026-09-17 公告"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=prismml-ternary-bonsai-2-5-27b",
+              "date": "2026-11-27 入档"
+            }
+          ]
+        },
+        {
+          "title": "Ming-Image-0.2-Design",
+          "label": "2026-11-27 首次核实日 · 开放权重",
+          "body": "蚂蚁 inclusionAI 的 Ming-Image-0.2-Design 已有 MIT 权重，面向电商主图、界面草稿和空间效果图。厂商称新版本改进了复杂构图、光照和画中文字。模型卡给出的原始验证配置为 80 GiB 显存，适合有闲置 GPU 的团队试做设计初稿。11 月 25 日是权重提交日，11 月 27 日是本站首次核实日。",
+          "limit": "模型系列提到的透明图层和可交互网页分别涉及分层模型或 Ling 的配套工作流，需要按所用组件判断。 未提供前代 0.1 在相同榜单版本及整体项目同条件的直接对照数据。 指标是盲选偏好分，不能当作文字准确率或真实设计流程的完成率。",
+          "sources": [
+            {
+              "title": "Ming-Image-0.2-Design 官方模型卡",
+              "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "官方权重树",
+              "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design/tree/main",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "官方权重提交历史",
+              "url": "https://huggingface.co/api/models/inclusionAI/Ming-Image-0.2-Design/commits/main",
+              "date": "2026-11-25 权重提交"
+            },
+            {
+              "title": "MIT 原始许可",
+              "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design/raw/main/LICENSE",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "AA-Image-T2I v2.1 开放权重榜单",
+              "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image/open-weights",
+              "date": "2026-11-27 读取版本 v2.1"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=ming-image-0-2-design",
+              "date": "2026-11-27 入档"
+            }
+          ]
+        },
+        {
+          "title": "MAGI-2 480B",
+          "label": "2026-11-24 发布日 · 版本迭代",
+          "body": "Sand.ai 发布 MAGI-2 旗舰版，把预览版约 114B 参数扩大到 480B，并把画面与声音放在同一生成流程。产品说明公布最长 30 秒的 1080p 和 25 帧每秒规格，可参考已有图、音频和视频做分镜或修改。平台列出 API 价格但暂不支持充值，旗舰版权重仍待公开。",
+          "limit": "Sand.ai 的发布文承认高速运动有时不连贯，复杂声景仍不够逼真。 作者披露部分预训练表现经审美微调后更难触发。上线模型的画面偏好不能代表一般推理能力。 目前能下载的是 8 月公布的 114B 预览权重，480B 旗舰版权重与完整技术报告尚待发布。",
+          "sources": [
+            {
+              "title": "Sand.ai MAGI-2 旗舰正式发布",
+              "url": "https://sand.ai/blog/magi-2/",
+              "date": "2026-11-24 发布"
+            },
+            {
+              "title": "Sand AI 模型与定价",
+              "url": "https://platform.sand.ai/docs/model-pricing/",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "Sand AI 生成接口与参考媒介",
+              "url": "https://platform.sand.ai/docs/create-generation/",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "AA-Video-I2V v2.1 第三方单榜",
+              "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+              "date": "2026-11-27 实读"
+            },
+            {
+              "title": "旧版预览权重",
+              "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+              "date": "2026-08-05 预览"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=magi-2-flagship",
+              "date": "2026-11-27 入档"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "开发与推理技术栈",
+      "kicker": "ENGINEERING",
+      "items": [
+        {
+          "title": "NVIDIA 补公开文档模型的训练材料，读表和读图更容易复测",
+          "label": "11 月 26 日 · 官方技术报告与厂商实测",
+          "body": "NVIDIA 为已发布的 Nemotron 3.5 Parse 补充三套合成图表、表格和多语文档数据，以及微调配方。模型先学怎样把一页纸拆成结构化数据，再用能自动检查的奖励减少重复输出和错位。厂商在单张 H200、同一批 2,078 页的单遍测试中，开启 DFlash2 后，512 并发的吞吐从每秒 13.48 页升到 20.44 页。",
+          "meaning": "这个例子把文档问答的前一步拆成可单独检查的任务，表格结构、正文和图表数值都可以分别验收。",
+          "limit": "速度对应指定硬件、精度与并发。多次裁剪重读、真实扫描件、手写和新文档样式的表现需另测。本次增量是训练材料和推理组件，现有基础型号此前已发布。",
+          "sources": [
+            {
+              "title": "NVIDIA 作者报告 · 数据、训练配方与图 4 吞吐测量",
+              "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+              "date": "2026-11-26"
+            }
+          ]
+        },
+        {
+          "title": "llama.cpp 1.1.0 正式版给本地模型更多压缩和音频选项",
+          "label": "11 月 26 日 · GitHub 正式版",
+          "body": "llama.cpp 1.1.0 可以按目标体积或平均每参数位数，为不同组权重选用不同压缩强度。版本还扩充了 Inkling 2 和多种语音模型兼容，并在服务端支持指定工具、更新请求调度。",
+          "meaning": "在固定显存或磁盘预算下，可以更容易试不同大小的权重包，再测自己关心的任务质量。",
+          "limit": "这是运行框架版本更新。不同模型和设备的提速仍需实测。GitHub 正式版发布时间为 11 月 26 日，先前同名版本号的开发构建另计。",
+          "sources": [
+            {
+              "title": "llama.cpp v1.1.0 官方发布及变更清单",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0",
+              "date": "2026-11-26 17:16 北京时间正式发布"
+            }
+          ]
+        },
+        {
+          "title": "Cloudflare 给网站加上供 Agent 使用的站内检索入口",
+          "label": "11 月 25 日 · 官方功能发布／Beta",
+          "body": "站长启用 Search for Agents 后，Cloudflare 会为网站内容建立索引，并在页面元数据中标出站内搜索入口。Agent 用关键词或自然语言查询，拿到相关的 Markdown 原文片段，再由自己的模型组织回答。",
+          "limit": "功能目前为 Beta，使用量受 AI Search 套餐限制。搜索片段质量取决于可索引内容，与全网搜索或生成式答案的覆盖不同。",
+          "sources": [
+            {
+              "title": "Cloudflare 官方更新日志",
+              "url": "https://developers.cloudflare.com/changelog/post/2026-11-25-search-for-agents/",
+              "date": "2026-11-25"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "科研产物、评测与来源",
+      "kicker": "EVIDENCE",
+      "items": [
+        {
+          "title": "Google 研究仓补录 6 份 Cogentic 数学稿件",
+          "label": "11 月 25 日 · 作者仓提交与待验证结论",
+          "body": "Google Research 仓库在一项提交里加入 6 份稿件，作者说明它们由基于 Gemini 4 的 Cogentic 流程生成。图论稿讨论把一张网络每次删掉一条连线，能否只从这些残图还原原网络，稿件给出一个与顶点数呈线性关系的充分条件。",
+          "meaning": "数学稿已经可以供人检查，后续是否公开机器可验的证明文件，是判断证据变强的下一步。",
+          "limit": "仅核实稿件存在、图论稿所述方法和结论。该提交称 Lean 4 文件将另行发布，本轮未核实新稿的独立复核或同行评审。",
+          "sources": [
+            {
+              "title": "Google Research 加入 6 份稿件的原始提交",
+              "url": "https://github.com/google-research/google-research/commit/4a7bc8ab0bc770e71a259b7966c500496b99010a",
+              "date": "2026-11-25 10:21 UTC 提交"
+            },
+            {
+              "title": "Cogentic 图论稿件原始 PDF",
+              "url": "https://raw.githubusercontent.com/google-research/google-research/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/edge_reconstruction/paper.pdf",
+              "date": "2026-11-25 入仓，11-27 实读"
+            }
+          ]
+        },
+        {
+          "title": "LiveBench 和 SWE-bench 数据与昨日一致",
+          "label": "11 月 27 日核验 · 官方榜单与第三方",
+          "body": "LiveBench 官网仍指向 11 月 6 日版。41 行成绩、同版分类权重和说明逐字节一致，Overall 按官方权重计算，长程 Agent 权重为 2，编程和设计为 1.5，其余为 1。SWE-bench Verified 仍列 180 个模型与 Agent 运行配置，最新提交日期为 2 月 26 日，对应 mini-SWE-agent 搭配 Gemini 3 Pro 的 high 档。",
+          "limit": "Artificial Analysis 的最新日志仍为 11 月 25 日，本次多读到 Amazon Bedrock 上 NVIDIA Nemotron Nano 9B V2（Reasoning）的服务端点条目，只涉及调用表现，能力评测口径仍为 v5.0.2。GLM-5.4 和 Claude Mythos 5.2 的 AA 精确型号页仍返回 404。",
+          "sources": [
+            {
+              "title": "LiveBench 官网版本入口",
+              "url": "https://livebench.ai/",
+              "date": "11-27 实读"
+            },
+            {
+              "title": "LiveBench 同版原始成绩",
+              "url": "https://livebench.ai/data/20261106/table.csv",
+              "date": "数据版本 2026-11-06"
+            },
+            {
+              "title": "LiveBench 同版分类与官方权重",
+              "url": "https://livebench.ai/data/20261106/categories.json",
+              "date": "数据版本 2026-11-06"
+            },
+            {
+              "title": "SWE-bench 官方榜单仓库 JSON",
+              "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
+              "date": "Verified 最新提交 2026-02-26"
+            },
+            {
+              "title": "Artificial Analysis 变更日志",
+              "url": "https://artificialanalysis.ai/changelog",
+              "date": "2026-11-25 端点条目"
+            },
+            {
+              "title": "Artificial Analysis 精确模型服务端点页",
+              "url": "https://artificialanalysis.ai/models/nvidia-nemotron-nano-9b-v2/providers",
+              "date": "11-27 实读"
+            }
+          ]
+        },
+        {
+          "title": "论文、项目与社区线索巡检",
+          "label": "11 月 27 日 · 入口核验",
+          "body": "arXiv 三分类合并 RSS 最新可读为 11 月 26 日批次，共 749 条，Hugging Face 同日索引 50 项，27 日请求因日期上限返回 400。八个指定 GitHub 发布接口、HN 搜索和三份通讯 RSS 都可读。AINews 最新为北京时间 26 日，Interconnects 为 14 日，Import AI 为 23 日第 482 期。",
+          "limit": "索引和转载日期只用于发现。定时检索可能漏收，论坛热度也不能替代原文。 已巡检 11 家厂商。Gemini 和 DeepMind 的部分直接请求失败，改读官方更新日志、博客和模型卡。Qwen 和 Seed 的部分索引只返回页面框架，改查官方规格与模型仓。智谱新闻旧入口返回 404，另查官方发布文。",
+          "sources": [
+            {
+              "title": "arXiv 官方合并 RSS",
+              "url": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.LG",
+              "date": "11 月 26 日批次"
+            },
+            {
+              "title": "Hugging Face 11 月 26 日官方论文索引",
+              "url": "https://huggingface.co/api/daily_papers?date=2026-11-26",
+              "date": "11 月 27 日实读"
+            },
+            {
+              "title": "HN Algolia 发现接口",
+              "url": "https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story",
+              "date": "11 月 27 日实读"
+            },
+            {
+              "title": "AINews 官方 RSS",
+              "url": "https://latent.space/feeds/news.xml",
+              "date": "11 月 27 日实读"
+            },
+            {
+              "title": "Interconnects 作者 RSS",
+              "url": "https://www.interconnects.ai/feed",
+              "date": "11 月 27 日实读"
+            },
+            {
+              "title": "Import AI 作者 RSS",
+              "url": "https://importai.substack.com/feed",
+              "date": "11 月 27 日实读"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "递归自我改进",
+      "explanation": "当前系统的经验参与改进下一版，下一版再提供后续训练经验。每一轮的任务、能力范围和度量仍要分别看。"
+    },
+    {
+      "term": "动作轨迹",
+      "explanation": "机器人或 Agent 从开始到完成任务期间经历的一串观察和动作，可作为下一轮训练例子。"
+    },
+    {
+      "term": "后训练",
+      "explanation": "在已有模型上继续学习指定能力，例如更可靠地使用工具或完成长任务。"
+    },
+    {
+      "term": "三值权重",
+      "explanation": "主要用三种取值存储模型参数，再用每组缩放值恢复数值范围，以降低模型文件体积。"
+    }
+  ]
+}

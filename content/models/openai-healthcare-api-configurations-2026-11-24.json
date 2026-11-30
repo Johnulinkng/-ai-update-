@@ -1,0 +1,56 @@
+{
+  "id": "openai-healthcare-api-configurations-2026-11-24",
+  "kind": "model-release",
+  "model": "OpenAI Healthcare 模型配置",
+  "family": "GPT-6 / GPT-6.1 / GPT-6.2",
+  "vendor": "OpenAI",
+  "eventDate": "2026-11-24",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-25",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本问答",
+    "网页检索工具"
+  ],
+  "summary": "OpenAI 在 Responses API 上线四个 Healthcare 配置，把已有 GPT 型号与临床问题专用指令、医学资料检索结合。启用网页检索后，可从专用索引查证据、比较研究并带引用整理结果。官方向 API 组织提供这些托管配置，医护使用者仍需核对出处并复核结论。",
+  "changes": [
+    "提供 gpt-6.2-astra-healthcare、gpt-6.2-sol-healthcare、gpt-6-astra-healthcare、gpt-6.1-sol-healthcare 四个专用 ID。",
+    "官方说明配置将临床任务指令与专用搜索结合。网页检索开启时，模型可访问专门的医疗文献索引。",
+    "本事件覆盖 11 月 24 日 API 配置开放，11 月 17 日 Astra / Sol 基础型号发布有各自档案。"
+  ],
+  "useCases": [
+    "医学资料检索",
+    "附出处的证据摘要",
+    "按明确问题比较多份研究资料"
+  ],
+  "limits": [
+    "医疗文献仍需复查原文，临床判断由专业人员负责。",
+    "OpenAI 帮助文档说明，访问此模型配置与处理受保护健康信息所需的账户及协议要求是独立事项。",
+    "所核公开材料未提供专用配置与各基础型号在固定题集和设置下的直接性能对照。"
+  ],
+  "previousModel": "GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol（各专用配置对应的既有型号）",
+  "comparison": {
+    "capability": "公开资料显示此轮变化在专用指令和证据检索配置。未提供可直接比较的数据。",
+    "access": "OpenAI Responses API 托管服务，面向有 API 的组织开放。官方帮助页说明无需订阅 ChatGPT for Healthcare 或 Enterprise 工作区。",
+    "cost": "11 月 25 日核对官方短上下文 Standard 输入/输出每百万 token 价，6.2 Astra Healthcare 为 8/40 美元，6.2 Sol Healthcare 为 2/10 美元，6 Astra Healthcare 为 10/50 美元，6.1 Sol Healthcare 为 2/10 美元。搜索工具和其他计费档按官方页面为准。",
+    "evidence": "版本日期及模型 ID 来自 OpenAI API 更新日志，访问和证据检索边界来自 OpenAI 官方帮助文档，计费来自官方 API 价格表。"
+  },
+  "sources": [
+    {
+      "title": "OpenAI API 11 月 24 日更新日志",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "Healthcare API 配置说明",
+      "url": "https://help.openai.com/en/articles/20001656-healthcare-model-configurations-in-the-openai-api",
+      "date": "2026-11-25 核实"
+    },
+    {
+      "title": "OpenAI API 价格表",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "date": "2026-11-25 核实"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "model-release",
+  "checkedAt": "2026-11-19",
+  "dateBasis": "发布日",
+  "id": "genie-4-project-genie-access",
+  "model": "Genie 4（Project Genie访问扩展）",
+  "family": "Genie",
+  "vendor": "Google DeepMind",
+  "eventDate": "2026-11-18",
+  "eventType": "版本迭代",
+  "availability": "逐步开放",
+  "modalities": [
+    "文本",
+    "图像",
+    "交互世界",
+    "原生音频"
+  ],
+  "summary": "11月18日开始向合格Google AI Ultra订阅者提供Project Genie中的Genie 4首次访问，这是此前研究预览后的访问扩展。用户可探索带有原生音频和会话互动的世界，并使用创作agent及社区分享、remix流程。Pro仍为候补名单，模型继续存在相机延迟、复杂物理与长期场景一致性限制。",
+  "changes": [
+    "11月18日开始向合格Ultra订阅者提供Project Genie中的Genie 4首次访问，扩大此前研究预览的可访问范围。",
+    "Project Genie新增创作agent与社区作品探索、分享和remix流程；模型原有的原生音频与会话互动能力延续提供。"
+  ],
+  "useCases": [
+    "交互场景原型",
+    "空间与叙事创作",
+    "互动学习和娱乐探索"
+  ],
+  "limits": [
+    "仅面向合格Ultra用户逐步开放；Pro用户为候补名单，并非全部订阅者均已可用。",
+    "仍是前沿研究技术，存在相机延迟、复杂物理、实时音频精度和长时场景一致性局限。",
+    "同篇提到的3分钟与360度全景种子能力属于Genie 3更新，不归到Genie 4。",
+    "本轮未发现公开API费率、权重或开放许可。"
+  ],
+  "previousModel": "此前Genie 4研究预览及Project Genie中的Genie 3；11月18日事件只记录首次订阅访问与体验扩展。",
+  "comparison": {
+    "capability": "Genie 4侧重更高画质、交互与原生声音；Genie 3仍用于更长运行与全景种子，各有适用范围。",
+    "access": "合格Ultra用户从本日逐步获得首次Project Genie访问；Pro是候补名单。",
+    "cost": "以符合条件的Google AI Ultra订阅访问；原文未给Genie 4独立API或逐次价格，不推算与Genie 3成本差。",
+    "evidence": "11月18日原文first-time access及官方模型页；与更早研究预览严格区分，避免重复制造新模型。"
+  },
+  "sources": [
+    {
+      "title": "Genie 4 is now available — Project Genie update",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/",
+      "date": "2026-11-18"
+    },
+    {
+      "title": "Genie 4 research overview and limitations",
+      "url": "https://deepmind.google/models/genie/",
+      "date": "2026-11-19"
+    }
+  ]
+}

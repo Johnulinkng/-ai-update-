@@ -1,0 +1,368 @@
+{
+  "date": "2026-11-29",
+  "title": "AI 观察室日报｜Agent 改完自己，拿新题再验一次",
+  "subtitle": "北京时间 2026 年 11 月 29 日。回看近一周的自我改进、开发工具和推理新材料。",
+  "tags": [
+    "递归自我改进",
+    "Agent",
+    "后训练",
+    "推理工具",
+    "模型迭代",
+    "评测"
+  ],
+  "summary": [
+    "Qwen3.5-27B 在文字家务模拟里试了四轮参数修改，只保留一轮。留出题完成率从 41.6% 升至 45.2%。",
+    "RecurSciBench 的四套科研 Agent 共享冻结权重，24 个更新后状态中一半在独立建模任务上总体退步。",
+    "模型页新增 3 条已核实档案。Qwen Code 和 DeepSeek Harness 更新了项目记忆与连接器等工作方式，LiveBench 仍为 11 月 6 日版。"
+  ],
+  "sections": [
+    {
+      "id": "research",
+      "title": "用新任务检验学到的经验",
+      "kicker": "RESEARCH",
+      "items": [
+        {
+          "title": "具身 Agent 试着修改自己的权重，四轮只保留一次",
+          "label": "11 月 24 日北京时间首投 · 作者实验／预印本",
+          "body": "Fan 等让 Qwen3.5-27B 在 ALFWorld 文字家务环境里做任务。执行任务的间隙，它读行为记录和模型内部信号，提出参数修改，用配对测验和预留确认题决定保留或撤回。四轮中有一轮通过，在每项留出任务使用 48 个随机种子的对照里，完成率从 41.6% 升到 45.2%。",
+          "meaning": "这项实验直接改动模型参数，前几天的 RoboEvo² 则把成功动作作为训练材料。两条路线都会用反馈筛选经验，真正有用的改进仍得在没见过的任务上验收。",
+          "limit": "ALFWorld 是文字模拟，未测试实体机器人。被保留的一次修改在单张 GPU 上花了 7.7 小时，其余三轮均撤回，9B 和 4B 也未保留修改。缺少长期连续改善的证据。",
+          "sources": [
+            {
+              "title": "Fan 等 · Self-Upgrading Embodied Agents，第 4 节、表 2–3 与附录 D",
+              "url": "https://arxiv.org/html/2611.31117v1",
+              "date": "2026-11-24 01:53 北京时间首投"
+            },
+            {
+              "title": "RoboEvo² 对照背景 · 原论文",
+              "url": "https://arxiv.org/html/2611.34675v1",
+              "date": "11 月 27 日报已收录"
+            }
+          ]
+        },
+        {
+          "title": "RecurSciBench 用新任务查 Agent 学到的科研经验能不能迁移",
+          "label": "11 月 24 日北京时间首投 · 作者评测／预印本",
+          "body": "中科院计算机网络信息中心和百度团队把科研数据做成 38 组可练习的分析、建模任务，再留出独立的 20 道建模题。四套 Agent 用同一个冻结权重的 GLM-5.3-Flash，在练习阶段更新各自的记忆或工作流程，随后冻结状态再测试。24 个更新后状态中有一半在测试题上总体退步，平均进步的状态也可能在部分单题上变差。",
+          "meaning": "同一个 Agent 在熟悉题目上变得更顺，仍需要新任务证明改进能迁移。评估时可以保留初版，对每类新任务分别比较。 今年 10 月 MASS 把表现更好的协作轨迹学回模型，本篇补看另一环，即如何用未见任务检验系统更新留下的经验。",
+          "limit": "结果来自作者口径，独立测试只有四领域 20 道建模题。四套系统共享一个底座，权重没有改动，无法据此判断换底座或继续训练参数会怎样。",
+          "sources": [
+            {
+              "title": "Xu 等 · RecurSciBench 原文，第 4–5 节、表 2–3 与局限",
+              "url": "https://arxiv.org/html/2611.32508v1",
+              "date": "2026-11-24 20:38 北京时间首投"
+            },
+            {
+              "title": "多 Agent 自改进背景 · MASS 作者项目",
+              "url": "https://pub.sakana.ai/mass/",
+              "date": "2026 年 10 月"
+            }
+          ]
+        },
+        {
+          "title": "RRT 在不断变化的游戏里训练 Agent 什么时候该停下来行动",
+          "label": "11 月 25 日北京时间首投 · 后训练预印本／作者实验",
+          "body": "Schneider 等让 Qwen3-4B 在青蛙过河和贪吃蛇里练习，环境在模型思考时照样前进。模型可以更新观察而暂不行动，训练从环境变化慢开始，逐渐加快。作者报告压力最高时，未见任务的奖励比低压时少 31%，而固定每步思考上限的 S1 基线少 54%。",
+          "meaning": "Agent 在动态环境里的错误可能来自想错，也可能来自想对了却来不及做。独立记录这两类失败，能判断该改善推理还是响应时机。",
+          "limit": "仅测试一个 4B 底座和两款二维游戏，压力用两次环境更新之间能生成的 token 数模拟。换成真实设备、连续动作或真实计时后，结果仍需验证。",
+          "sources": [
+            {
+              "title": "Schneider 等 · Learning to Reason in Real-Time，图 4、表 2 和第 6 节",
+              "url": "https://arxiv.org/html/2611.33513v1",
+              "date": "2026-11-25 06:43 北京时间首投"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型迭代与开放情况",
+      "kicker": "MODEL UPDATES",
+      "items": [
+        {
+          "title": "腾讯混元 DFly2 B6 草稿模型",
+          "label": "2026-11-26 发布日 · 开放权重",
+          "body": "腾讯混元公开了三套 DFly2 B6 草稿模型权重，分别配合 Hy4-flash、DeepSeek-V4.1-Flash 和 GLM-5.3-Flash 使用。小模型先猜接下来的几个词元，大模型再批量核对，猜中越多就越可能少等几轮。在 Hy4-flash 的长任务厂商测试中，每轮平均接受 3.88 个 token，对照 DSpark 是 2.95 个。",
+          "limit": "3.88 对 2.95 来自厂商在 H20 单引擎、采样温度 0.9 的 Hy4-flash 长任务对照，数字含核验后额外生成的 token。它衡量每轮接受量，实际端到端延迟需在部署后实测。 各模型仓均将公开 vLLM 支持标为进行中。草稿模型需要对应的主模型。 本轮未核实独立同条件测试或商用托管费率。",
+          "sources": [
+            {
+              "title": "腾讯 AngelSpec 发布公告与技术说明",
+              "url": "https://github.com/Tencent/AngelSpec",
+              "date": "2026-11-26 发布"
+            },
+            {
+              "title": "DFly2 作者技术论文",
+              "url": "https://arxiv.org/abs/2611.34776",
+              "date": "2026-11-26 北京时间"
+            },
+            {
+              "title": "Hy4-flash DFly2 模型卡和权重",
+              "url": "https://huggingface.co/AngelSlim/Hy4-flash-DFly2-B6",
+              "date": "2026-11-26 权重发布"
+            },
+            {
+              "title": "DeepSeek-V4.1-Flash DFly2 模型卡和权重",
+              "url": "https://huggingface.co/AngelSlim/DS-V4.1-Flash-DFly2-B6",
+              "date": "2026-11-26 权重发布"
+            },
+            {
+              "title": "GLM-5.3-Flash DFly2 模型卡和权重",
+              "url": "https://huggingface.co/AngelSlim/GLM-5.3-Flash-DFly2-B6",
+              "date": "2026-11-26 权重发布"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=tencent-dfly2-drafter-weights",
+              "date": "2026-11-29 入档"
+            }
+          ]
+        },
+        {
+          "title": "Upstage Solar Mini 4.5 Preview",
+          "label": "2026-11-23 发布日 · 版本迭代",
+          "body": "Solar Mini 4.5 已开放 API 预览，保留前代 512K token 长上下文、工具调用和结构化输出，知识截止时间由 2026 年 2 月推进到 8 月。实际用途是读较长的资料并按要求调用工具、输出表格字段等。厂商称多步任务有改善，但本轮未核实独立同条件结果。",
+          "limit": "预览价格和可用范围可能变化，厂商公告中的 12 月 3 日正式版和别名迁移当时仍是计划。 本轮未找到同条件的独立 Agent 测试或可直接和前代比较的公开详表。 本轮未核实可下载权重和自部署许可。",
+          "sources": [
+            {
+              "title": "Upstage Solar Mini 4.5 Preview 官方型号页与版本记录",
+              "url": "https://console.upstage.ai/docs/models/solar-mini-4-5-preview",
+              "date": "2026-11-23 发布"
+            },
+            {
+              "title": "Upstage 官方发布公告与预览优惠",
+              "url": "https://www.upstage.ai/ko/blog/ko/20261124-console",
+              "date": "2026-11-24 公告"
+            },
+            {
+              "title": "Upstage Solar Mini 4 官方前代规格",
+              "url": "https://console.upstage.ai/docs/models/solar-mini-4",
+              "date": "2026-11-29 实读"
+            },
+            {
+              "title": "OpenRouter 该型号目录",
+              "url": "https://openrouter.ai/upstage/solar-mini-4-5-20261125",
+              "date": "2026-11-29 实读"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=upstage-solar-mini-4-5-preview",
+              "date": "2026-11-29 入档"
+            }
+          ]
+        },
+        {
+          "title": "LlamaIndex OCRia-nano-1",
+          "label": "2026-11-23 发布日 · 开放权重",
+          "body": "LlamaIndex 发布了 OCRia-nano-1 权重，借助七个小模型在普通 CPU 上把 PDF 转成可查找的文字和表格。它直接读取 PDF 已有的文字，只在缺字或扫描区域做识别，再根据文字位置拼回版面。厂商在 16 个虚拟 CPU 核上测得每秒 27.8 页，复杂图表仍需更强的模型。",
+          "limit": "同机测试是厂商报告，ParseBench-2 v2.07 为 59.2 分，原 Tesseract 流程为 48.7。16 虚拟核下两套流程为 27.8 对 14.2 页每秒，实际速度随机器和文档变化。未核实独立同条件复测。 复杂图表不转换成表格，原先以图像保留。手写、严重失真扫描和数学排版优先考虑较大的 OCRia-1。 权重采用修改版 Open RAIL-M。个人及研究用途、符合营收和融资上限的机构依许可可用，超过门槛或用在竞争性产品需另行许可。LiteParse 程序另用 Apache 2.0。",
+          "sources": [
+            {
+              "title": "LlamaIndex 发布公告",
+              "url": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1",
+              "date": "2026-11-23 发布"
+            },
+            {
+              "title": "作者技术报告",
+              "url": "https://www.llamaindex.ai/ocria/ocria-nano-1-report.pdf",
+              "date": "2026-11 技术报告"
+            },
+            {
+              "title": "LlamaIndex 模型卡和 ONNX 权重",
+              "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
+              "date": "2026-11-29 实读"
+            },
+            {
+              "title": "OCRia-nano-1 权重许可正文",
+              "url": "https://huggingface.co/llamaindex/OCRia-nano-1/raw/main/LICENSE",
+              "date": "2026-11-29 实读"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=llamaindex-ocria-nano-1-weights",
+              "date": "2026-11-29 入档"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "开发工具怎样保留项目上下文",
+      "kicker": "ENGINEERING",
+      "items": [
+        {
+          "title": "Qwen Code 换任务工作区时可以保留项目记忆",
+          "label": "11 月 28 日 · 正式版 v0.29.0",
+          "body": "Qwen Code 将托管会话的自动记忆绑定到启动目录或登记的项目工作区。即使每个任务在独立的 Git 工作树里编辑文件，后续任务也能接着用项目层的经验。新版还允许外部工作区带入自己的会话技能目录。",
+          "meaning": "可以把项目约定和任务临时文件分开，机器人换一个工作区时仍能查到共同的做事规则。",
+          "limit": "这是工具如何查找文件和记忆的工程变更，官方日志未提供底层模型能力得分或统一的速度增益。",
+          "sources": [
+            {
+              "title": "Qwen Code v0.29.0 官方发布及 Managed sessions 变更",
+              "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+              "date": "2026-11-28 18:00 北京时间正式发布"
+            },
+            {
+              "title": "工作区记忆原始合并请求",
+              "url": "https://github.com/QwenLM/qwen-code/pull/18230",
+              "date": "2026-11-27 合入"
+            }
+          ]
+        },
+        {
+          "title": "DeepSeek Harness 预览版把 Office 预览、语音和连接器带进工作区",
+          "label": "11 月 28 日 · v0.2.3-alpha.3 预发布",
+          "body": "DeepSeek Harness 增加云端语音转写、桌面原生 Office 预览和连接器管理页。工作轨迹还能显示系统指令来自哪里、当前提示词发生了什么变化，以及新增或移除了哪些工具。那样在配置切换之后，更容易追查 Agent 这次用了什么。",
+          "limit": "Office 预览和部分插件仍标为实验性。语音识别由云端服务处理，官方发布说明未提供能力或速度的同条件数据。",
+          "sources": [
+            {
+              "title": "DeepSeek Harness 预发布官方变更清单",
+              "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3",
+              "date": "2026-11-28 20:36 北京时间预发布"
+            }
+          ]
+        },
+        {
+          "title": "Replit 把网页操作接进开发 Agent",
+          "label": "11 月 27 日 · 官方功能日志",
+          "body": "Replit Agent 可以在同一个开发任务中操作网页，例如先研究现有产品，再起草一个原型，或提取页面信息供分析。更新同时把已发布的 Gemini 4 Carbon 放进 Replit 选择器，作为新的接入渠道。",
+          "limit": "日志描述了可以请求的操作，未公布跨站稳定性或权限覆盖的同条件测试。",
+          "sources": [
+            {
+              "title": "Replit 更新日志 · Agent Browser 与模型选择器",
+              "url": "https://docs.replit.com/updates/2026/11/27/changelog",
+              "date": "2026-11-27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "研究者和数据供应商的观察",
+      "kicker": "DIRECTIONS",
+      "items": [
+        {
+          "title": "Anthropic 研究者重看单个神经元能解释多少模型行为",
+          "label": "11 月 23 日 · Jasmine Shone、Lisa Dunlap 作者文章",
+          "body": "研究者同时看单个神经元何时活跃、它对模型输出实际贡献了什么，并用关闭神经元或把其输出放到别层的实验检查解释。作者报告，在抽样的条件下，一个神经元同时为两个不相关概念作出贡献，约占 1% 或更少。事实仍常由多个相关神经元一起表示。",
+          "limit": "实验覆盖 80 亿至 320 亿参数模型，依赖作者定义和词表读出方法。范围不同的模型或更复杂的行为需单独检验。",
+          "sources": [
+            {
+              "title": "Anthropic Alignment Science · 原文与限制",
+              "url": "https://alignment.anthropic.com/2026/neuron-basis-theory/",
+              "date": "2026-11-23"
+            }
+          ]
+        },
+        {
+          "title": "训练任务也需要设计难度和验收标准",
+          "label": "11 月 27 日节目 · 训练数据供应商本人观点",
+          "body": "G2i 创始人 Gabe Greenberg 在 Latent Space 访谈中介绍团队如何把资深工程师的工作做成 Agent 练习。工程师设计任务、准备起始材料，再做一个能自动验收结果的检查器。他主张练习应该比当前模型会做的事稍难，过难的题可能更适合做评测。",
+          "limit": "这是供应商介绍自身经验。G2i 既是受访方也是该期赞助方，具体做法及其适用范围缺少独立验证。",
+          "sources": [
+            {
+              "title": "Latent Space 对 Gabe Greenberg 的原始访谈与文字稿入口",
+              "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+              "date": "2026-11-27 节目页日期"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "title": "评测版本和来源巡检",
+      "kicker": "EVIDENCE",
+      "items": [
+        {
+          "title": "LiveBench、SWE-bench 和 AA 本轮未见新成绩",
+          "label": "11 月 29 日核验 · 官方榜单与第三方评测",
+          "body": "LiveBench 仍用 11 月 6 日版，41 行原始成绩、分类权重和说明都与昨日一致。官方总分按分类加权，长程 Agent 权重为 2，Coding 和 Design 各为 1.5，其余为 1。SWE-bench Verified 仍有 180 条模型与 Agent 配置记录，最新提交日期为 2 月 26 日。",
+          "meaning": "看榜单时留意数据版本与运行配置。分数来自指定题集和运行条件，品牌名相同的其他型号也需要各自的成绩。",
+          "limit": "AA 变更日志和方法页的可见正文与昨日一致，最近公开结果仍为 11 月 27 日，方法为 Intelligence Index v5.0.2。GLM-5.4 与 Claude Mythos 5.2 精确页仍返回 404，缺失成绩保留缺失。",
+          "sources": [
+            {
+              "title": "LiveBench 同版原始成绩",
+              "url": "https://livebench.ai/data/20261106/table.csv",
+              "date": "2026-11-06 数据版本"
+            },
+            {
+              "title": "LiveBench 同版分类与权重",
+              "url": "https://livebench.ai/data/20261106/categories.json",
+              "date": "2026-11-06 数据版本"
+            },
+            {
+              "title": "SWE-bench 官方提交目录",
+              "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
+              "date": "Verified 最近提交 2026-02-26"
+            },
+            {
+              "title": "AA 评测更新日志",
+              "url": "https://artificialanalysis.ai/changelog",
+              "date": "2026-11-27 最新公开记录"
+            },
+            {
+              "title": "AA 指数方法说明",
+              "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+              "date": "11-29 实读"
+            }
+          ]
+        },
+        {
+          "title": "论文、项目与社区入口巡检",
+          "label": "11 月 29 日 · 来源状态",
+          "body": "arXiv 合并 RSS 返回 200，标注的 11 月 28 日批次为空。Hugging Face 的 28 日请求为 200、返回空列表，29 日请求为 400，错误正文标注允许日期上限为 UTC 27 日，27 日批次实读 22 项。八个指定 GitHub 发布接口、HN 搜索和三份通讯都读通，AINews 最新为北京时间 28 日，Interconnects 为 14 日，Import AI 为 23 日第 482 期。",
+          "limit": "索引返回空与日期报错是不同状态，定时检索可能漏收。报道回到实际原文。 本轮定时检索了 11 家重点厂商的官方入口，可能漏收。Gemini API 主日志传输失败，改读 AI Studio 官方日志和 DeepMind 模型卡。Qwen Research 与 Seed 英文博客仅返回页面框架，分别用阿里云国内外日志、Seed 型号页和权重仓复核。智谱旧新闻入口 404，使用 BigModel 正式更新日志及权重仓。未找到这三项记录的同条件独立评测。",
+          "sources": [
+            {
+              "title": "arXiv 官方合并 RSS",
+              "url": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.LG",
+              "date": "11 月 28 日空批次"
+            },
+            {
+              "title": "Hugging Face 官方 11 月 27 日论文索引",
+              "url": "https://huggingface.co/api/daily_papers?date=2026-11-27",
+              "date": "11 月 29 日实读"
+            },
+            {
+              "title": "HN Algolia 候选发现接口",
+              "url": "https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story",
+              "date": "11 月 29 日实读"
+            },
+            {
+              "title": "AINews 官方 RSS",
+              "url": "https://latent.space/feeds/news.xml",
+              "date": "11 月 29 日实读"
+            },
+            {
+              "title": "Interconnects 作者 RSS",
+              "url": "https://www.interconnects.ai/feed",
+              "date": "11 月 29 日实读"
+            },
+            {
+              "title": "Import AI 作者 RSS",
+              "url": "https://importai.substack.com/feed",
+              "date": "11 月 29 日实读"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "留出测试",
+      "explanation": "先藏起一组任务，调整系统后再拿出来检验，看看经验能否用到新题。"
+    },
+    {
+      "term": "冻结权重",
+      "explanation": "运行期间保持模型参数固定，Agent 仍可更新自己的笔记、提示词和工具流程。"
+    },
+    {
+      "term": "Git 工作树",
+      "explanation": "同一代码仓库中的独立工作目录，可在多个任务之间分开文件改动。"
+    }
+  ]
+}

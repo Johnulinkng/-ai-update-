@@ -1,0 +1,62 @@
+{
+  "id": "ling-3-2-air",
+  "kind": "model-release",
+  "model": "Ling-3.2-air",
+  "family": "Ling 3.2",
+  "vendor": "蚂蚁集团 / inclusionAI",
+  "eventDate": "2026-11-25",
+  "dateBasis": "首次核实日",
+  "checkedAt": "2026-11-25",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文字、图片与视频输入",
+    "文字输出",
+    "工具调用"
+  ],
+  "summary": "蚂蚁 inclusionAI 的 Ling-3.2-air 已可下载，官方仓库有 13 个权重分片，模型卡标注 MIT 许可。它延续 Ling-3.0-flash-VL 的多模态架构，官方列出总参数 124B、每个 token 激活 5.5B，面向文档理解与工具工作流。模型卡列有多卡部署参考，精确的首次对外发布日期仍待核实。",
+  "changes": [
+    "沿用 Ling-3.0-flash-VL 的原生多模态架构，模型卡给出图片、视频输入及文本回复的使用说明。",
+    "官方目录实读到 13 个 safetensors 权重分片，合计约 129.3 GB。",
+    "模型卡提供 SGLang、vLLM 使用说明，SGLang 的 256K 示例需要相应显存和多卡环境。"
+  ],
+  "useCases": [
+    "本地部署按文档和图片回答问题的助手",
+    "评估工具工作流的成功率与资源占用",
+    "为中长文档提取结构化信息并核对原文"
+  ],
+  "limits": [
+    "官方权重上传提交显示 11 月 23 日，提交时间与实际转公开时间分别判断。11 月 25 日是本站首次核实日。",
+    "官方模型卡声明 MIT，单独 LICENSE 路径本轮返回 404。完整训练资料范围尚待核实。",
+    "厂商例子依赖特定推理框架、显存与配置。未核实托管 API 单价或自主部署的实际吞吐。"
+  ],
+  "previousModel": "Ling-3.0-flash-VL（官方卡片的架构与评测参照）",
+  "comparison": {
+    "capability": "厂商模型卡报告文档任务及工作流得分改善，相关运行参数尚不足以核实独立同条件前代对照。未提供可直接比较的数据。",
+    "access": "官方 Hugging Face 目录可读，提供多卡自托管参考。AA 精确型号页本轮也已收录，未核实可用托管端点。",
+    "cost": "权重目录公开，实际运行需自行承担设备、托管和计算支出，未核实该型号的 API 单价。",
+    "evidence": "厂商模型卡、分片目录、提交记录分别核读。AA 精确网页本轮显示 Intelligence Index 23，方法栏为 v5.0.2，逐项实验日期和与前代的同条件档位尚未核实。"
+  },
+  "sources": [
+    {
+      "title": "inclusionAI 官方模型卡与 MIT 声明",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
+      "date": "2026-11-25 实读"
+    },
+    {
+      "title": "官方权重目录",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-air/tree/main",
+      "date": "2026-11-25 实读"
+    },
+    {
+      "title": "官方提交历史",
+      "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.2-air/commits/main",
+      "date": "11-23 权重提交，11-25 实读"
+    },
+    {
+      "title": "Artificial Analysis 精确型号",
+      "url": "https://artificialanalysis.ai/models/ling-3-2-air",
+      "date": "2026-11-25 核实公开网页"
+    }
+  ]
+}

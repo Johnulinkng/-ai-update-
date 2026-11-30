@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-08",
+  "title": "周日补刊｜AI 该接话、追问，还是先等等？",
+  "subtitle": "2026-11-08 · 周末补刊｜11 月 10 日补录，以归档当日北京时间结束前已公开的材料为准",
+  "tags": [
+    "AACL",
+    "对话记忆",
+    "实时语音",
+    "模型迭代",
+    "推理效率"
+  ],
+  "summary": [
+    "AACL 口头报告 CoMMA 把相互矛盾的聊天记录放在一起，再决定直接答、追问还是暂缓。",
+    "MOSS-Live 将连续听说和耗时工具调用分开。TwIL-8B 提供两个同尺寸版本，用来探索输出长度与解题的取舍。",
+    "Nizar Habash 在 AACL 用阿拉伯语说明，覆盖语言多的评测也可能漏掉方言和词形差异。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "论文与会议",
+      "kicker": "01 / PAPERS & EVENTS",
+      "items": [
+        {
+          "title": "CoMMA 先检查两段记忆是否打架",
+          "label": "11 月 8 日 AACL 口头报告 · 论文实验",
+          "body": "研究团队把聊天记录整理成可追溯的说法，再把同一人、同一字段的不同答案放到一起。遇到前后有更正时，系统先判断用户问的是过去还是现在，然后选择直接答、带条件答、追问或暂不回答。50 条人工标注的冲突诊断题里，系统选择回答动作的准确率为 92%，明确识别并记录冲突的 F1 为 5.3%。",
+          "meaning": "比如「去年搬去了哪里」和「现在住哪里」，即使聊过同一个地址，也可能需要从不同时间点找答案。",
+          "limit": "92% 衡量是否选对回答动作。诊断集很小，主实验用预先筛好的证据，真实检索的噪声仍需验证。",
+          "sources": [
+            {
+              "title": "CoMMA 论文全文",
+              "url": "https://aclanthology.org/2026.aacl-long.88.pdf",
+              "date": "2026-11-08"
+            },
+            {
+              "title": "AACL 当日口头报告议程",
+              "url": "https://2026.aaclnet.org/program/oral_program/#session-45-question-answering-and-retrieval",
+              "date": "2026-11-08"
+            }
+          ]
+        },
+        {
+          "title": "Nizar Habash 用阿拉伯语解释多语评测的盲区",
+          "label": "11 月 8 日 AACL 主旨报告 · 研究者观点",
+          "body": "Habash 在官方演讲摘要中用阿拉伯语的词形变化、方言和文字系统说明，只看覆盖几十种语言的平均成绩，可能看不出某个变体到底处理得如何。他主张继续依靠语言知识、针对性数据、细致评测和人工判断，尤其是生成一个流畅答案已经变容易的时候。",
+          "meaning": "评估中文或其他语言的 AI，除了通用题，也可以拿真正会遇到的方言、混写和地区表达去看。",
+          "limit": "依据官方主旨摘要，观点未附具体模型的对照数据。",
+          "sources": [
+            {
+              "title": "Nizar Habash 官方主旨摘要",
+              "url": "https://2026.aaclnet.org/program/keynotes/#nizar-habash-new-york-university-abu-dhabi",
+              "date": "2026-11-08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型与交互",
+      "kicker": "02 / MODEL WATCH",
+      "items": [
+        {
+          "title": "MOSS-Live 一边听你说，一边在后台办事",
+          "label": "11 月 7 日仓库首发 · 11 月 8 日北京时间技术文",
+          "body": "OpenMOSS 把实时听说放在前台，把查询、推理和工具调用放在后台，用共享状态把两边接起来。官方的 τ-Voice 测试分别衡量能否在听到随口附和时继续说、在真正被打断后两秒内让出话轮，以及能否完成多轮任务，MOSS-Live 三项是 98.17%、52.49% 和 57.93%。",
+          "meaning": "像跟人打电话，能听出「嗯」是让它继续说很重要，办完你交代的事是另一种能力。",
+          "limit": "三项是不同任务上的团队测评。技术文页面显示 11 月 7 日，实际发布时间换算为北京时间 11 月 8 日 00:01。权重开放尚未核实。",
+          "sources": [
+            {
+              "title": "OpenMOSS 团队技术文",
+              "url": "https://huggingface.co/blog/OpenMOSS-Team/moss-live",
+              "date": "2026-11-08"
+            },
+            {
+              "title": "11 月 7 日仓库首版说明",
+              "url": "https://github.com/OpenMOSS/MOSS-Live/blob/b75738517ef5e7f1f8f3b3616d55640975beaf95/README.zh-CN.md",
+              "date": "2026-11-07"
+            },
+            {
+              "title": "MOSS-Live 站内模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=moss-live-2026-11-07",
+              "date": "2026-11-07"
+            }
+          ]
+        },
+        {
+          "title": "TwIL-8B 把「说多少」也作为训练目标",
+          "label": "11 月 8 日北京时间公开权重 · 厂商自测",
+          "body": "webAI 发布了基于 Granite 4.2 8B 的 balanced 和 verbose 两套权重，参数规模相同。balanced 训练时会对过长输出施加惩罚，verbose 给难题留更多推理篇幅。模型卡给出 balanced 在 AIME 2026 的 88.3% 与平均约 1.95 万输出 token，未给同题的两版本完整对照。",
+          "meaning": "同样大小的模型可以在输出长度和推理用时上有不同取舍，需要用同一批题实际比较。",
+          "limit": "成绩来自团队测试，原始与量化权重使用自定义非商业许可，文件大小不能直接当运行内存。",
+          "sources": [
+            {
+              "title": "webAI 模型卡",
+              "url": "https://huggingface.co/webAI-Official/TwIL-8B",
+              "date": "2026-11-08"
+            },
+            {
+              "title": "官方公开提交记录",
+              "url": "https://huggingface.co/api/models/webAI-Official/TwIL-8B/commits/main",
+              "date": "2026-11-08"
+            },
+            {
+              "title": "TwIL-8B 站内模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=twil-8b-weights",
+              "date": "2026-11-08"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "全双工",
+      "explanation": "双方可以同时听和说，系统还需要判断什么时候让对方继续。"
+    },
+    {
+      "term": "话轮",
+      "explanation": "对话中由谁说话以及何时轮到对方的安排。"
+    },
+    {
+      "term": "F1",
+      "explanation": "将查准率和查全率结合成一个指标，分数取决于具体任务和测试集。"
+    },
+    {
+      "term": "Token",
+      "explanation": "模型读取和生成文字的基本单位，可以是一个字、一段字母或标点。"
+    }
+  ]
+}

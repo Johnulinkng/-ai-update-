@@ -1,0 +1,358 @@
+{
+  "date": "2026-11-10",
+  "title": "AI 观察室日报｜强模型做难题，小模型跑批量，机器人学动作",
+  "subtitle": "2026 年 11 月 10 日 · 北京时间归档｜重点核查 11 月 4–10 日，事件日期按原始来源",
+  "tags": [
+    "模型迭代",
+    "Agent 协作",
+    "机器人",
+    "推理效率",
+    "LiveBench"
+  ],
+  "summary": [
+    "Anthropic 发布 Fable 5.2 和受限访问的 Mythos 5.2，两者共用底模。Fable 同档代码测试提升，也有一项多 Agent 形式化已知数学证明的案例。",
+    "Meta Muse Ember 负责高频、容易验收的任务，Seedream 5.5 改善连续局部修图。NVIDIA 在 CoRL 展示看着画面预测并调整动作的 GR00T 2。",
+    "能力评测已切到 LiveBench 2.0 的 11 月 6 日版。SWE-bench Verified 仍只收录到 2 月 26 日，厂商新分数各按原榜展示。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "近期进展",
+      "kicker": "01 / RECENT SIGNALS",
+      "items": [
+        {
+          "title": "CoRL 展示 GR00T 2，机器人边看边调整",
+          "label": "会议 · 11 月 9 日 · 厂商研究",
+          "body": "NVIDIA 在 CoRL 介绍 GR00T 2，同一个模型预测接下来会看到的画面和要做的动作，再根据新画面和机器人状态调整。在指定双手平台的 50 项任务上，未给该机器人的示范时，平均试次成功率为 40%；每项给 1 次和 5 次示范再微调后，分别为 71% 和 95%。同期展示的 Isaac Lab 3.0 与 Newton 可以模拟布料、软线等物体，用于构造更接近实操的训练任务。",
+          "meaning": "搬东西时先想象抓完会怎样，抓错一点再看一眼修正，比一次把整套动作背下来更有适应性。",
+          "limit": "其他本体或人类训练资料可能包含相似任务，不能将指定本体的结果外推到家用机器人。项目页列出代码计划 12 月提供。",
+          "sources": [
+            {
+              "title": "NVIDIA CoRL 发布公告",
+              "url": "https://blogs.nvidia.com/blog/robotics-simulation-advancements-corl/",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "NVIDIA GR00T 2 技术项目",
+              "url": "https://research.nvidia.com/labs/gear/gr00t-2/",
+              "date": "2026-11-09"
+            }
+          ]
+        },
+        {
+          "title": "Control Room 让研究任务能停在模型出结果之前",
+          "label": "工程 · 11 月 9 日 · 官方技术说明",
+          "body": "OpenAI 公开了研究基础设施的集中停机设计，每次研究推理以任务 ID 获取授权，人工或监控系统发出停止指令后，推理服务停止该任务的模型输出。官方称从收到停止指令到任务无法通过模型继续推进，最长 35 秒；控制服务故障时会停止给出结果。",
+          "meaning": "长时间跑着的 Agent 需要一个系统侧的刹车，尤其在它能自行请求模型和工具时。",
+          "limit": "35 秒是 OpenAI 研究系统的口径，已发生的外部操作仍需独立处理。",
+          "sources": [
+            {
+              "title": "OpenAI Control Room 技术说明",
+              "url": "https://openai.com/index/control-room/",
+              "date": "2026-11-09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型迭代",
+      "kicker": "02 / MODEL WATCH",
+      "items": [
+        {
+          "title": "Fable 5.2 与 Mythos 5.2 共用底模",
+          "label": "版本迭代 · 11 月 9 日 · 厂商自测",
+          "body": "Fable 5.2 升级了代码、推理和视觉，Anthropic 在相同 Xhigh 设置下的 FrontierCode 2.0 从 Fable 5.1 的 32.4% 升到 49.1%。Fable 广泛提供，Mythos 通过验证或符合资格的企业渠道分发，两者用同一个底层模型并配有不同护栏。",
+          "meaning": "软件团队可以用相同仓库、预算和验收测试对照新旧版本。两个入口的可用范围需要分别确认。",
+          "limit": "FrontierCode 2.0 与 FrontierSWE v2 都有各自任务和设置，不能代填 SWE-bench Verified。",
+          "sources": [
+            {
+              "title": "Anthropic 发布原文",
+              "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "Fable 5.2站内档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=claude-fable-5-2",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "Mythos 5.2站内档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=claude-mythos-5-2",
+              "date": "2026-11-09"
+            }
+          ]
+        },
+        {
+          "title": "Muse Ember 用于批量处理和小步执行",
+          "label": "新模型 · 11 月 9 日 · 发布资料",
+          "body": "Meta 上线了 Muse Ember，可读文本、图像、音频、视频和 PDF，输出文本，适合分类、抽取字段和小范围改代码。Meta 引用的同一综合测试中，Ember 和 Spark 1.3 分别为 36 和 37 分，按标价估算每题约 0.14 和 2.39 美元。",
+          "meaning": "一堆 PDF 要抽取同样几个字段，可以先让 Ember 做，校验失败再交给更强模型。",
+          "limit": "单题费用是评测估算。复杂代码成绩与综合分并不一致，实际成本随上下文与重试变化。",
+          "sources": [
+            {
+              "title": "Meta Muse Ember 技术博客",
+              "url": "https://research.meta.ai/blog/muse-ember",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "Muse Ember API 文档",
+              "url": "https://dev.meta.ai/docs/muse-ember",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "Muse Ember站内档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=muse-ember",
+              "date": "2026-11-09"
+            }
+          ]
+        },
+        {
+          "title": "Seedream 5.5 让多次局部改图更可控",
+          "label": "版本迭代 · 11 月 9 日 · 厂商演示",
+          "body": "字节 Seed 发布 Seedream 5.5，专项训练减少了反复局部编辑导致的颜色漂移，并能直接生成带透明通道的图像素材。官方把同一张人物图的上轮结果传给下一轮，连续改了 100 轮，还展示了小字和透明材质样例。",
+          "meaning": "想改一张海报上的配件，可以把能否保住人物、底色和文字作为验收项目。",
+          "limit": "100 轮来自特定演示，仍需在自己的素材上检查图像、文字和边缘。国内渠道陆续上线。",
+          "sources": [
+            {
+              "title": "字节 Seed 中文发布原文",
+              "url": "https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "Seedream 5.5站内档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=seedream-5-5",
+              "date": "2026-11-09"
+            }
+          ]
+        },
+        {
+          "title": "LG 开放 K-EXAONE 2.5 API 试用",
+          "label": "版本迭代 · 11 月 9 日 · 厂商自测",
+          "body": "LG 在 8 月模型的基础上继续训练，K-EXAONE 2.5 支持韩英长文本和工具调用，文档列出 512K 上下文。LG 自测表中，SWE-bench Pro 从 47.1% 升到 59.21%，官方目前为技术验证提供需申请密钥的免费 API。",
+          "meaning": "适合以韩英文档和有明确验收标准的任务检验长上下文及工具调用。",
+          "limit": "免费试用限非商业并有配额。SWE-bench Pro 不能当作 Verified 分数，平台未提供模型权重。",
+          "sources": [
+            {
+              "title": "LG AI Research 公告",
+              "url": "https://www.lgresearch.ai/news/view?seq=755",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "官方模型规格",
+              "url": "https://docs.exaone.ai/en/docs/models",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "服务条款",
+              "url": "https://docs.exaone.ai/en/terms/terms-of-service",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "K-EXAONE 2.5站内档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=k-exaone-2-5",
+              "date": "2026-11-09"
+            }
+          ]
+        },
+        {
+          "title": "DeepSeek、Qwen、MiniMax 的近期仓库更新",
+          "label": "维护 · 11 月 7–10 日 · 官方提交记录",
+          "body": "DeepSeek-V4.1-Flash-1017 于 11 月 10 日加入聊天模板，Qwen3.8 多个已有仓库在 11 月 7 日加入响应模板与生成标签，MiniMax-H3 则更新了 README。模板规定输入角色或输出片段如何交给模型，使用本地推理时可能影响兼容性；本次核对的这些提交未显示更换权重。",
+          "meaning": "在对照新旧服务时，除了模型版本，也要记录聊天模板和推理框架。",
+          "limit": "监测为每日定时检索，可能漏收晚些时候的发布、限区公告或未公开变更。",
+          "sources": [
+            {
+              "title": "DeepSeek 官方提交记录",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/commits/main",
+              "date": "2026-11-10"
+            },
+            {
+              "title": "Qwen 官方提交记录",
+              "url": "https://huggingface.co/Qwen/Qwen3.8-27B/commits/main",
+              "date": "2026-11-07"
+            },
+            {
+              "title": "MiniMax 官方提交记录",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3/commits/main",
+              "date": "2026-11-10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "技术栈与论文",
+      "kicker": "03 / PRACTICAL STACK",
+      "items": [
+        {
+          "title": "CPU-ARC 缓存的是处理步骤",
+          "label": "论文预印本 · 11 月 6 日 UTC 提交，11 月 9 日列出",
+          "body": "Peter Belcak 等人把大模型解决一类题的过程转成可审查、能替换参数的程序。下次遇到相似任务就优先由 CPU 和小模型执行，找不到合适程序再回退大模型；八项数学与科学基准中七项的准确率持平或更高。",
+          "meaning": "同一类计算反复出现时，先把公式和步骤存下来，之后只替换输入数字，有机会减少大模型调用。",
+          "limit": "按作者所用 API 价格估算，建缓存约需原调用成本的 12–84 倍，只有足够多的正确命中才能回本。真实生产的命中率仍待测。",
+          "sources": [
+            {
+              "title": "CPU-ARC 论文全文",
+              "url": "https://arxiv.org/html/2611.09891v1",
+              "date": "2026-11-06"
+            },
+            {
+              "title": "arXiv 提交记录",
+              "url": "https://arxiv.org/abs/2611.09891",
+              "date": "2026-11-06"
+            }
+          ]
+        },
+        {
+          "title": "DSpine 用草稿模型给 Qwen 推理加速",
+          "label": "部署技术 · 11 月 7 日权重记录",
+          "body": "腾讯发布了针对 Qwen3.8-27B 的小草稿模型，先并行猜接下来的多个 token，再由主模型核对。官方用 SGLang 回放特定工具轨迹，在并发 8、低推理预算的 Office 测例中，速度是逐 token 解码基线的 3.84 倍。",
+          "meaning": "生成长结果时，先让小模型试写一段，主模型一次核对多步，有机会减少重复等待。",
+          "limit": "速度取决于任务、接受率、并发和硬件。官方权重用 Apache 2.0，适配指定主模型；11 月 9 日是文档更新。",
+          "sources": [
+            {
+              "title": "腾讯草稿模型卡与评测",
+              "url": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16",
+              "date": "2026-11-07"
+            },
+            {
+              "title": "腾讯权重文件",
+              "url": "https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16/tree/main",
+              "date": "2026-11-07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "近半年到一年的方向",
+      "kicker": "04 / RESEARCH DIRECTIONS",
+      "items": [
+        {
+          "title": "从一个 Agent 会用工具，到一组 Agent 能交付可核验结果",
+          "label": "长期观察 · 3 月至 11 月",
+          "body": "3 月的 GPT-5.4 把电脑操作、找工具与长任务接进同一个通用模型。11 月 Anthropic 的工程团队报告，用约千个 Agent、约 30 小时把费马大定理的已有证明写成 Lean 可检查的形式，实验提供了中间陈述、经典路线概述和已证引理。",
+          "meaning": "早期看模型能不能点开工具，现在还要看能不能分工、保留进度、及时停止，以及最后有没有客观的验收。",
+          "limit": "费马案例是有明确验收的单次厂商实验，未重新发现定理，也不代表复杂任务都能复现。",
+          "sources": [
+            {
+              "title": "GPT-5.4 发布与工具使用",
+              "url": "https://openai.com/index/introducing-gpt-5-4/",
+              "date": "2026-03-05"
+            },
+            {
+              "title": "Anthropic 多 Agent 实验详述",
+              "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "OpenAI Control Room 技术说明",
+              "url": "https://openai.com/index/control-room/",
+              "date": "2026-11-09"
+            }
+          ]
+        },
+        {
+          "title": "把算力用在难题上，把常做的步骤变便宜",
+          "label": "研究者观点与编辑观察",
+          "body": "CPU-ARC 作者提出，输入参数经常变、处理过程反复出现的 Agent 接口，适合先尝试重用可审查的程序。Meta 的 Ember 用较小模型承担容易验收的子任务，腾讯的 DSpine 则只让小模型先起草，让主模型保留生成决定权。三条路线分别省掉重复推理、重模型调用和逐词解码的开销。",
+          "meaning": "同一套系统可以给少数难步骤留高预算，给大量相似小步骤安排便宜的做法。",
+          "limit": "比较时以完成一次验收的总成本为准，要算入错误重试、人工复核和部署成本。",
+          "sources": [
+            {
+              "title": "CPU-ARC 论文全文",
+              "url": "https://arxiv.org/html/2611.09891v1",
+              "date": "2026-11-06"
+            },
+            {
+              "title": "Meta Muse Ember 技术博客",
+              "url": "https://research.meta.ai/blog/muse-ember",
+              "date": "2026-11-09"
+            },
+            {
+              "title": "DSpine 技术仓库",
+              "url": "https://github.com/Tencent/DSpine",
+              "date": "2026-11-07"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "title": "评测源核对",
+      "kicker": "05 / BENCHMARKS",
+      "items": [
+        {
+          "title": "LiveBench 2.0 已接入 11 月 6 日版",
+          "label": "官方公开数据 · 33 个型号条目",
+          "body": "官网页面标示 11 月 9 日更新，数据目录版本是 11 月 6 日，11 月 10 日实际读取 CSV 和同版 categories.json 并从站内接口读回。Long Agentic 权重 2，Coding 和 Design 各 1.5，其余四类各 1，Overall 按这套官方权重计算。Coding、Agentic、Reasoning、Research 和 Data Analysis 保留原分类。",
+          "meaning": "可按自己的任务选择列，例如评估长任务先看 Long Agentic，写程序先看 Coding。",
+          "limit": "榜单保留官方型号与配置。版本日期、页面更新时间和本站读取日期分别记录，缺分保持空白。",
+          "sources": [
+            {
+              "title": "LiveBench 2.0 官方榜单",
+              "url": "https://livebench.ai/",
+              "date": "2026-11-10"
+            },
+            {
+              "title": "11 月 6 日版 CSV",
+              "url": "https://livebench.ai/data/20261106/table.csv",
+              "date": "2026-11-06"
+            },
+            {
+              "title": "同版本分类与官方权重",
+              "url": "https://livebench.ai/data/20261106/categories.json",
+              "date": "2026-11-06"
+            }
+          ]
+        },
+        {
+          "title": "SWE-bench Verified 源可读，收录仍落后",
+          "label": "官方公开数据 · 180 条 Agent 提交",
+          "body": "站内接口 11 月 10 日实读官方仓库的 Verified 数据，最新提交日期仍是 2026 年 2 月 26 日。同一个模型用不同 Agent 框架、思考设置或运行环境时，保留各自提交，便于知道成绩对应的是哪套系统。",
+          "meaning": "看修真实项目问题的成绩时，先核对型号、Agent 设置和榜单日期。",
+          "limit": "新品没有该榜成绩就留空。不同 SWE 子榜以及厂商的 FrontierSWE v2 不能填到 Verified。",
+          "sources": [
+            {
+              "title": "SWE-bench Verified 官方源文件",
+              "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
+              "date": "2026-11-10"
+            },
+            {
+              "title": "站内能力评测页",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&modeltab=benchmarks",
+              "date": "2026-11-10"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Agent",
+      "explanation": "能按计划调用工具、根据结果继续做事的模型系统。"
+    },
+    {
+      "term": "草稿模型",
+      "explanation": "先猜一小段输出的轻量模型，主模型负责核对并决定采用什么。"
+    },
+    {
+      "term": "Lean",
+      "explanation": "可把数学论证写成机器逐步核对的证明语言和检查器。"
+    },
+    {
+      "term": "RGBA",
+      "explanation": "红、绿、蓝之外还保存透明度，图片可以直接叠到其他图层上。"
+    },
+    {
+      "term": "SWE-bench Verified",
+      "explanation": "用一组真实软件问题评估 Agent 修复代码的公开子榜，记录具体系统配置。"
+    }
+  ]
+}

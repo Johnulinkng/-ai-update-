@@ -1,0 +1,56 @@
+{
+  "id": "qwen-audio-3-1-captioner",
+  "kind": "model-release",
+  "model": "Qwen-Audio-3.1-Captioner",
+  "family": "Qwen Audio 3.1",
+  "vendor": "阿里通义 / 阿里云百炼",
+  "eventDate": "2026-11-23",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-26",
+  "eventType": "新模型",
+  "availability": "公开可用",
+  "modalities": [
+    "音频输入",
+    "文本、音频输出"
+  ],
+  "summary": "阿里云百炼 11 月 23 日在北京上架 Qwen-Audio-3.1-Captioner，能给录音里的说话人、时间戳、音效、音乐和环境声做标注，还可把说话人和背景音分开。它适合做素材检索或字幕整理。这是音频分析接口，同批上线的 Qwen-Audio-3.1-Live 则面向实时语音对话。",
+  "changes": [
+    "官方规格列入音频输入和文字、音频输出。",
+    "同一段录音可整理谁在说话、何时说话和哪些地方有背景声，并生成声学场景摘要。",
+    "与此前官方音频打标型号相比，新规格明确列出音频输出和说话人与背景声分离能力。"
+  ],
+  "useCases": [
+    "为视频、播客或影视素材建立带时间的音频索引",
+    "制作字幕草稿后人工复核说话人与时间轴",
+    "在混合录音中查找指定的声音片段"
+  ],
+  "limits": [
+    "只确认华北2（北京）的 HTTP 调用和公开价格，未核实其他地区或可下载权重。",
+    "官方规格未给出完整上下文长度，也未支持体验页、函数调用和通用 JSON Mode。",
+    "厂商未公布和旧版同条件的转写错误率与分离质量数据。"
+  ],
+  "previousModel": "Qwen3-Omni-30B-A3B-Captioner（同平台较早的音频打标能力参照，官方未披露权重继承关系）",
+  "comparison": {
+    "capability": "官方资料支持输出形式与功能范围的比较。未提供可直接比较的数据来判断准确率、环境适应性或分离效果。",
+    "access": "可用阿里云百炼华北2（北京）HTTP API。未核实官方权重、私有部署选项或国际地区可用性。",
+    "cost": "官方北京标准价为每百万 Token 输入 0.8 元、输出 2.7 元，标注每分钟 600 次。",
+    "evidence": "上线日志确认 11 月 23 日。读取型号规格和同平台此前的音频打标型号说明。没有找到同条件独立测评。"
+  },
+  "sources": [
+    {
+      "title": "阿里云中国站型号上架与更新",
+      "url": "https://help.aliyun.com/en/model-studio/newly-released-models",
+      "date": "2026-11-23 北京上线条目"
+    },
+    {
+      "title": "Qwen-Audio-3.1-Captioner 官方型号规格",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-captioner",
+      "date": "2026-11-23 文档更新"
+    },
+    {
+      "title": "Qwen3-Omni Captioner 官方规格",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-omni-30b-a3b-captioner",
+      "date": "2026-11-26 实读"
+    }
+  ]
+}

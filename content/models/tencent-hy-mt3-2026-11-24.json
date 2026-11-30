@@ -1,0 +1,76 @@
+{
+  "id": "tencent-hy-mt3-2026-11-24",
+  "kind": "model-release",
+  "model": "腾讯混元 Hy-MT3（1.8B、7B、30B-A3B）",
+  "family": "Hy-MT",
+  "vendor": "腾讯混元",
+  "eventDate": "2026-11-24",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-25",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入",
+    "文本输出"
+  ],
+  "summary": "腾讯公开 Hy-MT3 三款翻译模型的权重，厂商列出的语言和方言从前代 38 种增加到 102 种，涵盖游戏文本和图中文字转写后的翻译。最大的 30B-A3B 是混合专家模型，每个 token 激活约 3B 参数。三款档位的权重和 Apache 2.0 许可文件已核对，翻译质量仍应按目标语言和领域实测。",
+  "changes": [
+    "同一次发布覆盖 1.8B、7B、30B-A3B，官方目录分别有 1、4、13 个 safetensors 分片。",
+    "官方报告覆盖 102 种语言及方言，并发布自动翻译质量评测工具 TransRubric。",
+    "官网说明面向游戏本地化和 OCR 后翻译优化，检测和识别图片文字由 OCR 环节完成。"
+  ],
+  "useCases": [
+    "本地部署多语种文本翻译",
+    "游戏术语、变量和占位符核对",
+    "与 OCR 连接后翻译图中文字"
+  ],
+  "limits": [
+    "三个权重仓的许可文件均注明 Apache 2.0。各仓提供对应版权说明，训练数据与完整复现材料需另查。",
+    "真实场景错译率下降等结论来自腾讯厂商测试，不能推广到每一语种或文档。",
+    "自托管费用与量化、吞吐和硬件相关，未核实同型号托管端点价格。"
+  ],
+  "previousModel": "腾讯混元 Hy-MT2（38 种语言及方言，同样已有多个参数档）",
+  "comparison": {
+    "capability": "厂商在其真实场景数据中报告错译样本占比相对减少 43%、漏译增译相对减少 74%、指令遵循错误相对减少 40%。本轮未核实独立同条件对照。",
+    "access": "腾讯公开仓提供可下载权重，并列出量化版本和自托管方式。三个基础仓文件目录已实读。",
+    "cost": "权重适用 Apache 2.0 许可。部署成本取决于硬件和任务，尚未核实有可直接比较的服务报价。",
+    "evidence": "发布日据官方仓库公告，分片、模型卡和许可证据官方权重仓。"
+  },
+  "sources": [
+    {
+      "title": "腾讯混元发布公告和前代对照",
+      "url": "https://github.com/Tencent-Hunyuan/Hy-MT3",
+      "date": "2026-11-24 发布"
+    },
+    {
+      "title": "Hy-MT3-1.8B 官方权重目录",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/tree/main",
+      "date": "2026-11-25 实读"
+    },
+    {
+      "title": "Hy-MT3-7B 官方权重目录",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/tree/main",
+      "date": "2026-11-25 实读"
+    },
+    {
+      "title": "Hy-MT3-30B-A3B 官方权重目录",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/tree/main",
+      "date": "2026-11-25 实读"
+    },
+    {
+      "title": "Hy-MT3-1.8B Apache 2.0 LICENSE",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/raw/main/LICENSE.txt",
+      "date": "2026-11-25 实读"
+    },
+    {
+      "title": "Hy-MT3-7B Apache 2.0 LICENSE",
+      "url": "https://huggingface.co/tencent/Hy-MT3-7B/raw/main/LICENSE.txt",
+      "date": "2026-11-25 实读"
+    },
+    {
+      "title": "Hy-MT3-30B-A3B Apache 2.0 LICENSE",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/raw/main/LICENSE.txt",
+      "date": "2026-11-25 实读"
+    }
+  ]
+}

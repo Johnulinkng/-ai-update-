@@ -1,0 +1,62 @@
+{
+  "id": "aleph-alpha-kolibri-1-1",
+  "kind": "model-release",
+  "model": "Kolibri 1.1",
+  "family": "Kolibri",
+  "vendor": "Aleph Alpha",
+  "eventDate": "2026-11-23",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-25",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入",
+    "文本输出",
+    "工具调用"
+  ],
+  "summary": "Aleph Alpha 发布 Kolibri 1.1，公开德语、英语推理模型的权重，支持多步骤问答及工具调用。模型约 75B 参数，每个 token 激活 3.44B，并在前代检查点上继续训练，把稀疏注意力用于长文本。模型卡推荐复杂任务优先在约 26 万 token 内使用，更长窗口仍需结合实际任务验证。",
+  "changes": [
+    "在 Kolibri 1 中期训练检查点上继续训练，增加稀疏注意力及长文本训练，后训练覆盖英德双语与指令任务。",
+    "官方卡片标注 262,144 token 原生窗口，可扩到 1,048,576，复杂任务推荐不超过原生窗口。",
+    "官方目录的 safetensors 权重共 31 个分片，有独立 Apache 2.0 LICENSE，官方提供 vLLM 插件与 GGUF 选项。"
+  ],
+  "useCases": [
+    "德语和英语问答工作流",
+    "检索后整理和核对长文档",
+    "可自托管的工具调用及编程辅助"
+  ],
+  "limits": [
+    "厂商基准和运行成本图依赖实验设置，GPU 时间为建模口径。未复核独立同条件分数。",
+    "超出原生窗口的长任务质量须单独测试，模型卡所列默认精度权重约 77.6 GB，部署还需预算运行开销。",
+    "Apache 2.0 对应这批公开权重，训练数据和完整复现材料的公开范围应单独核对。"
+  ],
+  "previousModel": "Kolibri 1",
+  "comparison": {
+    "capability": "前代与 1.1 都是面向英德文的稀疏模型。1.1 模型卡披露继续训练与稀疏注意力，原生和上限窗口分别为 262,144 和 1,048,576 token。本站未核实可直接比较的独立同条件数据。",
+    "access": "Aleph Alpha 官方 Hugging Face 仓公开权重，支持自托管以及官方文档所列 vLLM 插件、GGUF。",
+    "cost": "Apache 2.0 许可，官方卡片给出默认模型权重和硬件要求。实际 GPU、托管和时间成本按部署测量，未核实独立托管价。",
+    "evidence": "官方卡片标注 11 月 23 日发布，官方目录的权重提交日期与之相符。已读卡片、发布文章和许可证。"
+  },
+  "sources": [
+    {
+      "title": "Aleph Alpha 发布文章",
+      "url": "https://aleph-alpha.com/en/blog/kolibri-1-1/",
+      "date": "2026-11-23"
+    },
+    {
+      "title": "Kolibri 1.1 官方模型卡",
+      "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1",
+      "date": "2026-11-23 发布；2026-11-25 核实"
+    },
+    {
+      "title": "官方权重目录",
+      "url": "https://huggingface.co/api/models/Aleph-Alpha/Kolibri-1.1/tree/main?recursive=false&expand=true",
+      "date": "2026-11-25 实读"
+    },
+    {
+      "title": "Apache 2.0 LICENSE",
+      "url": "https://huggingface.co/Aleph-Alpha/Kolibri-1.1/raw/main/LICENSE",
+      "date": "2026-11-25 实读"
+    }
+  ]
+}

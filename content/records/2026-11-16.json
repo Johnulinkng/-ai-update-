@@ -1,0 +1,272 @@
+{
+  "date": "2026-11-16",
+  "title": "AI 观察室日报｜Qwen4-Max 正式发布，Agent 更重视判断与验收",
+  "subtitle": "北京时间 2026 年 11 月 16 日｜回看 11 月 10–16 日原始技术材料，按实际发布日区分新消息与本次补充核实；14、15 日缺刊另行补录。",
+  "tags": [
+    "Qwen4-Max",
+    "模型发布",
+    "专用判断模型",
+    "科研Agent",
+    "推理部署",
+    "SC26",
+    "评测核对"
+  ],
+  "summary": [
+    "Qwen4-Max 正式型号进入阿里云区域 API，百万上下文与视觉、工具能力已有官方规格；新加坡标准单价较 Qwen3.8-Max 下降 25%，主流对比榜暂缺同型号成绩。",
+    "补充核实 11 月 11 日的 Gemini Decision 1：直接返回选项概率，适合路由和检查。科研 Agent 与持续交付插件则展示了分工、反馈和外部验收的工程方向。",
+    "LiveBench 最新仍是 11 月 6 日版，Carbon、Fable、Hydrogen 分数未变，AA 网页快照核实日期更新为今天；SWE Verified 最新提交仍停在 2 月 26 日。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "模型更新：先确认型号，再看真实增量",
+      "kicker": "01 / MODEL UPDATES",
+      "items": [
+        {
+          "title": "Qwen4-Max 正式 API 发布，与 Preview 分开记录",
+          "label": "11 月 16 日官方日志 · 版本迭代／公开可用",
+          "body": "阿里云发布日志新增 qwen4-max 正式型号，支持文字、图像和视频输入，以及工具调用、搜索和结构化输出；上下文上限为百万 token。新加坡 International 标准价每百万输入 1.50 美元、输出 4.50 美元，输出包含思考与最终答案，较同页 Qwen3.8-Max 的 2 和 6 美元均降低 25%。正式版与 11 日的预览入口有独立规格，不能将两者混为一个版本。",
+          "meaning": "可以把正式版加入自己的编程和工具任务测试，同时记下地区、思考档、成功率与整项任务费用。",
+          "limit": "托管 API 不等于已开放权重；官方列明不支持微调和模型部署。正式版思考加答案上限 262,144 token，低于先前 Preview 的 393,216；当前未提供可建立统一性能结论的同条件对照，LiveBench 与 AA 也暂无精确型号成绩。",
+          "sources": [
+            {
+              "title": "阿里云正式发布日志",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+              "date": "2026-11-16；官方日期未披露时区"
+            },
+            {
+              "title": "Qwen4-Max 具体规格",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "官方区域定价",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "Qwen4-Max 站内模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=qwen4-max",
+              "date": "2026-11-16 核实"
+            }
+          ]
+        },
+        {
+          "title": "Gemini Decision 1：让程序直接拿到判断概率",
+          "label": "11 月 11 日官方发布 · 11 月 16 日补充核实；专用新模型",
+          "body": "Decision 1 读取文字、图像、音视频或 PDF，返回是非、单选或等级的概率，不生成一大段说明。一次请求可在共享材料上处理最多 1,000 个独立问题，输入窗口为 262,144 token；付费层每百万输入 0.10 美元，不收输出 token 费用，也有按账户限制的免费层。它适合工单分流、候选筛选和资料检查，属于专门的判断接口。",
+          "meaning": "对“该走哪个流程”这类固定判断，可以用明确选项接程序分支，再用真实样本检查阈值是否合适。",
+          "limit": "单选概率一定会分配到给定选项，即使所有选项都不合适；需要其他选项或范围检查。各问题相互独立，不支持文字解释、工具调用、缓存和 Batch；不能由零输出 token 推断其判断更准确。",
+          "sources": [
+            {
+              "title": "Gemini API 官方发布日志",
+              "url": "https://aistudio.google.com/docs/changelog#11-11-2026",
+              "date": "2026-11-11 官方日期"
+            },
+            {
+              "title": "Decision 1 模型说明",
+              "url": "https://aistudio.google.com/docs/models/gemini-decision-1",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "Decisions API 限制",
+              "url": "https://aistudio.google.com/docs/decisions-api",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "官方价格",
+              "url": "https://aistudio.google.com/docs/pricing#gemini-decision",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "Decision 1 站内模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=gemini-decision-1",
+              "date": "2026-11-16 核实"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "科研方向：生成方案之后，怎样检查它",
+      "kicker": "02 / RESEARCH DIRECTIONS",
+      "items": [
+        {
+          "title": "Google /teamwork：并行尝试，独立挑错，再交给外部规则验收",
+          "label": "11 月 13 日 · Vahab Mirrokni 本人文章／团队报告",
+          "body": "Google 介绍科研 Agent 的多种分工：多个助手探索候选方案，另一些助手用新的上下文挑错，再借助 Lean 证明检查器、未修改的测试和硬件计时器验收。其中 Courtade–Kumar 猜想的计算机辅助证明，作者提供了推导、数值证书和 Lean 形式化记录；原论文已在 9 月公开，11 月文章解释的是协作流程与更多应用。沿着 8 月 Teamwork 到本次报告，值得追踪的是完整研究循环能否被外部规则检查。",
+          "meaning": "编辑判断：长任务的能力也取决于任务如何拆分、哪些检查独立执行，以及失败经验怎样留给下一轮。",
+          "limit": "这是团队报告，本站读取了博客和所引论文摘要，未重新编译全部证明或独立复现工程测试。形式化证明仍需人确认命题与原问题一致，部分专业工作流尚待对外开放。",
+          "sources": [
+            {
+              "title": "Google Research：科学与工程进展",
+              "url": "https://www.research.google/blog/advancing-science-engineering-with-antigravitys-teamwork-feature/",
+              "date": "2026-11-13"
+            },
+            {
+              "title": "Courtade–Kumar 证明原论文",
+              "url": "https://arxiv.org/abs/2609.24931",
+              "date": "首投 2026-09-21；修订 09-24；背景材料"
+            },
+            {
+              "title": "Teamwork 前期设计与验收分工",
+              "url": "https://antigravity.google/blog/teamwork-when-ai-becomes-a-research-partner/",
+              "date": "2026-08-27；背景材料"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "技术栈：执行、反馈与硬件逐渐接起来",
+      "kicker": "03 / PRACTICAL STACK",
+      "items": [
+        {
+          "title": "Qwen Live Delivery Plugin：先交付一个版本，再持续接反馈",
+          "label": "11 月 14 日公开仓库与首提交 · 开源工程工具",
+          "body": "Qwen 团队公开 Live Delivery Plugin，让长任务先交付可用版本，再按用户反馈持续迭代。它用 Skill 描述交付方式，用 MCP 管理版本快照和预算，再用 Hooks 接收反馈、控制任务结束；浏览器工作台可预览、下载各版成果并追加要求或停止。当前首先适配 Codex CLI、Linux/macOS 和 Node.js 22 以上，仓库标注 Apache 2.0。",
+          "meaning": "对网页或文档等长任务，可以把中间交付留成可回看的版本，减少只在最后一次检查的成本。",
+          "limit": "模型和认证沿用用户已有配置；它是执行与交付工具，没有独立对照证明一定提升质量或成功率。仓库创建和首提交是本次日期依据，未将其冒充单独产品公告日。",
+          "sources": [
+            {
+              "title": "Qwen 官方插件与 README",
+              "url": "https://github.com/QwenLM/Qwen-Live-Delivery-Plugin",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "仓库首提交",
+              "url": "https://github.com/QwenLM/Qwen-Live-Delivery-Plugin/commit/0e19afe8857058a713cce1d5dbe37b4f844b3126",
+              "date": "2026-11-14 09:25 UTC／北京时间 17:25"
+            }
+          ]
+        },
+        {
+          "title": "SGLang-Neuron：熟悉的推理接口，接上 Trainium 硬件",
+          "label": "11 月 12 日 · AWS 与 RadixArk 官方技术说明",
+          "body": "SGLang-Neuron 把 SGLang 接入 AWS Trainium，沿用原有服务启动和生成 API，由独立插件负责硬件专用的模型、注意力与执行部分。它基于 PyTorch 编译，并支持把读入提示与生成答案分到不同服务器，通过 NIXL 和 EFA 传递 KV 缓存。官方给出 Trainium3 容器与 gpt-oss-120b 示例，展示的是现有推理栈新增一种硬件后端。",
+          "meaning": "开发栈的可移植性在增强，但更换硬件后仍需实际测模型兼容、吞吐、延迟和整项任务成本。",
+          "limit": "需对应 AWS 实例和受支持配置，不能据相同 API 推断所有模型、功能或速度完全相同；文章未给可直接泛化的统一性价比对照。",
+          "sources": [
+            {
+              "title": "AWS 原始部署说明",
+              "url": "https://aws.amazon.com/blogs/machine-learning/deploy-frontier-ai-models-on-aws-trainium-with-sglang-neuron/",
+              "date": "2026-11-12 官方日期"
+            },
+            {
+              "title": "SGLang-Neuron 官方仓库",
+              "url": "https://github.com/sgl-project/sglang-neuron",
+              "date": "2026-11-16 核实"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "title": "会议与事件：SC26 的问题清单",
+      "kicker": "04 / CONFERENCES",
+      "items": [
+        {
+          "title": "AI4S 与 SC26：科学 Agent 如何接上真正的计算工作流",
+          "label": "芝加哥当地 11 月 15–20 日 · 官方议程；非现场成果报告",
+          "body": "SC26 已公布 AI4S 工作坊议程，既有云端科学环境的多 Agent 构建，也有 MCP 光谱分析、科学代码评估和 Agent 数据搬运瓶颈等报告；AI4S 计划安排两场邀请报告和十二篇论文。随后 HPC Unites 讨论 AI 对科学与高性能计算的实际影响。小白可以把关注点理解为：让 AI 接进科研软件、集群和实验流程后，怎样验证正确性并管住运行成本。",
+          "meaning": "后续应追踪论文方法、代码、复现条件和实际测量，而不只看会议上是否出现 Agent 这个词。",
+          "limit": "已读公开议程与摘要范围，部分录播需注册；未观看现场报告。AI4S 为北京时间 11 月 15 日 23:00 至 16 日 07:30，HPC Unites 为 17 日 07:30–08:45，后者仍属即将举行。",
+          "sources": [
+            {
+              "title": "AI4S 官方范围与安排",
+              "url": "https://ai4s.github.io/",
+              "date": "芝加哥 2026-11-15 09:00–17:30 CST"
+            },
+            {
+              "title": "SC26 具体报告议程",
+              "url": "https://sc26.conference-program.com/session/?sess=sess114",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "HPC Unites 官方议题",
+              "url": "https://sc26.supercomputing.org/program/hpc-unites-plenary/",
+              "date": "芝加哥 2026-11-16 17:30–18:45 CST"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "title": "对比板块：更新核实时间，保留缺失与口径",
+      "kicker": "05 / BENCHMARKS",
+      "items": [
+        {
+          "title": "Qwen 正式版已发布，但不能先替它填上成绩",
+          "label": "11 月 16 日实际读取 · LiveBench 2.0／AA／SWE",
+          "body": "LiveBench 最新仍为 11 月 6 日版，共 35 行，官方 CSV 和分类权重文件均读通，Carbon、Fable、Hydrogen 三项核心分数与 13 日一致。AA 公开比较页的五项已存成绩也未变，网页核实日期更新为今天；导航中出现 Qwen4 Max 名称，但没有对应评分记录，不能拿 Preview 或前代代填。模型对比笔记增加正式版发布说明，缺分继续明确显示。",
+          "meaning": "看 Coding、Agentic 和 Reasoning 时，先对照题型、模型完整名字与思考档，再决定结果是否适用于自己的任务。",
+          "limit": "Overall 保留官方分类权重，SWE Verified 的 180 条提交最新仍为 2 月 26 日。AA 仍是人工核实网页快照，没有接入需密钥 API；本次是定时、限定渠道检索，可能漏收，不能保证实时全量。 Qwen 研究页与 Seed 博客正文未读通，分别改查阿里云和官方模型仓库；Meta 博客索引陈旧，不能据此声称完整覆盖。",
+          "sources": [
+            {
+              "title": "LiveBench 官方数据",
+              "url": "https://livebench.ai/data/20261106/table.csv",
+              "date": "版本 2026-11-06；11-16 读取"
+            },
+            {
+              "title": "官方分类与权重",
+              "url": "https://livebench.ai/data/20261106/categories.json",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "AA Fable／Carbon",
+              "url": "https://artificialanalysis.ai/models/comparisons/claude-fable-5-2-vs-gemini-4-carbon",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "AA Carbon／Hydrogen",
+              "url": "https://artificialanalysis.ai/models/comparisons/gemini-4-carbon-vs-gemini-4-hydrogen",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "SWE 官方提交数据",
+              "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "站内模型对比工作区",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "Seed 官方模型仓库（备用核对渠道）",
+              "url": "https://huggingface.co/ByteDance-Seed",
+              "date": "2026-11-16 核实"
+            },
+            {
+              "title": "Meta 官方 Llama 模型仓库",
+              "url": "https://huggingface.co/meta-llama",
+              "date": "2026-11-16 核实"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "专用判断模型",
+      "explanation": "专门把输入分到选项或打分的模型，返回程序容易处理的概率或分值。"
+    },
+    {
+      "term": "形式化证明",
+      "explanation": "把数学命题和证明写成严格代码，由证明检查器逐步核验。"
+    },
+    {
+      "term": "Prefill",
+      "explanation": "模型先读入并计算提示材料的阶段，之后才进入生成阶段。"
+    },
+    {
+      "term": "硬件后端",
+      "explanation": "将同一套上层调用接到某种具体计算芯片上的实现。"
+    }
+  ]
+}

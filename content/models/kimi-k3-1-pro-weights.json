@@ -1,0 +1,61 @@
+{
+  "id": "kimi-k3-1-pro-weights",
+  "model": "Kimi K3.1 Pro",
+  "family": "Kimi K3",
+  "vendor": "Moonshot AI（月之暗面）",
+  "eventDate": "2026-11-05",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入/输出",
+    "图像输入"
+  ],
+  "summary": "Kimi K3.1 Pro 延续 K3 的联合强化学习，重点加强长程编程、3D 创作和研究任务，官方模型卡给出百万 token 上下文。本站11月5日已核实权重开放，11月6日再次确认，不能把核实日当成首发日。在线产品和 API 与本地部署是两种使用方式：大体量权重需要相应硬件，并须检查自定义许可。",
+  "changes": [
+    "由Kimi K3继续做大规模联合强化学习，加强编程、3D与研究型任务。",
+    "官方模型卡给出百万token上下文；稀疏注意力用于改善长文处理效率。"
+  ],
+  "useCases": [
+    "长工程中的代码任务",
+    "参考图片或草图生成3D方案",
+    "多文档研究与信息整理"
+  ],
+  "limits": [
+    "官方仓库约1.56TB、96片权重；开放下载不等于普通电脑可直接运行。",
+    "采用Kimi K3.1 Pro自定义许可，商业使用须检查条款；模型仍会出错。",
+    "官网原文曾预告11月4日前放权重，不能把预告日或本轮核实日当成已证实首发日。",
+    "本站最早核实记录为11月5日；官方首发与权重首次上架日期未能确认，不能把核实日当发布日。"
+  ],
+  "previousModel": "Kimi K3",
+  "comparison": {
+    "capability": "官方内部长程Kimi Code Bench 3.0由K3的55.95%到61.2%；属于厂商自有评测。",
+    "access": "Kimi产品与API可访问，官方HF亦已提供模型卡、许可及权重。需区分在线服务与本地部署。",
+    "cost": "未提供可直接比较的数据；本轮未核实同条件前代服务价格或自部署总成本。",
+    "evidence": "官方博客与官方HF交叉核实；本条不根据无日期博客或相对时间猜首发日。"
+  },
+  "sources": [
+    {
+      "title": "Introducing Kimi K3.1 Pro（页面未展示可确认发布日期）",
+      "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
+      "date": "2026-11-06（核实日期）"
+    },
+    {
+      "title": "moonshotai/Kimi-K3.1-Pro 官方模型卡",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "date": "2026-11-06（核实日期）"
+    },
+    {
+      "title": "Kimi K3.1 Pro 官方权重列表",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main",
+      "date": "2026-11-06（核实日期）"
+    },
+    {
+      "title": "Kimi K3.1 Pro License",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE",
+      "date": "2026-11-06（核实日期）"
+    }
+  ],
+  "kind": "model-release",
+  "checkedAt": "2026-11-06",
+  "dateBasis": "首次核实日"
+}

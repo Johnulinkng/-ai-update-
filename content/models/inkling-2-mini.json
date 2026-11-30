@@ -1,0 +1,84 @@
+{
+  "id": "inkling-2-mini",
+  "kind": "model-release",
+  "model": "Inkling 2 Mini",
+  "family": "Inkling 2",
+  "vendor": "Thinking Machines Lab",
+  "eventDate": "2026-11-20",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-21",
+  "eventType": "新模型",
+  "availability": "公开可用",
+  "modalities": [
+    "文本与图像输入",
+    "文本输出"
+  ],
+  "summary": "Thinking Machines 发布可本地运行的 Inkling 2 Mini，约 264 亿总参数，中间层反复计算三次，支持图文输入和百万上下文。它以混合低精度约 20GB 权重提供编程、工具和对话能力，也可通过 Tinker 使用。权重按模型卡标注 Apache 2.0，厂商建议至少 32GB 内存；长程可靠性和中文质量仍需实测。",
+  "changes": [
+    "24 个物理解码层，中间 12 层共享权重运行三次，每 token 共经过 48 次层计算；每层从 128 个专家中选择 8 个。",
+    "总参数约 26.4B、独特激活参数约 3.4B；计算重复循环后约 5.4B weight activations/token，不能把 3.4B 当作总权重或完整计算成本。",
+    "图像和文字输入、文字输出，上限 1,048,576 token；多数专家原生 NVFP4、最后四层 MXFP8，另外包含 BF16/F32 权重及可选 DSpark 草稿模型。",
+    "主模型单 safetensors 实际约 19.53GB，另有约 0.64GB 的 MTP 权重；官方提供 Tinker 推理/微调、本地运行及推理框架适配。"
+  ],
+  "useCases": [
+    "有适配运行时和足够内存的本地编程与图文助手",
+    "研究循环层、稀疏专家及原生低精度训练"
+  ],
+  "limits": [
+    "官方称约 20GB checkpoint、支持至少 32GB 的 Apple silicon 等设备；这不包含所有长上下文 KV 缓存和运行开销，不保证满百万窗口能装入 32GB。",
+    "模型卡承认知识问答多数弱于 Inkling 2 Small，中文可能生硬或混合语言，编码时可能反复推理而不前进；需要按任务核验。",
+    "最低 reasoning effort 不会取消固定三次隐层循环；小激活参数不等于更少全部运行计算。",
+    "模型卡与 license_link 标注 Apache 2.0，官方许可链接已读通；仓库未附独立 LICENSE 文件，训练数据与完整配方并未全部公开，不称完全开源。",
+    "官方对比混用不同框架和配置，部分速度图为 BF16、batch=1、带宽假设下的理论上限；不能据此宣称所有电脑或同预算任务更快。",
+    "独立 AA 的精确 Mini 条目未披露思考档位，本站没有猜测；综合指数20不当代码分数，厂商DeepSWE与AA使用不同题集。"
+  ],
+  "previousModel": "Inkling 2 Small（同系列更大型号；Mini 是新规模与循环架构，并非全面替代）",
+  "comparison": {
+    "capability": "厂商报告 DeepSWE v1.1 为 48.2%、Vals Index v2.2 为 46.5%，是其发布材料中的特定配置结果。与同系列 Small 在多数知识指标仍有差距；没有可直接比较的同预算全任务提升，不编统一排名。 11 月 21 日补充核实独立 AA 精确 Mini：代码库修改 15.1%、终端 Agent 5.6%、HLE-Diamond 15.2%、工作流 41.8%、物理推理 17.0%；AA 未披露 effort，不与其他型号或厂商 DeepSWE 成绩合成同预算排名。LiveBench 尚无精确 Mini。",
+    "access": "公开无门槛 Hugging Face 主权重和 DSpark 草稿文件，另可在 Tinker 推理和微调。官方列有 Transformers、llama.cpp/量化 GGUF、SGLang、vLLM、Ollama 等适配；新架构需对应版本与平台支持。",
+    "cost": "权重可获取，自部署承担内存、显存与计算成本；官方约 20GB 是 checkpoint 量级。Tinker 商业服务价格和免费额度本轮未核实，不估算整项任务账单。",
+    "evidence": "11 月 20 日厂商发布原文和模型卡明确首发日期；11 月 21 日实际读取模型卡、config、公开文件与 Apache 官方许可链接，主 safetensors HEAD 200、19,526,019,168 字节。性能与监控结论仍按厂商实验表述。 AA 原型号页、Mini/Small 比较可见表与相同 scoredModel 元数据一致，effort=null；不是使用同系列 Small 的数据。核实日不是逐项实验日。"
+  },
+  "sources": [
+    {
+      "title": "Thinking Machines 官方发布",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "官方模型卡与实验限制",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "实际权重目录",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/main",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "架构与百万上下文配置",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/config.json",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "模型卡所链接 Apache 2.0 许可",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "HF 适配与实机实验",
+      "url": "https://huggingface.co/blog/inkling2mini",
+      "date": "2026-11-20"
+    },
+    {
+      "title": "AA Inkling 2 Mini 原型号页",
+      "url": "https://artificialanalysis.ai/models/inkling-2-mini",
+      "date": "2026-11-21 实读；非逐项评测日期"
+    },
+    {
+      "title": "AA 精确 Mini / Small 原始对比",
+      "url": "https://artificialanalysis.ai/models/comparisons/inkling-2-mini-vs-inkling-2-small",
+      "date": "2026-11-21 实读；非逐项评测日期"
+    }
+  ]
+}

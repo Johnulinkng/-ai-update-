@@ -1,0 +1,55 @@
+{
+  "id": "granite-4-1-8b-llmon-preview",
+  "kind": "model-release",
+  "model": "Granite 4.1 8B LLMON Preview",
+  "family": "Granite 4.1",
+  "vendor": "IBM",
+  "eventDate": "2026-11-13",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-13",
+  "eventType": "新模型",
+  "availability": "研究预览",
+  "modalities": [
+    "文本"
+  ],
+  "summary": "IBM 将 LLMON 结构化标记接入 Granite 4.1 8B 预览版，用专用区块区分指令、资料和工具结果，再明确每步需要引用哪些内容。模型面向 RAG 与工具 Agent 的边界识别研究，公开权重并标注 Apache 2.0。使用时需要配套模板，普通聊天格式会影响质量，仍需评估自己的多轮任务。",
+  "changes": [
+    "由对应 Granite 4.1 Base 进行结构化 SFT、GRPO 与 DPO。",
+    "支持十二种语言，配置列出 131,072 token 上下文。",
+    "通过带 ID 的结构化块表达指令、输入资料与执行关系。"
+  ],
+  "useCases": [
+    "研究检索资料与工具结果进入模型后的边界处理。",
+    "用配套聊天模板测试文本与工具工作流。"
+  ],
+  "limits": [
+    "博客明确定位实验预览。",
+    "通用能力有升有降，结构格式需要专用模板。",
+    "学习到边界仍需要系统权限和执行验证配合。",
+    "权重文件较早上传，本次记录官方预览公告。"
+  ],
+  "previousModel": "Granite 4.1 8B Base 为基础，同尺寸 Instruct 为实验参照",
+  "comparison": {
+    "capability": "普通能力测试并非全部提升，未核实同条件独立复测。",
+    "access": "模型卡及仓库元数据标注 Apache 2.0，真实权重可下载。",
+    "cost": "未核实托管 API 价格。",
+    "evidence": "依据 IBM 团队发布、模型卡和工具代码。"
+  },
+  "sources": [
+    {
+      "title": "IBM LLMON 技术介绍",
+      "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite",
+      "date": "原站 11-12；北京时间 11-13 03:07"
+    },
+    {
+      "title": "官方模型卡与权重",
+      "url": "https://huggingface.co/ibm-granite/granite-4.1-8b-llmon-preview",
+      "date": "模型卡 Release Date 为原站 11-12；文件此前已上传"
+    },
+    {
+      "title": "LLMON 工具代码",
+      "url": "https://github.com/generative-computing/llmon",
+      "date": "2026-11-13"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "mai-decision-1-1-ga",
+  "kind": "model-release",
+  "model": "Microsoft-Decision-1.1（GA）",
+  "family": "Microsoft Decision",
+  "vendor": "Microsoft",
+  "eventDate": "2026-11-17",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-19",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本",
+    "JSON",
+    "图像理解",
+    "结构化决策"
+  ],
+  "summary": "11月17日Microsoft-Decision-1.1正式GA，从10月公开预览的前代迭代，新增图像输入并改善决策校准与速度。可经Foundry、OpenRouter和Vercel访问，面向模型路由、分类、排序及工作流门控。返回带概率或分数的类型化决策，不生成自由文本解释；Foundry按输入量和数据区收费。",
+  "changes": [
+    "由10月9日公开预览的Microsoft-Decision-1迭代至1.1并正式GA，非Google Gemini Decision型号。",
+    "底座由前代Qwen3.5-9B改为Gemma 4 26B A4B，仍面向受约束的决策任务。",
+    "新增照片、截图等图像输入；厂商报告决策校准改善、速度超过前代两倍，且保持相同费用。"
+  ],
+  "useCases": [
+    "模型、工具与agent路由",
+    "分类、排序及工作流门控",
+    "Foundry Evaluations中的决策评审"
+  ],
+  "limits": [
+    "返回带概率或分数的类型化决策，不生成自由文本解释；需要生成、改写或综合论述时应使用生成模型。",
+    "分数对问题措辞和选项顺序敏感，应以业务样本检验阈值与校准。",
+    "Foundry仍需付费Azure订阅、相应部署权限及支持的区域容量；GA不等于匿名或无限量调用。",
+    "本轮未发现Microsoft-Decision-1.1公开权重或开放许可；底座开放不代表衍生服务开放。",
+    "官方Learn页正文已是1.1，页脚仍写2026-10-09；事件日以11月17日原始GA文章确认。"
+  ],
+  "previousModel": "Microsoft-Decision-1（2026-10-09公开预览）",
+  "comparison": {
+    "capability": "从前代纯决策预览迭代为支持图像的1.1；厂商称速度超过两倍且校准改善，未由本轮独立复测。",
+    "access": "前代公开预览；1.1于11月17日在Foundry GA，并经OpenRouter与Vercel提供。",
+    "cost": "Foundry每百万输入tokens：Global Standard $0.042、US Data Zone $0.046、EU/APAC Data Zone $0.05；输出tokens免费。厂商称与前代同价，第三方渠道费率须分别核实。",
+    "evidence": "11月17日具体GA原文明确型号、前代、图像支持、访问渠道和费率；10月9日原始前代文章及现行Learn文档用于区分迭代与访问阶段。"
+  },
+  "sources": [
+    {
+      "title": "Microsoft-Decision-1.1 is now generally available for fast, low-cost decision making",
+      "url": "https://commandline.microsoft.com/microsoft-decision-model-ga/",
+      "date": "2026-11-17"
+    },
+    {
+      "title": "Introducing Microsoft-Decision-1, our model for fast decision-making",
+      "url": "https://commandline.microsoft.com/microsoft-decision-1-model-foundry/",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Deploy and use Microsoft-Decision-1.1 in Microsoft Foundry",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/use-foundry-models-microsoft-decision",
+      "date": "2026-11-19"
+    },
+    {
+      "title": "Continuous improvement comes to Microsoft Foundry",
+      "url": "https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/",
+      "date": "2026-11-17"
+    }
+  ]
+}

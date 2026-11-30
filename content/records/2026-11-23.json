@@ -1,0 +1,364 @@
+{
+  "date": "2026-11-23",
+  "title": "AI 观察室日报｜数学成果进入多路核验，Agent 自改进先排除运气",
+  "subtitle": "北京时间2026年11月23日｜截至本次检索，回看11月17–23日公开材料；公告日期、机器核验进度与本站读取日分开记录，本周研究不冒充今日首发。11月4日以来归档连续，无需补刊。",
+  "tags": [
+    "形式化证明",
+    "Agent评测",
+    "困惑度",
+    "知识维护",
+    "推理效率",
+    "强化学习基础设施"
+  ],
+  "summary": [
+    "本轮补读到 Alpöge 与 Claude 的黎曼猜想证明公告，以及两位原验证者公布的多路机器检查通过记录。仍需区分已通过的检查与进行中的额外检查，具体模型版本未披露，本站没有自行复现。",
+    "Pachocki 提议用预测误差观察预训练进步，Chase 则讨论由专门流程持续维护 Agent 的业务知识；前者包含内部测量与预测，后者是厂商团队经验，都不能当成行业统一结论。",
+    "研究跟进聚焦三个问题：自改进能否分清真实提升与运气、更小草稿能否加速生成、少步画图能否保留多样性。Dynamo提供后训练样本服务的工程路径；本轮模型巡检无足够证据的新事件，既有重点评测成绩未变。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "科研证据追踪：成果能否被其他实现检查",
+      "kicker": "01 / VERIFIABLE RESEARCH",
+      "items": [
+        {
+          "title": "黎曼猜想追踪：作者证明已出现多路机器核验报告，仍要区分核验范围",
+          "label": "作者公告日期11月20日／后续核验材料 · 11月23日实读原作者与原验证者报告",
+          "body": "据原验证者记录，Anthropic 研究者 Alpöge 于11月20日公布与 Claude 协作的黎曼猜想形式化证明：把数学推理写成 Lean 代码，交给程序逐步验算。Waterloo 与 MIT 研究者的原始报告显示，约17.5万模块编译通过，五个主定理仅依赖三项标准公理，并获独立内核检查接受，范围还含 Dirichlet L函数的广义版本。这比模型自称成功多了可检查证据，但具体Claude型号未披露、MIT最新记录列有部分额外检查仍运行；本站未复现，也不能据此概括通用自主科研能力。",
+          "meaning": "黎曼猜想与素数如何分布有关。对AI研究更可积累的变化是：让产出成为能被其他实现逐步核查的形式化证明，而非只展示一个漂亮答案；核验命题是否写对与核验推理是否成立同样重要。",
+          "limit": "公告日期依原验证记录为11月20日，未核实精确公开时刻；MIT最新状态更新于北京时间11月23日00:20。本站只读作者声明、关键定理文件、验证摘要及部分原日志，未下载完整证明包或运行检查。RH及广义版本仅限Dirichlet L函数，不含所有Dedekind或自守L函数；人工可读讲解仍为工作稿，不能写成已经完成同行评审。Waterloo那组四检查已报告完成；MIT页面仍将导出文件的部分Lean内核检查及端到端Comparator列为运行中，社区仓库NOTES的本地Comparator结果也未发布，不能说全部检查已结束。三项标准公理并非零公理；仍依赖内核及Mathlib定义正确。40e56bab是作者原始归档，当前main已有维护改动，不将旧报告自动套给所有新提交；Challenge中的sorry是用于定义待对照命题的占位，不是最终证明使用sorry。作者未披露具体Claude型号、版本或完整干预/成本记录，不能据此给某个公开型号加分。作者任职Claude开发商Anthropic，作者自述与两位原验证者报告分开标识。",
+          "sources": [
+            {
+              "title": "Alpöge 原始4页声明",
+              "url": "https://alpo.ge/remark.pdf",
+              "date": "11-20公告日期据原验证者记录；11-23实读"
+            },
+            {
+              "title": "Lean社区官方仓库验证说明：原始归档、命题范围与未完成检查",
+              "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/main/verification/NOTES.md",
+              "date": "11-23实读；其Results仍为进行中"
+            },
+            {
+              "title": "作者原始归档40e56bab的五项主定理",
+              "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/40e56bab/src/Main.lean",
+              "date": "11-20归档；11-23实读"
+            },
+            {
+              "title": "Michael Rubinstein 原始验证报告与逐步日志",
+              "url": "https://mrubinst.github.io/grh-lean-verification/",
+              "date": "11-21 10:06:58 UTC完成其四项检查；11-23实读"
+            },
+            {
+              "title": "Andrew Sutherland MIT原始验证状态页",
+              "url": "https://math.mit.edu/~drew/grh/",
+              "date": "更新11-22 16:20 UTC（北京时间11-23 00:20）；11-23实读"
+            },
+            {
+              "title": "MIT命题对照的con-leche原日志",
+              "url": "https://math.mit.edu/~drew/grh/con-leche-compare.log",
+              "date": "11-21核验；11-23实读"
+            },
+            {
+              "title": "Mathlib固定提交0df444a3的黎曼猜想定义",
+              "url": "https://github.com/leanprover-community/mathlib4/blob/0df444a3/Mathlib/NumberTheory/LSeries/RiemannZeta.lean",
+              "date": "验证所用固定版本；11-23实读"
+            },
+            {
+              "title": "Alpöge本人主页与Anthropic所属说明",
+              "url": "https://alpo.ge/",
+              "date": "11-23实读"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "papers",
+      "title": "本周论文跟进：测准进步，再讨论提效",
+      "kicker": "02 / RESEARCH FOLLOW-UP",
+      "items": [
+        {
+          "title": "Agent自改进：先确认能分清真进步和运气",
+          "label": "11月18日首投 · 作者实验／评测方法预印本",
+          "body": "这项研究把 Agent 自改进拆成“提出更好方案”和“选中更好方案”：固定模型权重，让系统修改提示词、技能和工作设施，再反复测试。作者研究七种方法、六款模型，累计超过一千万次模型调用；在 Terminal-Bench 的固定候选池中，只看一次执行成绩来选择，选中较好技能的概率为49.7%，接近随机。它提醒开发者先做重复评测、检查误差范围，但结论主要针对冻结权重的外部技能演化，不能推成所有自我改进或强化学习都无效。",
+          "meaning": "一次分数变高可能只是测试噪声，自动保留改动会把运气误当改进。除了重复测最终成功率，也可记录修改后是否运行测试等过程指标，分别检查提案和选择环节。",
+          "limit": "作者主方差实验涵盖四套Agent基准、150种配置与1,030次独立演化运行，成本更高的实验只用部分模型，并非七方法乘六模型的完整覆盖。49.7%±1.9是Terminal-Bench v2.1上100个候选技能、11任务的固定池中一次执行选择的两两准确率及95%后验可信区间半宽，不能当通用Agent成功率；原生GEPA与SkillOpt-Lite两次执行选择约48.6%。候选层证据只在该终端任务域，改权重的RL、确定性程序演化与更强未来模型是否相同仍未知。作者建议的过程指标也只是诊断，不能替代任务验收；本站未独立复现。",
+          "sources": [
+            {
+              "title": "原论文摘要与首投记录",
+              "url": "https://arxiv.org/abs/2611.23068",
+              "date": "2026-11-18 00:57 北京时间首投；11-23核实"
+            },
+            {
+              "title": "v1全文：方法、实验结果与限制",
+              "url": "https://arxiv.org/html/2611.23068v1",
+              "date": "2026-11-23 实际阅读"
+            }
+          ]
+        },
+        {
+          "title": "NarrowSpec：给大模型配更瘦的“打草稿助手”",
+          "label": "11月18日首投 · 作者实验／推理工程",
+          "body": "NarrowSpec 让小模型先打草稿、再由大模型核对，但把草稿模型内部宽度缩到一半或四分之一，并加入衔接层，减少每次起草的计算。作者用两类草稿、两款目标模型测试880条提示，在单请求、温度为零时，B200上生成阶段速度为全宽草稿的1.06–1.12倍，DGX Spark为1.13–1.44倍。这是特定硬件与训练预算下的收益，统计排除了读入提示词阶段，不能说整个聊天或所有模型都同样变快，也不代表推理答题能力变强。",
+          "meaning": "提速未必只能换更强显卡；给辅助模型选择合适宽度、减少数据搬运，也可能改善部署效率。应在自己的目标模型、硬件、并发和上下文长度下重新测。",
+          "limit": "测试草稿为DFlash和EAGLE-3，目标为Qwen3-8B NVFP4与GPT-OSS-20B MXFP4，主服务为SGLang0.5.18 nightly、B200及GB10。上述倍数是生成阶段每输出token耗时的反比，排除每轮包含prefill的首个decode step；比较基线是同训练数据预算的全宽草稿，不是无推测解码基线。各宽度仅一次训练、一个种子，未训练到统一收敛；窄化可能降低草稿被接受长度，不是最终答案准确率下降。上下文只扫到32K，KV注意力未随宽度缩小，更长上下文的收益可能减小；本站未复现。",
+          "sources": [
+            {
+              "title": "原论文摘要与首投记录",
+              "url": "https://arxiv.org/abs/2611.23835",
+              "date": "2026-11-18 12:40 北京时间首投；11-23核实"
+            },
+            {
+              "title": "v1全文：方法、实验结果与限制",
+              "url": "https://arxiv.org/html/2611.23835v1",
+              "date": "2026-11-23 实际阅读"
+            }
+          ]
+        },
+        {
+          "title": "PMD：少几步生成图片，也尽量保留不同画法",
+          "label": "11月20日北京时间首投 · 作者实验／扩散蒸馏",
+          "body": "PMD训练一个生成图片的“学生”，去学习教师对同一噪声可能产生的多种合理结果，而非只模仿一个常见答案，减少快速生成时的画面雷同。作者对比原版四步FLUX.2 [klein] 4B与PMD版：1,632条提示各八个种子的Vendi多样性分数分别为2.32和3.37，另在COCO一万条提示上的FID分别为24.58和24.12，较低更好。它给少步生成保留创意提供路线，但多样性不等于每张图更准确；训练仍需多次学生采样和额外对抗损失，结果尚属作者实验。",
+          "meaning": "图片生成速度、是否听懂提示词、画面质量与多样性，需要分别衡量。加速后若总画出同一种构图，单看一张样图或综合分可能看不出来。",
+          "limit": "主图像实验为SDXL和FLUX.2 [klein] 4B、1024×1024，主要比较四次网络评估；2.32→3.37是Vendi多样性分数，来自PartiPrompts1,632提示×8种子，FID24.58→24.12则用COCO2014的10K提示，两个数字不是同一评测集，也不是人类偏好分。PMD未在所有提示遵循或偏好指标领先，理论完整恢复教师分布要求零总体损失等理想条件，不能当有限训练保证。作者报告8张L40、2,000次学生更新、每状态4次学生采样并用GAN损失；本期未复现实验，也不据图像主表宣称视频普遍领先。",
+          "sources": [
+            {
+              "title": "原论文摘要与首投记录",
+              "url": "https://arxiv.org/abs/2611.26629",
+              "date": "2026-11-20 02:59 北京时间首投；11-23核实"
+            },
+            {
+              "title": "v1全文：方法、实验结果与限制",
+              "url": "https://arxiv.org/html/2611.26629v1",
+              "date": "2026-11-23 实际阅读"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "研究者讨论：长期尺度与知识沉淀",
+      "kicker": "03 / PEOPLE & DIRECTIONS",
+      "items": [
+        {
+          "title": "Pachocki：预测误差能否成为观察模型进步的长期刻度？",
+          "label": "11 月 22 日本人文章 · 内部测量与方向观点",
+          "body": "OpenAI 首席科学家 Jakub Pachocki 提议用模型预测下一个词时的误差，长期观察预训练进步，并公开内部固定代码测试集上的部分数据：GPT-3.5 的对数困惑度约0.99，GPT-4约0.91，较低表示预测更准。他认为 AI 参与预训练算法研究可能在2027年带来明显加速，并呼吁厂商建立共同测量与发展节奏标准。这是负责人基于内部观察的提案与预测，测试集并未成为公开跨厂商标准，不能把这些数值当通用智力分数或确定时间表。",
+          "meaning": "长期跟踪可以同时看底层训练指标和真实任务表现；一个指标下降，仍需检查它是否转化成更可靠的代码、推理或研究结果。",
+          "limit": "作者任职于发布方。原文承认不同数据集难比较、预测误差不直接对应用户任务，也不能涵盖思维链等后训练收益；2026年的主要加速仍被归因为长期研究与算力投入，不能改写成已实现完全自动自我改进。本站仅转述原文，未独立核验其私有数据。",
+          "sources": [
+            {
+              "title": "Jakub Pachocki · Perplexity and Intelligence",
+              "url": "https://openai.com/index/perplexity-and-intelligence/",
+              "date": "2026-11-22 发布；11-23全文实读"
+            }
+          ]
+        },
+        {
+          "title": "Harrison Chase：让 Agent 报告知识缺口，再由专门流程修订",
+          "label": "11 月 21 日本人文章 · 团队工程经验与观点",
+          "body": "LangChain 的 Harrison Chase 把企业 Agent 需要的知识分成三类：办事步骤、业务定义，以及去哪里查询最新数据；已有可靠数据库时，应保存查询指引，避免再抄一份容易过期的数据。他介绍的“知识工厂”让做任务的 Agent 标记缺失或错误，再由后台维护 Agent 结合原始资料、运行记录和用户纠正，定期更新共享知识。这提供了把经验沉淀成下次可用说明的路径，但文章没有给出对照实验或量化收益，不能当作所有企业已验证的最佳方案。",
+          "meaning": "对这个看板，值得借鉴的是保留来源、纠错记录和统一更新入口；它是一种流程设计思路，不代表本站已接入文中产品。",
+          "limit": "作者来自 LangChain，文章同时介绍自家产品和内部实践，存在商业关联。共享知识仍需检查来源、冲突和时效，后台维护也可能写错；存储格式尚无统一标准，不能把某个图数据库或厂商平台当作必要条件。",
+          "sources": [
+            {
+              "title": "Harrison Chase · How to build a knowledge factory",
+              "url": "https://www.langchain.com/blog/knowledge-factory",
+              "date": "2026-11-21 发布；11-23全文实读"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "技术栈：强化学习也需要好的生成服务",
+      "kicker": "04 / TRAINING INFRASTRUCTURE",
+      "items": [
+        {
+          "title": "Dynamo 的强化学习技术栈：先减少生成样本时的空等",
+          "label": "11 月 19 日技术说明 · 厂商工程报告",
+          "body": "NVIDIA 介绍把 Dynamo 放在强化学习框架与推理机器之间，处理生成训练轨迹时的排队、重复上下文和权重同步，好比让练习系统少排队、少重复读题。方法包括按缓存与负载分配请求、用 ModelExpress 传输权重增量，以及受支持配置下的故障恢复；评分、更新参数和判断样本是否可训练仍由训练框架负责。文中称 H Company 的平均训练步耗时最多降低20%、GPU小时最多降低5%，但未给出完整同条件对照，不能解读成所有模型推理都提速20%。",
+          "meaning": "后训练越来越需要把学习算法与生成样本的服务系统一起优化；真正要看的，是单位预算能得到多少合格样本，而不只是每秒生成多少词。",
+          "limit": "这是 NVIDIA 团队的技术与合作方案例报告，本站未独立复现。原文没有提供这些案例完整的模型、硬件、任务、原始数据和质量对照；权重更新最多15倍等数字属于特定分发环节，不等于整个训练或模型能力提高15倍。实际收益取决于重复上下文、长尾任务、网络与算法允许的权重滞后。",
+          "sources": [
+            {
+              "title": "NVIDIA · Reducing Rollout Bottlenecks in Reinforcement Learning with NVIDIA Dynamo",
+              "url": "https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo",
+              "date": "2026-11-19 发布；11-23全文实读"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型观察：保留型号与事件边界",
+      "kicker": "05 / MODEL WATCH",
+      "items": [
+        {
+          "title": "模型巡检：暂未核实新发布，旧仓库维护不算迭代",
+          "label": "11 月 23 日定时核实 · 无新增模型事件",
+          "body": "本轮复查11家核心厂商的官方发布、开发日志与模型目录，在读通材料中未核实到新增首发、版本、开放权重或系统卡事件。八家官方HF组织各抽样最近3个仓库，24项提交标识均与昨天一致，已入档型号保持原记录。部分入口仍陈旧或只提供动态页面，因此这只是一次定时检索结果，不能理解成全行业今天没有新模型。",
+          "meaning": "模型版本、渠道接入、文档更新与仓库维护分开记录。网站继续保留精确型号与原始证据，来源重新读取成功本身不是能力提升。",
+          "limit": "Meta博客仍停在7月，Qwen Research正文为动态壳，部分闭源渠道覆盖有限；Meta及Mistral首轮网络失败后有限重试读通。阿里云11/21文档更新不改变11/20 Macaron渠道事件日期，Mistral的Le Chonk权重公告为10/29，均不当本周新发布。",
+          "sources": [
+            {
+              "title": "OpenAI API更新日志",
+              "url": "https://developers.openai.com/api/docs/changelog",
+              "date": "11-23实读；最新模型条目11-19"
+            },
+            {
+              "title": "Anthropic模型发布目录",
+              "url": "https://www.anthropic.com/news/models",
+              "date": "11-23实读；最新型号条目11-09"
+            },
+            {
+              "title": "Gemini API更新日志",
+              "url": "https://aistudio.google.com/docs/changelog",
+              "date": "11-23实读；最新条目11-19"
+            },
+            {
+              "title": "Google DeepMind模型卡目录",
+              "url": "https://deepmind.google/models/model-cards/",
+              "date": "11-23实读；最新卡11-18"
+            },
+            {
+              "title": "Mistral官方新闻与原始日期",
+              "url": "https://mistral.ai/news/",
+              "date": "11-23实读；Le Chonk10-29，Studio11-05"
+            },
+            {
+              "title": "阿里云模型更新日志",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+              "date": "11-23实读；文档更新11-21，具体事件11-20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "title": "能力对比：原分、配置与数据新鲜度",
+      "kicker": "06 / BENCHMARK CHECK",
+      "items": [
+        {
+          "title": "评测复核：原分未变，Mini 的思考档仍未披露",
+          "label": "11 月 23 日实际读取 · 官方原始榜单与第三方快照，非本站复测",
+          "body": "LiveBench 仍为 11 月 6 日目录、39 条型号／配置记录，CSV 原分、分类权重、官网档位元数据和备注与昨天逐字节相同。AA 八款型号的 40 项成绩与配置也未变，Mini 继续保留“思考档位未披露”，不把 Small 或其他档位移给它。SWE Verified 仍有 180 条独立 Agent 提交，最新收录日期为 2 月 26 日；来源读通并不代表已覆盖最新模型。",
+          "meaning": "日更需要核实来源是否有实质变化，不能把刷新页面或重新排序写成模型能力进展。",
+          "limit": "本轮必要原始材料均读通；Mythos 的两个精确 AA 页面仍为404，不据此推断没有发布，也不估算补分。缺成绩不等于零，抓取日不等于评测日。",
+          "sources": [
+            {
+              "title": "LiveBench 官方原始 CSV",
+              "url": "https://livebench.ai/data/20261106/table.csv",
+              "date": "版本2026-11-06；11-23读取"
+            },
+            {
+              "title": "同版本分类与官方权重",
+              "url": "https://livebench.ai/data/20261106/categories.json",
+              "date": "11-23实际读取"
+            },
+            {
+              "title": "AA Mini 精确原型号页",
+              "url": "https://artificialanalysis.ai/models/inkling-2-mini",
+              "date": "11-23实际读取；effort未披露"
+            },
+            {
+              "title": "AA 精确Mini/Small对照",
+              "url": "https://artificialanalysis.ai/models/comparisons/inkling-2-mini-vs-inkling-2-small",
+              "date": "11-23实际读取"
+            },
+            {
+              "title": "SWE 官方原始提交数据",
+              "url": "https://github.com/SWE-bench/swe-bench.github.io/blob/master/data/leaderboards.json",
+              "date": "11-23读取；Verified最新提交2026-02-26"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "method",
+      "title": "来源巡检与覆盖范围",
+      "kicker": "07 / EVIDENCE & COVERAGE",
+      "items": [
+        {
+          "title": "来源巡检：周末空索引不等于行业没有消息",
+          "label": "11 月 23 日实际巡检 · 来源状态与去重",
+          "body": "八个白名单仓库的 Releases 与三个精选 RSS 本轮均读通；Transformers 5.24、LangGraph 1.2.24 等已收录版本不重复发稿，llama.cpp 最新条目和 Gemini CLI nightly 也未写成正式版突破。AINews 最新索引仍为11月21日，Interconnects为11月14日，Import AI为11月16日，尚未见新一期就不凑更新。HF已回查近七天：周末批次为空、当日查询报400；这些是入口的返回状态，不代表整个 AI 行业没有新研究。",
+          "meaning": "先确认材料日期和实际内容，再判断是不是新证据；社区热度只用于发现候选，结论回到作者、论文与原始数据。",
+          "limit": "补充 arXiv API 查询两次超时，所选论文的原摘要与全文已读通；不把补充检索失败解释成没有新论文。HF的当日错误文本与其他已读批次范围并不一致，按原始响应记录，不猜平台原因。定时检索可能漏收，部分动态或陈旧入口不能保证完整覆盖；未配置 Tavily、Exa 或 AA API key，不声称网站已实时订阅这些接口。",
+          "sources": [
+            {
+              "title": "AINews 官方 RSS",
+              "url": "https://latent.space/feeds/news.xml",
+              "date": "11-23实读；最新索引11-21"
+            },
+            {
+              "title": "Interconnects 本人文章 RSS",
+              "url": "https://www.interconnects.ai/feed",
+              "date": "11-23实读；最新条目11-14"
+            },
+            {
+              "title": "Import AI 本人文章 RSS",
+              "url": "https://importai.substack.com/feed",
+              "date": "11-23实读；最新条目11-16"
+            },
+            {
+              "title": "HF 当日索引查询",
+              "url": "https://huggingface.co/api/daily_papers?date=2026-11-23",
+              "date": "11-23实读；返回400，保留原始错误文本"
+            },
+            {
+              "title": "arXiv 官方合并 RSS",
+              "url": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.LG",
+              "date": "11-23实读；批次11-22为空"
+            },
+            {
+              "title": "HN 按时间发现入口",
+              "url": "https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story&hitsPerPage=8&numericFilters=created_at_i%3E1794844800",
+              "date": "11-23实读；发帖时间不当原文发布日期"
+            },
+            {
+              "title": "arXiv 官方补充查询（本轮超时）",
+              "url": "https://export.arxiv.org/api/query?search_query=%28cat%3Acs.AI+OR+cat%3Acs.CL+OR+cat%3Acs.LG%29+AND+submittedDate%3A%5B202611170000+TO+202611230204%5D&start=0&max_results=3&sortBy=submittedDate&sortOrder=descending",
+              "date": "11-23两次查询超时；非无新闻结论"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "形式化证明",
+      "explanation": "把定义、命题和推理写成严格代码，再由证明检查器逐步核查。还要确认写下的命题正是想证明的问题。"
+    },
+    {
+      "term": "公理与内核",
+      "explanation": "公理是证明允许依赖的基础规则；内核是检查每一步推理的核心程序。只用标准公理不等于零公理，不同内核实现的检查可提供额外证据。"
+    },
+    {
+      "term": "困惑度／对数困惑度",
+      "explanation": "衡量模型预测测试数据时有多意外，较低通常说明预测更准；依赖题集，不能直接当跨厂商通用智力分数。"
+    },
+    {
+      "term": "评测噪声",
+      "explanation": "同一方案多跑几次，成绩也可能因采样、环境和任务选择而波动。一次更高不一定是改动本身有效。"
+    },
+    {
+      "term": "推测解码",
+      "explanation": "让便宜的小模型先提出一串候选词，再由目标大模型核对；通常用于加快生成，不是把小模型回答直接当最终答案。"
+    },
+    {
+      "term": "扩散蒸馏",
+      "explanation": "训练较快的学生模型，学习原本需要多步生成的教师模型；要分别检查速度、图像质量、提示遵循与多样性。"
+    },
+    {
+      "term": "Rollout／训练轨迹",
+      "explanation": "模型完成一次练习时产生的回答、行动与环境反馈。强化学习先生成这些轨迹，再由训练框架评分和更新参数。"
+    }
+  ]
+}

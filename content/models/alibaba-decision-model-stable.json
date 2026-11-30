@@ -1,0 +1,72 @@
+{
+  "id": "alibaba-decision-model-stable",
+  "kind": "model-release",
+  "model": "阿里云 decision-model 正式版",
+  "family": "百炼 Decision Model",
+  "vendor": "阿里云百炼 / Alibaba Cloud Model Studio",
+  "eventDate": "2026-11-25",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-28",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文字、图片输入",
+    "分类、是非判断与评分输出"
+  ],
+  "summary": "阿里云百炼 11 月 25 日上架 decision-model 正式版，可一次为同一份文字、图片或业务资料做多项分类、是非判断和评分，并返回每个选项的概率。相比只接收文字、输入上限 65,536 Token 的预览版，正式版支持图片，输入上限增至 268,288 Token。它适合做工单分流或结果初筛，官方未提供可直接比较的准确率数据。",
+  "changes": [
+    "请求可以同时问该交给哪个部门、是否需要升级和严重程度几级，模型一次处理并返回结构化结果。",
+    "正式版资料列出 268,288 Token 输入上限，比预览版 65,536 Token 更长，并新增图像输入。",
+    "公开规格将通用 JSON Mode 标为不支持。任务专用接口会直接返回固定格式的结果。",
+    "阿里云中国站的 11 月 26 日分区域记录新增法兰克福、东京和中国香港的上架信息，也列出弗吉尼亚。"
+  ],
+  "useCases": [
+    "根据工单内容和截图做分类或分流",
+    "根据业务状态生成初筛评分供工作人员复核",
+    "为 Agent 路由选择候选流程并附概率"
+  ],
+  "limits": [
+    "厂商未公开参数或可本地部署的权重。",
+    "规格页只核实北京和新加坡的售价和额度，其他已公布区域价格、限流及现场可用性尚未核实。",
+    "无函数调用、联网搜索、批量推理和模型调优。概率仍需用真实业务数据验证。"
+  ],
+  "previousModel": "decision-model-preview（同产品预览版）",
+  "comparison": {
+    "capability": "官方规格确认输入窗口扩大并增加图像输入。未提供可直接比较的数据来判断准确率、置信度校准或耗时的变化。",
+    "access": "11 月 25 日首发记录涵盖北京和新加坡。国际日志对弗吉尼亚标注 11 月 25 日，中国站分区日志对弗吉尼亚、法兰克福、东京和中国香港标注 11 月 26 日。本轮未实际调用各区域 API。",
+    "cost": "规格标价新加坡和北京每百万输入 Token 0.042 美元，表内仅列输入项。预览版规格注明限时免费。弗吉尼亚、法兰克福、东京和中国香港价格未核实。",
+    "evidence": "官方地域上线日志、正式版与预览版规格及任务接口说明。没有查到可直接比较的独立同条件测评。 中国站分区日志新增区域条目，两个站点的弗吉尼亚条目标注日期不同。"
+  },
+  "sources": [
+    {
+      "title": "阿里云国际站上架与更新",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+      "date": "2026-11-25 新加坡、弗吉尼亚条目"
+    },
+    {
+      "title": "阿里云中国站上架与更新",
+      "url": "https://help.aliyun.com/en/model-studio/newly-released-models",
+      "date": "2026-11-25 北京条目"
+    },
+    {
+      "title": "decision-model 正式版规格与价格",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/decision-model-stable",
+      "date": "2026-11-25 规格更新"
+    },
+    {
+      "title": "decision-model-preview 规格",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/decision-model-preview",
+      "date": "2026-10-11 规格更新"
+    },
+    {
+      "title": "官方 Decision Model 接口",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/decision-model-api",
+      "date": "2026-11-26 文档实读"
+    },
+    {
+      "title": "阿里云中国站按地域上架与更新",
+      "url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "date": "2026-11-26 弗吉尼亚、法兰克福、东京、中国香港"
+    }
+  ]
+}

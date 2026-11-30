@@ -1,0 +1,267 @@
+{
+  "date": "2026-11-11",
+  "title": "AI 观察室日报｜新模型扩大开放，Agent 开始交付可检查的证明",
+  "subtitle": "2026 年 11 月 11 日 · 北京时间归档｜回看 11 月 5–11 日已公开材料，优先收录昨日以来的新增证据",
+  "tags": [
+    "模型迭代",
+    "形式化验证",
+    "强化学习",
+    "训练效率",
+    "开放权重"
+  ],
+  "summary": [
+    "Google 扩大开放 Gemini 4 Carbon，并向伙伴推出 Robotics 2.5。MiniMax H3-Image 已上传真实图像权重，使用范围受自定义许可约束。",
+    "AlphaProof Code 让 Agent 写证明、Lean 检查证明。Scale 的 PPO/GRPO 对比研究说明，训练批量和价值估计模型的成本要一起看。",
+    "技术栈关注实验交接和训练系统优化。归档已连续到昨日，评测源能读取，LiveBench 数据版本仍为 11 月 6 日。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "近期技术进展",
+      "kicker": "01 / RECENT SIGNALS",
+      "items": [
+        {
+          "title": "AlphaProof Code 把软件承诺接到可检查的证明上",
+          "label": "11 月 10 日原站发布 · 研究系统",
+          "body": "Google DeepMind 介绍了一个由人审核规格、Agent 编写证明、Lean 逐步检查的流程，用于验证 libsignal 核心协议的特定性质。团队生成约 650 万行证明，连接到指定的 AArch64 编译代码，并依靠约 2.6 万行可信规格与机器语义作为基础。人需要先确定究竟要验证哪项承诺，以及哪些环境假设成立。",
+          "meaning": "对重要软件，可以把期望行为写成明确规则，让机器检查代码是否满足规则。",
+          "limit": "结论限于论文所列的构建、协议性质和假设，完整应用、线程与系统行为仍有覆盖范围边界。",
+          "sources": [
+            {
+              "title": "Google DeepMind 技术介绍",
+              "url": "https://deepmind.google/blog/introducing-alphaproof-code/",
+              "date": "2026-11-10 原站日期"
+            },
+            {
+              "title": "AlphaProof Code 技术论文",
+              "url": "https://google-deepmind.github.io/code-verification/",
+              "date": "2026-11-10 原站日期"
+            }
+          ]
+        },
+        {
+          "title": "PPO 与 GRPO，训练批量会改变优劣",
+          "label": "11 月 10 日原站发布 · 研究对比",
+          "body": "Scale 团队通过超过 1,200 次训练比较 PPO 和 GRPO，其中 96 次使用语言模型。小批量、较小算力预算时，训练中的价值估计模型可能让 PPO 更省试做成本；批量足够大时，GRPO 可以追平或超过较依赖价值估计的配置。作者据此建议把批量与价值估计的依赖程度一起调。",
+          "meaning": "训练时，每轮试做多少次，以及要不要额外训练一个估计结果好坏的模型，会一起影响总费用。",
+          "limit": "语言模型每个场景只用一个底座，终端任务只有一个训练随机种子。价值估计模型还看到了执行模型看不到的训练信息，算力为 H100 小时估算。",
+          "sources": [
+            {
+              "title": "Scale 团队作者文章",
+              "url": "https://labs.scale.com/blog/to-critic-or-not-to-critic-grpo-vs-ppo",
+              "date": "2026-11-10 原站日期"
+            },
+            {
+              "title": "PPO 与 GRPO 对比论文",
+              "url": "https://static.remotasks.com/uploads/6a8dcf7f9a28fc4d7f8ba553/GRPO_vs_PPO.pdf",
+              "date": "2026-11-10 原站日期"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型更新",
+      "kicker": "02 / MODEL WATCH",
+      "items": [
+        {
+          "title": "Gemini 4 Carbon 扩大到付费 API 和消费产品",
+          "label": "北京时间 11 月 11 日 · 开放范围更新",
+          "body": "Google 将此前受限预览的 Carbon 开放给付费 API 开发者和企业，Ultra 用户按产品逐步获得访问。模型基于 Argon，使用更多思考 token 处理复杂任务，支持文本、图像、音频和视频输入，并输出文本。入门 API 价格到 11 月 30 日为每百万输入/输出 token 2/10 美元，之后为 4/20 美元。",
+          "meaning": "需要较长推理的任务，可以按相同题目、预算和等待时间检验实际收益。",
+          "limit": "本条记录访问范围扩大，模型卡列出幻觉、偶发变慢和超时。早期受限版与公开版的同条件性能数据未提供。",
+          "sources": [
+            {
+              "title": "Google 扩大开放公告",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+              "date": "原站 11-10；北京时间 11-11 00:00"
+            },
+            {
+              "title": "Carbon 官方模型卡",
+              "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+              "date": "2026-11-10"
+            },
+            {
+              "title": "Gemini 4 Carbon模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=gemini-4-carbon",
+              "date": "2026-11-11"
+            }
+          ]
+        },
+        {
+          "title": "Robotics 2.5 向机器人合作伙伴逐步开放",
+          "label": "北京时间 11 月 10 日 23:00 · 伙伴访问",
+          "body": "Gemini Robotics 2.5 把视觉和语言指令转换成动作，官方报告了工具操作、柔性物体及多步骤任务的改善。Google 公布奔驰产线零件分拣试点，报告成功率 96%，并逐步向机器人伙伴提供访问。试点的任务流程和环境是评估这个数字的必要条件。",
+          "meaning": "机器人能力开始进入具体生产流程，阅读结果时要同时看物体、动作、本体和现场条件。",
+          "limit": "未提供公开权重和公开价格，换场景后的表现需要单独验证。",
+          "sources": [
+            {
+              "title": "Gemini Robotics 2.5 官方技术文",
+              "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+              "date": "北京时间 2026-11-10 23:00"
+            },
+            {
+              "title": "Gemini Robotics 2.5模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=gemini-robotics-2-5",
+              "date": "2026-11-11"
+            }
+          ]
+        },
+        {
+          "title": "MiniMax H3-Image 已有可下载权重",
+          "label": "11 月 10 日晚上传 · 11 月 11 日技术文",
+          "body": "MiniMax 将 H3 的图像能力独立为 H3-Image，用六步采样统一生成和编辑，模型卡列出最多 16 张参考图和约 1600 万像素输出。主仓库已上传实际 DiT 分片与 VAE，随后补充 Diffusers 格式。自部署还需要文本编码器与合适硬件，许可对地区、营收规模和托管服务有具体要求。",
+          "meaning": "本地研究者可以检查真实权重文件，再按模型卡准备推理环境。",
+          "limit": "vLLM 的高分辨率速度示例使用 4 张 H200、并发 1，家用显卡的速度与显存需求需要另测。",
+          "sources": [
+            {
+              "title": "MiniMax H3-Image 技术文",
+              "url": "https://www.minimax.io/blog/minimax-h3-image",
+              "date": "北京时间 2026-11-11 00:23"
+            },
+            {
+              "title": "模型卡与真实文件",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+              "date": "首批权重北京时间 11-10 22:50"
+            },
+            {
+              "title": "MiniMax 自定义许可",
+              "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE",
+              "date": "2026-11-11"
+            },
+            {
+              "title": "MiniMax H3-Image模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=minimax-h3-image-weights",
+              "date": "2026-11-11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "技术栈与研究论文",
+      "kicker": "03 / PRACTICAL STACK",
+      "items": [
+        {
+          "title": "ReproBridge 给下一次实验留下完整交接",
+          "label": "11 月 6 日北京时间提交 · 近期预印本",
+          "body": "Google 研究者把复现实验时修过的代码、环境依赖、运行脚本和操作理由存成标准化交接包，再让新会话独立重跑，由审计程序核对日志。在 36 篇 ICML 论文、387 个实验、四个模型的研究中，平均复现成功率从 76.4% 升到 92.6%，下游 API 费用下降 19.7%。",
+          "meaning": "下次 Agent 接手时，能看到上次改过什么、为什么改，以及怎样重新得到结果。",
+          "limit": "构建交接包、GPU、审计与维护费用另计。研究仍属预印本，作者称代码和数据待审核后公开。",
+          "sources": [
+            {
+              "title": "ReproBridge 论文全文",
+              "url": "https://arxiv.org/html/2611.08452v1",
+              "date": "UTC 11-05 提交；北京时间 11-06 02:45"
+            }
+          ]
+        },
+        {
+          "title": "InfraRSI 先固定任务，再优化训练速度",
+          "label": "11 月 10 日公开批次 · 研究预印本",
+          "body": "InfraRSI 让 Agent 在固定训练任务、损失函数和计时范围内找瓶颈，再联动调整启动参数与计算代码。每次改动都检查数值、源码和计时噪声，把通过的经验留下，在四个 H100/H200 工作负载上得到 1.83 倍几何平均加速，最高为 2.75 倍。",
+          "meaning": "优化训练系统时，可以让 Agent 提改动，但任务定义和验收标准需要保持可核对。",
+          "limit": "只有四个指定硬件负载，数值检查覆盖短窗训练，完整收敛与更多硬件仍需验证。",
+          "sources": [
+            {
+              "title": "InfraRSI 论文全文",
+              "url": "https://arxiv.org/html/2611.11558v1",
+              "date": "UTC 11-08 提交；11-10 公开批次"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "长期方向观察",
+      "kicker": "04 / RESEARCH DIRECTIONS",
+      "items": [
+        {
+          "title": "从会用工具，走到能重复检查的交付",
+          "label": "3 月至 11 月 · 基于原文的编辑观察",
+          "body": "3 月的 GPT-5.4 将电脑操作与长任务放进通用模型，模型开始跨应用执行工作。近期 AlphaProof Code 把交付接到形式化规则与机器检查，ReproBridge 则保存下一次重跑需要的环境与操作。把这些材料连起来看，工具使用之后的进展越来越依赖明确验收和可重复执行。",
+          "meaning": "评估一个 Agent 时，除了看它做过什么，也能检查别人接手后能否重跑和复核。",
+          "limit": "这是对几个案例的编辑归纳，产品使用、形式化证明和论文复现各有评价范围。",
+          "sources": [
+            {
+              "title": "GPT-5.4 发布与电脑操作",
+              "url": "https://openai.com/index/introducing-gpt-5-4/",
+              "date": "2026-03-05"
+            },
+            {
+              "title": "AlphaProof Code 技术论文",
+              "url": "https://google-deepmind.github.io/code-verification/",
+              "date": "2026-11-10 原站日期"
+            },
+            {
+              "title": "ReproBridge 论文全文",
+              "url": "https://arxiv.org/html/2611.08452v1",
+              "date": "UTC 11-05 提交；北京时间 11-06 02:45"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "title": "评测与归档核对",
+      "kicker": "05 / DATA CHECK",
+      "items": [
+        {
+          "title": "两个评测源读取正常，版本与昨日一致",
+          "label": "11 月 11 日核实 · 官方公开数据",
+          "body": "已实际读通 LiveBench 11 月 6 日版 CSV 和同目录分类权重，仍为 33 个型号条目，两份文件内容与昨日一致。站内刷新接口也成功返回 LiveBench 和 SWE-bench Verified，后者仍有 180 条提交，最新收录日期为 2 月 26 日。11 月 4 日至 10 日的日报连续完整。",
+          "meaning": "对比新模型时，可以看到每个榜单对应的数据版本、型号与 Agent 设置。",
+          "limit": "新版型号未收录时保留缺分，厂商另一套测试的结果仍按原来源呈现。模型监测按日进行，可能漏收后续发布。",
+          "sources": [
+            {
+              "title": "LiveBench CSV",
+              "url": "https://livebench.ai/data/20261106/table.csv",
+              "date": "2026-11-06 数据版本"
+            },
+            {
+              "title": "LiveBench 分类权重",
+              "url": "https://livebench.ai/data/20261106/categories.json",
+              "date": "2026-11-06 数据版本"
+            },
+            {
+              "title": "SWE 官方提交数据",
+              "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
+              "date": "2026-11-11"
+            },
+            {
+              "title": "站内能力评测",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&modeltab=benchmarks",
+              "date": "2026-11-11"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "形式化规格",
+      "explanation": "用精确规则写出软件应该满足的条件，以便逐步检查。"
+    },
+    {
+      "term": "Lean",
+      "explanation": "把数学或软件性质写成机器可以检查的证明的语言与工具。"
+    },
+    {
+      "term": "Critic",
+      "explanation": "强化学习训练中的价值估计模型，用来估计某个状态或动作的预期结果。"
+    },
+    {
+      "term": "训练批量",
+      "explanation": "每轮更新模型之前，收集或使用多少条训练样本。"
+    },
+    {
+      "term": "DiT",
+      "explanation": "用 Transformer 进行扩散生成的模型结构，常用于图像和视频生成。"
+    }
+  ]
+}

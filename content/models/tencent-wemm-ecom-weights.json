@@ -1,0 +1,65 @@
+{
+  "id": "tencent-wemm-ecom-weights",
+  "kind": "model-release",
+  "model": "腾讯微信 WeMM-Ecom",
+  "family": "WeMM-Ecom",
+  "vendor": "腾讯微信视觉",
+  "eventDate": "2026-11-24",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-30",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文字、图片、多图与视频输入",
+    "文本输出"
+  ],
+  "summary": "腾讯微信视觉团队公开了五款读图、看视频的电商模型，可以在同一套权重上切换快速直答和多步推理。训练先逐步加入更多商品资料，再让模型练习抽取证据和按规则判断。最大的 35B-A3B 在作者的 28 项电商评测中平均 74.35 分，其中 23 项由团队自建。",
+  "previousModel": "五款分别从 Qwen3.5 的同规模型号继续训练。这是 WeMM-Ecom 系列首次公开记录。",
+  "changes": [
+    "四款较小型号为 0.8B、2B、4B 和 9B，另有总参数约 350 亿、每个词元激活约 30 亿的混合专家版。",
+    "两阶段继续预训练逐步提高电商样本比例，随后用蒸馏和强化学习训练快答、慢思考两个模式。",
+    "Hugging Face 显示五个 BF16 仓于北京时间 11 月 23 日上传权重。本站用 GitHub 明示首次公开发布的提交日 11 月 24 日作为事件日期。"
+  ],
+  "useCases": [
+    "从商品主图和详情页读出型号、尺寸、包装规格，支持按图找货。",
+    "帮助整理直播商品信息、辅助审核电商内容。"
+  ],
+  "limits": [
+    "74.35 分是厂商自测的指定 28 项电商题集均分，23 项为内部题集，本轮未找到独立同条件复测。",
+    "旗舰的 30 亿激活参数指每个词元使用的一部分参数。部署显存仍取决于整套权重的格式、上下文和并发。",
+    "本轮抽查读取了五套 BF16 仓各一个实际权重分片，另有 FP8、GPTQ、GGUF 候选格式，部署前需按所选格式检查运行支持。"
+  ],
+  "comparison": {
+    "capability": "作者报告在中英电商任务上相对同规模 Qwen3.5 有改善，给出 28 项电商与 64 项公开通用题集。测试集、配置和指标需要逐项核对。",
+    "access": "五套 BF16 的权重抽查均返回实际字节。权重仓五份许可证标为 Apache 2.0，并保留上游署名和许可。官方仓列出 Transformers、vLLM、SGLang 与 llama.cpp 的运行方式。",
+    "cost": "权重可下载并自行部署，实测成本取决于所用硬件和量化格式。本轮未核实官方托管 API 费率。",
+    "evidence": "腾讯团队 GitHub 首次公开发布提交、作者预印本、官方权重集合及五份许可证。"
+  },
+  "sources": [
+    {
+      "title": "腾讯 GitHub 首次公开发布提交",
+      "url": "https://github.com/Tencent/WeMM-Ecom/commit/42f2a0e1d9a0a882897edc82ecc0719637aa3722",
+      "date": "2026-11-24 北京时间"
+    },
+    {
+      "title": "WeMM-Ecom 作者论文",
+      "url": "https://arxiv.org/html/2611.30662v1",
+      "date": "2026-11-23 v1 投稿"
+    },
+    {
+      "title": "腾讯官方模型集合",
+      "url": "https://huggingface.co/collections/tencent/wemm-ecom",
+      "date": "2026-11-30 实读"
+    },
+    {
+      "title": "旗舰权重首次上传提交",
+      "url": "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B/commits/main",
+      "date": "2026-11-23 上传记录"
+    },
+    {
+      "title": "旗舰权重许可证全文",
+      "url": "https://huggingface.co/tencent/WeMM-Ecom-35B-A3B/raw/main/LICENSE",
+      "date": "2026-11-30 实读"
+    }
+  ]
+}

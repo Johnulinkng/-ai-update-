@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小观的像素书房</title>
+  <style>
+    :root {
+      --ds-bezel: #e4edea;
+      --ds-bezel-edge: #a4c0b8;
+      --ds-bubble-bg: #fffdfa;
+      --ds-bubble-ink: #284642;
+    }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body {
+      background:
+        radial-gradient(ellipse at 85% 5%, #eff0ff 0, transparent 62%),
+        linear-gradient(to top, #d7e5e0 0 23px, #f1f7f4 23px);
+    }
+    .room-label {
+      position: absolute;
+      top: 14px;
+      right: 12px;
+      color: #547169;
+      font: 600 10px/1.4 ui-monospace, monospace;
+      letter-spacing: .09em;
+    }
+    .room-label::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 5px;
+      vertical-align: 1px;
+      background: #548d73;
+    }
+    #desk { position: absolute; bottom: 19px; left: 13px; }
+    #desk .desksprite-desk {
+      display: block;
+      padding: 5px;
+      border-radius: 8px;
+      box-shadow: 2px 4px 0 #44695e22;
+    }
+    #desk .desksprite-screen { border-radius: 4px; }
+    #desk .desksprite-scan { opacity: .24; }
+    @media (prefers-reduced-motion: reduce) {
+      #desk .desksprite-screen { cursor: default; transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <span class="room-label">PIXEL STUDIO</span>
+  <div id="desk"></div>
+</body>
+</html>

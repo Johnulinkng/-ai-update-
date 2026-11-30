@@ -1,0 +1,54 @@
+{
+  "id": "k-exaone-2-5",
+  "kind": "model-release",
+  "model": "K-EXAONE 2.5",
+  "family": "EXAONE",
+  "vendor": "LG AI Research",
+  "eventDate": "2026-11-09",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-10",
+  "eventType": "版本迭代",
+  "availability": "受限访问",
+  "modalities": [
+    "文本"
+  ],
+  "summary": "LG 以 8 月的 K-EXAONE 2.0 为基础继续训练，推出用于技术验证的 2.5 版，支持韩英文本和工具调用。LG 的同表测试中，SWE-bench Pro 从 47.1% 升到 59.21%，可用来观察它在软件任务上的变化。官方目前提供需申请密钥的免费试用，条款限非商业用途。",
+  "changes": [
+    "模型文档给出总计 750B、激活 31B 参数与 512K 上下文。",
+    "追加预训练与后训练，官方报告使用合成数据与异常数据筛选。",
+    "官方自测 BrowseComp 从 50.87 升至 78.0。"
+  ],
+  "useCases": [
+    "验证韩英长文任务或有权限边界的工具调用。",
+    "用实际业务样本核实结构化输出，并先检查试用条款。"
+  ],
+  "limits": [
+    "厂商自测 SWE-bench Pro 与 SWE-bench Verified 不是同一榜。",
+    "免费试用限非商业，受有效期和平台配额限制。",
+    "该 API 平台未提供权重。"
+  ],
+  "previousModel": "K-EXAONE 2.0",
+  "comparison": {
+    "capability": "LG 自测表 SWE-bench Pro 47.1% → 59.21%，暂未独立复测。",
+    "access": "使用 EXAONE API 平台需申请密钥。",
+    "cost": "目前试用免费，条款限非商业用途。",
+    "evidence": "来自 LG 公告、模型文档和服务条款。"
+  },
+  "sources": [
+    {
+      "title": "LG AI Research 发布公告",
+      "url": "https://www.lgresearch.ai/news/view?seq=755",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "EXAONE 模型文档",
+      "url": "https://docs.exaone.ai/en/docs/models",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "EXAONE 服务条款",
+      "url": "https://docs.exaone.ai/en/terms/terms-of-service",
+      "date": "2026-11-09"
+    }
+  ]
+}

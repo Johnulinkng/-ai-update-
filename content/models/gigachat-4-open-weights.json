@@ -1,0 +1,68 @@
+{
+  "id": "gigachat-4-open-weights",
+  "kind": "model-release",
+  "model": "GigaChat 4 708B / 37B",
+  "family": "GigaChat",
+  "vendor": "Sber / GigaChat",
+  "eventDate": "2026-11-26",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-27",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本"
+  ],
+  "summary": "Sber 发布 GigaChat 4 的 708B 和 37B 两款文本模型，同一份权重就能按请求切换直接回答与推理模式，两款都支持约百万 token 上下文和工具调用。旗舰版权重采用 MIT，较小的 37B 版采用个人非商业许可。厂商报告中的代码和工具任务成绩来自其评测流程，实际表现还受运行外壳及时间预算影响。",
+  "changes": [
+    "708B 版每个 token 约激活 41B 参数，37B 版约激活 4B。两款模型卡均列出最大上下文 1,048,576 token。",
+    "旗舰版在前代混合骨干上引入稀疏注意力，并把多种专项强化学习教师的能力蒸馏进同一个模型。"
+  ],
+  "useCases": [
+    "对照直接回答和推理模式的成本、速度与正确性。",
+    "在许可范围内测试长文档问答、编程与函数调用。"
+  ],
+  "limits": [
+    "公开下载范围与授权用途有区别。37B 原许可限制商业使用，并明确列出不得使用的机构类别。",
+    "旗舰版 Terminal-Bench 2.0 表格采用 7 小时上限，同 2.1 或其他榜单的配置不可混用。",
+    "没有核实完整训练数据与可重建全流程，官方托管单价没有核实。"
+  ],
+  "previousModel": "GigaChat 3.5 Ultra 432B 与 GigaChat 3.5 37B",
+  "comparison": {
+    "capability": "技术报告的厂商表格中，708B 推理模式 Terminal-Bench 2.0 为 71.26%，前代 432B 推理模式为 30.30%，均列于 7 小时上限表格。未核实独立同配置复测。",
+    "access": "两款官方 FP8 仓库均存在实际权重，首片均通过无凭证范围读取。708B 有 45 片主权重，37B 有 3 片主权重。708B 原始许可为 MIT，37B 为 Noncommercial License for individuals 1.0。",
+    "cost": "无收费的公开权重下载仍需推理资源。官方 FP8 部署示例为 708B 用两台各 8 张 H100 80GB，37B 用一张 H100 80GB。这些是示例配置，其他配置和托管 API 单价未核实。",
+    "evidence": "同日官方发布公告、708B 技术报告和两个官方模型卡。厂商以不同测试框架估计工具和代码表现，缺少可直接相比的独立数据。"
+  },
+  "sources": [
+    {
+      "title": "GigaChat 4 官方发布",
+      "url": "https://giga.chat/blog/en/posts/gigachat-4",
+      "date": "2026-11-26 发布"
+    },
+    {
+      "title": "GigaChat 4 708B 技术报告",
+      "url": "https://giga.chat/blog/en/posts/gigachat-4-tech-report",
+      "date": "2026-11-26 发布"
+    },
+    {
+      "title": "708B 官方权重文件",
+      "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B/tree/main",
+      "date": "2026-11-27 实读"
+    },
+    {
+      "title": "708B MIT 原始许可",
+      "url": "https://huggingface.co/ai-sage/GigaChat4-708B-A41B/raw/main/LICENSE.txt",
+      "date": "2026-11-27 实读"
+    },
+    {
+      "title": "37B 官方权重文件",
+      "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/tree/main",
+      "date": "2026-11-27 实读"
+    },
+    {
+      "title": "37B 个人非商业原始许可",
+      "url": "https://huggingface.co/ai-sage/GigaChat4-37B-A4B/raw/main/LICENSE.txt",
+      "date": "2026-11-27 实读"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "minimax-h3-video-variants",
+  "kind": "model-release",
+  "model": "MiniMax H3-Highspeed / H3-Lite",
+  "family": "MiniMax H3 Family",
+  "vendor": "MiniMax",
+  "eventDate": "2026-11-24",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-28",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本、图像、视频或音频参考输入",
+    "视频输出"
+  ],
+  "summary": "MiniMax 在 11 月 24 日的中文 H3 Family 公告介绍 Highspeed 与 Lite 两个视频档位。两者提供 480P 或 768P，Highspeed 面向批量制作，Lite 适合低成本试多个创意。国际公告和腾讯云接口都列有这两个型号，但具体时长和价格要看所用渠道。",
+  "changes": [
+    "官方中文公告标注 11 月 24 日，英文公告标注 11 月 26 日。",
+    "Highspeed 与 Lite 都提供文字生成、首尾帧生成及多模态参考生成。腾讯云 TokenHub 文档列 4–15 秒、480P 或 768P。",
+    "官方公告引述 Highspeed 平均约 11 秒生成 5 秒片段，Lite 的 8 秒示例注明只在特定硬件条件下。"
+  ],
+  "useCases": [
+    "以较低分辨率试做分镜或批量生成素材草稿。",
+    "按接入渠道对照同一提示的输出质量、等待时间和成本。"
+  ],
+  "limits": [
+    "厂商的两个示例来自不同条件，未提供可直接比较的同条件独立测评。",
+    "官方公告称 Highspeed 可做最长 30 秒，腾讯云所列接入规格为 4–15 秒。",
+    "本次只核实两个型号的服务文档。H3 基础版的权重和许可适用范围应按各自仓库核对。"
+  ],
+  "previousModel": "MiniMax H3 主版本",
+  "comparison": {
+    "capability": "两款均面向 480P/768P。主版本有 2K 选项，档位之间的同条件画质及速度独立数据未核实。",
+    "access": "官方 H3 Family 公告介绍两款型号，腾讯云 TokenHub 列出对应型号的付费调用。两渠道可用规格应按各自文档核对。",
+    "cost": "MiniMax 中文公告标注 Highspeed 0.26 元/秒起、Lite 0.16 元/秒起。英文公告分别标注 $0.04/秒起和 $0.025/秒起；实际按服务渠道、规格和用量定价。",
+    "evidence": "MiniMax 中英文产品公告与腾讯云接口原文。发布日取最早实读的中文公告日期，未独立试用接口。"
+  },
+  "sources": [
+    {
+      "title": "MiniMax H3 Family 中文发布公告",
+      "url": "https://minimax.cn/blog/minimax-h3-family",
+      "date": "2026-11-24"
+    },
+    {
+      "title": "MiniMax H3 Family 国际公告",
+      "url": "https://www.minimax.io/blog/minimax-h3-family",
+      "date": "2026-11-26"
+    },
+    {
+      "title": "腾讯云 TokenHub 视频接口及档位",
+      "url": "https://indonesia.tencentcloud.com/ind/document/product/1300/83715",
+      "date": "2026-11-28 实读"
+    }
+  ]
+}

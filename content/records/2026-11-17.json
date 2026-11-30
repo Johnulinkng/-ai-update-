@@ -1,0 +1,316 @@
+{
+  "date": "2026-11-17",
+  "title": "AI 观察室日报｜Qwen4-Max 补齐第三方成绩，多模态研究更重视效率与运动",
+  "subtitle": "北京时间 2026 年 11 月 17 日｜回看 11 月 11–17 日原始材料，区分论文首投、发布日与本次核实日；11 月 4 日以来历史归档无缺口。",
+  "tags": [
+    "模型对比",
+    "Qwen4-Max",
+    "多模态推理",
+    "视频理解",
+    "科研Agent",
+    "来源核验"
+  ],
+  "summary": [
+    "正式 Qwen4-Max 已收录 LiveBench 与 AA，本次核实均为 Xhigh。两家机构的 Coding、Agentic、Reasoning 测的是不同任务，已补到模型对比页，Preview 仍独立显示缺分。",
+    "MMFlash 在指定单卡条件下提高多模态解码效率，V-JEPA-LM 用变速、倒放等训练题改善视频运动理解；两篇均为作者实验，保留硬件与视频时长限制。",
+    "补充核实 ERNIE 5.5 Flash Preview 与受限开放的专用审核模型。SC26 的新科研数据与桌面实验平台、科学家使用调查共同提醒：技术收益需要看数据、工具和验收条件。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "先看模型对比的实质变化",
+      "kicker": "01 / BENCHMARK UPDATE",
+      "items": [
+        {
+          "title": "Qwen4-Max 正式版已有成绩：题型差异比一个总名次更重要",
+          "label": "11 月 17 日实际读取 · 第三方榜单收录增量，非模型再次发布",
+          "body": "LiveBench 在同一 11 月 6 日版目录中增补了正式 qwen4-max，当前共 36 行；其 Xhigh 档 Coding 为 69.8、Long Agentic 47.5、Reasoning 92.2。AA 同名 Xhigh 的复杂代码库修改、终端任务和 HLE-Diamond 分别为 26.5、48.5、44.9，另有工作流 72.6、物理推理 43.0。它在两张榜的推理数字相差很大，反映的是题集与测法不同，应分开阅读。",
+          "meaning": "模型页已补同名正式版的独立数据，可按自己的代码库、工具任务和推理题型选择参考项。",
+          "limit": "本次是收录变化，未切换 LiveBench 版本；Overall 继续按官方权重计算。Carbon、Fable、Hydrogen 原有分数未变，思考档位也不全相同；Preview 不沿用正式版成绩。AA 是网页核实快照，核实日不代表具体实验运行日；SWE Verified 最新提交仍停在 2 月 26 日。",
+          "sources": [
+            {
+              "title": "LiveBench 官方原始 CSV",
+              "url": "https://livebench.ai/data/20261106/table.csv",
+              "date": "数据版本 2026-11-06；11-17 读取"
+            },
+            {
+              "title": "同目录分类权重",
+              "url": "https://livebench.ai/data/20261106/categories.json",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "LiveBench 当前运行档位元数据",
+              "url": "https://livebench.ai/static/js/main.f14f89ca.js",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "AA 正式 Qwen4 Max 模型页",
+              "url": "https://artificialanalysis.ai/models/qwen4-max",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "AA Qwen4 Max／Carbon 对照",
+              "url": "https://artificialanalysis.ai/models/comparisons/qwen4-max-vs-gemini-4-carbon",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "Qwen4-Max 站内档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=qwen4-max",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "模型对比工作区",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models",
+              "date": "2026-11-17 核实"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "补充核实的模型事件",
+      "kicker": "02 / MODEL WATCH",
+      "items": [
+        {
+          "title": "ERNIE 5.5 Flash Preview",
+          "label": "2026-11-11 官方事件 · 11 月 17 日补充核实／研究预览",
+          "body": "ERNIE 5.5 Flash Preview 是此前 Flash Base 的首个后训练模型，官方索引标注于 11 月 11 日发布，本次补充核实。模型共 280B 参数、14B 活跃参数，提供百万 token 上下文，主要面向编程、3D 建模、知识工作和内容创作。千帆 API 已可用，权重仍仅预告将以 Apache 2.0 开放；Preview 属于尚未完成后训练的中间检查点。",
+          "meaning": "适用范围：长步骤编程与游戏开发、借助 Blender 或 CAD 工具制作模型。",
+          "limit": "该模型为纯文本模型，不能直接看屏幕；视觉理解或图像、视频生成演示包含外部工具，不代表模型原生多模态输入输出。 Preview 是后训练的中间检查点，训练尚未完成，官方提示部分能力仍可能不足，并将根据真实使用和反馈改进正式版。 发布原文仅称权重即将按 Apache 2.0 开放，本轮未核实到 Preview 权重已经发布；不能与 11 月 5 日已发布的 Flash Base 权重混同。",
+          "sources": [
+            {
+              "title": "ERNIE Research — ERNIE 5.5 Flash Preview",
+              "url": "https://ernie.baidu.com/research/",
+              "date": "2026-11-11"
+            },
+            {
+              "title": "Introducing ERNIE 5.5 Flash Preview",
+              "url": "https://ernie.baidu.com/release/ernie-5-5-flash-preview/",
+              "date": "2026-11-11（官方Research索引）"
+            },
+            {
+              "title": "站内模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=ernie-5-5-flash-preview",
+              "date": "2026-11-17 核实"
+            }
+          ]
+        },
+        {
+          "title": "OpenAI CSAM Image Classifier",
+          "label": "2026-11-16 官方事件 · 11 月 17 日补充核实／受限访问",
+          "body": "OpenAI 在 API 更新日志中新增识别儿童性虐待材料（CSAM）的专用图像分类器，供获批组织免费调用，用于给人工审核安排优先级。模型分别返回潜在 CSAM 和潜在 AI 生成 CSAM 的标记与分数；这些分数不是校准概率，标记也不能单独确定图像性质。它通过独立 Moderations 请求处理单张静态图，不支持文本分类。",
+          "meaning": "适用范围：获批儿童安全工作流中的人工审核排序、辅助识别需要进一步复核的潜在 AI 生成 CSAM 图像。",
+          "limit": "每次请求只接受一张不超过 20 MB 的静态图像，支持 HTTP/HTTPS URL 或 base64 图像数据 URL；不支持文本分类。 不支持 inline moderation 或 Batch API，速率上限取决于组织。 分类分数不是校准概率，0.5 也不是通用阈值；标记不等于事实判定，模型不会自动向主管部门报告。",
+          "sources": [
+            {
+              "title": "OpenAI API Changelog — November 16, 2026",
+              "url": "https://developers.openai.com/api/docs/changelog",
+              "date": "2026-11-16"
+            },
+            {
+              "title": "CSAM classifier — OpenAI API",
+              "url": "https://developers.openai.com/api/docs/guides/csam-classifier",
+              "date": "查阅于2026-11-17"
+            },
+            {
+              "title": "站内模型档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=omni-moderation-csam",
+              "date": "2026-11-17 核实"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "papers",
+      "title": "论文与证据：多模态的两个具体问题",
+      "kicker": "03 / PAPERS AND EVIDENCE",
+      "items": [
+        {
+          "title": "MMFlash：让看图、看视频的模型少走一些生成步骤",
+          "label": "11 月 14 日（北京时间）首次公开 · 推理方法预印本；11 月 16 日入选 HF Daily Papers",
+          "body": "模型回答图像问题时，常先让小模型猜下一段，再由大模型检查。MMFlash 发现：越依赖画面细节的词，越容易猜错；于是训练时重点补这些薄弱处，视频则减少重复画面的注意力计算。作者在单张 H200 显卡、一次处理一个请求的测试中，让 Qwen3.5 两个型号的图像任务平均解码速度达到原来的约 3 倍，最高 3.58 倍。这里提速的是逐词生成阶段，结果由原模型核验；不能把这个数字当作所有硬件、并发和整次请求都能达到的收益。",
+          "meaning": "从文字推理迁移到多模态，优化重点需要跟着真正依赖画面的词改变。",
+          "limit": "主实验使用 SGLang、单 H200、并发 1、关闭 thinking；7 项图像基准各取相同的 200 个随机样本。图像贪心解码平均 3.00–3.05 倍；最高 3.58 倍来自 Qwen3.5-9B 的 ChartQA。高并发收益下降，长视频更难；未覆盖音频和语音输出。",
+          "sources": [
+            {
+              "title": "MMFlash 原摘要与 v1 提交记录",
+              "url": "https://arxiv.org/abs/2611.18482",
+              "date": "v1 2026-11-13 17:54:28 UTC / 北京时间 11-14 01:54:28"
+            },
+            {
+              "title": "MMFlash 全文：实验设置、表 1/3 与限制",
+              "url": "https://arxiv.org/html/2611.18482v1",
+              "date": "v1；本次核实 2026-11-17"
+            },
+            {
+              "title": "HF Daily Papers 11 月 16 日原始 API",
+              "url": "https://huggingface.co/api/daily_papers?date=2026-11-16",
+              "date": "入选日 2026-11-16，不是论文首发日"
+            }
+          ]
+        },
+        {
+          "title": "V-JEPA-LM：画面里已经有的运动信息，语言模型怎样真正读出来",
+          "label": "11 月 13 日首次公开 · 视频理解预印本；11 月 16 日入选 HF Daily Papers",
+          "body": "视频编码器可能已经分清快慢和先后，接上的语言模型却仍答不对。V-JEPA-LM 把公开视频变成加速、减速、倒放等版本，让答案由改动决定，逼模型关注运动变化。作者用约 453 万条公开样本做单阶段训练，4B 版本在 11 项视频基准的综合分数为 72.1，同设置下最佳开放 4B 对照为 61.1。结果说明，合适的训练题目能帮助模型用出已有视觉信息；当前每段只读 32 帧，主要测试数秒到几分钟的视频，尚不能外推到整小时录像或文档读字。",
+          "meaning": "数据的关键不只是数量；只改变一个因素、让答案随之改变，也能暴露模型有没有真正观察。",
+          "limit": "均分为作者统一评测中的 11 项基准、12 个分数聚合，不代表每个单项均领先。附录 I 明确限定短视频，不以图像文档、图表、OCR 为目标。每个型号仅训练一次，作者未验证通用大规模训练能否保持相同结论。",
+          "sources": [
+            {
+              "title": "V-JEPA-LM 原摘要与 v1 提交记录",
+              "url": "https://arxiv.org/abs/2611.17831",
+              "date": "v1 2026-11-13 07:05:22 UTC / 北京时间 15:05:22"
+            },
+            {
+              "title": "V-JEPA-LM 全文：监督实验与适用范围",
+              "url": "https://arxiv.org/html/2611.17831v1",
+              "date": "v1；本次核实 2026-11-17"
+            },
+            {
+              "title": "HF Daily Papers 11 月 16 日原始 API",
+              "url": "https://huggingface.co/api/daily_papers?date=2026-11-16",
+              "date": "入选日 2026-11-16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "SC26 技术栈：模型、领域数据与本地实验",
+      "kicker": "04 / SCIENCE STACK",
+      "items": [
+        {
+          "title": "Nemotron for Science：把领域后训练接到科研工具链",
+          "label": "11 月 16 日官方公告 · 科研组合与数据更新／厂商报告",
+          "body": "NVIDIA 推出 Nemotron for Science，把已有 Nemotron 3.5 Super VL、科学评测、新化学数据与后训练配方放到同一条科研 Agent 流程中。此次 Litmus-Bench v0.2 划分为 47,118 道训练题和 2,056 道测试题，覆盖分子性质等任务；相关技术示例用 LoRA、GRPO 和自动评分适配领域模型。同时公布四台 DGX Spark 组成的环形实验平台，总计 512GB 分布式内存和 20TB 存储。研究者可以先在本地调试模型、模拟与工具调用，再向更大的计算集群扩展。",
+          "meaning": "技术栈正在连接通用模型、领域数据、专业计算软件与真实验收，后续要分别看每一层带来的收益。",
+          "limit": "3.5 Super VL 模型卡发布日为 10 月 15 日，本次科研组合不能改写成新模型首发。化学应用结果来自厂商及合作团队报告，仍需独立复现；四台机器的内存分散在节点上，HPC SDK 安装手册公告时尚待发布。 数据卡区分 ChEMBL 来源的 CC BY-SA 4.0 与其他部分的 OpenMDW 1.1，使用前需按来源查看许可。",
+          "sources": [
+            {
+              "title": "NVIDIA Nemotron for Science 公告",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-introduces-nemotron-for-science-to-accelerate-discoveries-with-agents",
+              "date": "2026-11-16 官方日期"
+            },
+            {
+              "title": "DGX Spark HPC Developer Kit 说明",
+              "url": "https://blogs.nvidia.com/blog/dgx-spark-hpc-developer-kit-sc26/",
+              "date": "2026-11-16 官方日期"
+            },
+            {
+              "title": "原模型卡与权重",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+              "date": "模型卡标注 2026-10-15；11-17 核实"
+            },
+            {
+              "title": "Litmus-Bench v0.2 固定版本数据卡",
+              "url": "https://huggingface.co/datasets/nvidia/Nemotron-RL-litmus-bench-v0.2/blob/cf18cb1b2392d04a2ac578637462261d62da11d7/README.md",
+              "date": "2026-11-17 读取固定版本"
+            },
+            {
+              "title": "领域后训练技术方法",
+              "url": "https://developer.nvidia.com/blog/post-training-nvidia-nemotron-to-increase-accuracy-in-your-scientific-domain/",
+              "date": "2026-11-17 核实"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "长期方向：从能做实验，到是否真的帮助科研",
+      "kicker": "05 / RESEARCH IN PRACTICE",
+      "items": [
+        {
+          "title": "科学家使用调查：人工检查仍是实际流程的一部分",
+          "label": "11 月 16 日官方解读 · 观察研究与问卷；论文稿标注 11 月 6 日",
+          "body": "OpenAI 团队分析 1,819 位科学家的 580,186 条科研消息，并整理 251 人的问卷，用自动分类器研究科研工作的分布。论文报告，阅读和写作占平均科研消息的一半以上，科学家约有三分之一的请求会继续澄清、检查或修改；问卷估计，同质量工作不用 AI 约需 1.9 倍时间。沿着近半年的科研 Agent 讨论，这份材料补充的是人们实际怎样分工，而非某款模型的能力排行榜。",
+          "meaning": "编辑判断：除了测模型能否独立完成任务，也应记录人工复核、实验等待和资源瓶颈。",
+          "limit": "作者含 OpenAI 员工及付费合作研究者；生产力为自报，未来发现速度是预期，研究不能证明因果加速。分类器没有直接评价每条回答的正确性，没有追问也不能解释成任务已成功。",
+          "sources": [
+            {
+              "title": "官方研究解读",
+              "url": "https://openai.com/index/science-at-the-frontier/",
+              "date": "2026-11-16"
+            },
+            {
+              "title": "完整研究稿：方法、样本与限制",
+              "url": "https://cdn.openai.com/pdf/0e4b2466-0be0-4326-8bf7-117d809e14d2/Science%20at%20the%20Frontier.pdf",
+              "date": "PDF 标注 2026-11-06；11-17 读取摘要、方法与相关结果"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "title": "本轮来源与归档检查",
+      "kicker": "06 / SOURCE CHECK",
+      "items": [
+        {
+          "title": "新增入口已实际使用，读取失败也留痕",
+          "label": "11 月 17 日 · 检索范围与限制",
+          "body": "本轮读取 HF 最近七天索引、arXiv 原文和官方 RSS，并检查 HN、Latent Space、Interconnects、Import AI；论文候选与上述官方公告去重后再入稿。HF 的 17 日批次核查时返回日期范围错误，改读 16 日及此前索引；HN 首次失败后重试可读。GitHub 匿名 API 额度耗尽，已改读部分官方发布页，仍保留未完整复核白名单的覆盖限制。",
+          "meaning": "原文日期、社区收录日期和本站核实日期分别记录，社区票数与自动摘要不当实验依据。",
+          "limit": "这是每日定时、有限入口的检查，可能漏收；本次不使用未配置密钥的搜索 API。写入后核对当天内容、哈希和目录，已有历史文章保持原样。",
+          "sources": [
+            {
+              "title": "HF Daily Papers 最近可读批次",
+              "url": "https://huggingface.co/api/daily_papers?date=2026-11-16",
+              "date": "收录日 11-16；核查日 11-17"
+            },
+            {
+              "title": "arXiv 官方分类 RSS",
+              "url": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.LG",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "Latent Space 新 RSS",
+              "url": "https://latent.space/feeds/news.xml",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "Interconnects 公开更新",
+              "url": "https://www.interconnects.ai/feed",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "Import AI 最新公开更新",
+              "url": "https://importai.substack.com/feed",
+              "date": "2026-11-17 核实"
+            },
+            {
+              "title": "HN 日期检索",
+              "url": "https://hn.algolia.com/api/v1/search_by_date?query=agent&tags=story&hitsPerPage=3",
+              "date": "2026-11-17 核实"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "推测解码",
+      "explanation": "让较小模型先猜一段输出，再交给原模型检查，以减少逐词等待。"
+    },
+    {
+      "term": "Xhigh",
+      "explanation": "评测中设置的一种较高思考档位；不同机构和模型的同名档位不保证计算预算相同。"
+    },
+    {
+      "term": "反事实训练样本",
+      "explanation": "只改变画面速度、顺序等因素，并检查答案是否随之改变的训练材料。"
+    },
+    {
+      "term": "观察研究",
+      "explanation": "分析已经发生的使用行为；通常不能单凭相关性认定某个工具造成了结果。"
+    },
+    {
+      "term": "CSAM",
+      "explanation": "儿童性虐待材料的英文缩写；本期仅介绍用于审核的受限分类工具。"
+    }
+  ]
+}

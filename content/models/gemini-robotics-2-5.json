@@ -1,0 +1,43 @@
+{
+  "id": "gemini-robotics-2-5",
+  "kind": "model-release",
+  "model": "Gemini Robotics 2.5",
+  "family": "Gemini Robotics",
+  "vendor": "Google DeepMind",
+  "eventDate": "2026-11-10",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-11",
+  "eventType": "版本迭代",
+  "availability": "受限访问",
+  "modalities": [
+    "文本指令",
+    "视觉输入",
+    "机器人动作输出"
+  ],
+  "summary": "Gemini Robotics 2.5 把视觉和语言指令接到机器人动作上，官方介绍了工具操作、柔性物体与多步骤流程的改善。Google 正向机器人合作伙伴逐步开放，奔驰产线零件分拣试点给出了 96% 的成功率。这个结果对应特定任务与部署，换机器人、物体或场景后，需要重新验证表现。",
+  "changes": [
+    "在 Robotics 2 基础上改善操作与多步骤动作。",
+    "公布奔驰产线的限定流程试点。"
+  ],
+  "useCases": [
+    "机器人合作伙伴在受控环境验证分拣与操作任务。"
+  ],
+  "limits": [
+    "试点成功率依赖任务、本体与工作环境。",
+    "未提供公开权重及公开价格。"
+  ],
+  "previousModel": "Gemini Robotics 2",
+  "comparison": {
+    "capability": "未提供可直接比较的统一前代测试数据。",
+    "access": "面向机器人合作伙伴逐步开放。",
+    "cost": "公开价格未提供。",
+    "evidence": "来源为 Google 官方技术说明与厂商试点。"
+  },
+  "sources": [
+    {
+      "title": "Gemini Robotics 2.5 技术说明",
+      "url": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+      "date": "2026-11-10；北京时间 23:00"
+    }
+  ]
+}

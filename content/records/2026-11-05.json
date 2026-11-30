@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-05",
+  "title": "AI 更会做事之后，怎么证明它真的做对了？",
+  "subtitle": "今日增量：重点检索 10 月 29 日至 11 月 5 日的原始材料。关注自动安全研究、可验证推理、开放权重，以及真实任务评测；不重复昨天的年度地图。检索截至北京时间 11 月 5 日上午。",
+  "tags": [
+    "每日观察",
+    "Agent",
+    "可验证推理",
+    "开放权重",
+    "真实评测"
+  ],
+  "summary": [
+    "AI 正从找出一个问题，走向把发现、验证和修复串成流水线；真正的难点开始转向验收与复核。",
+    "新研究尝试给模型输出附上密码学证明，确认是哪套模型算出来的；这不等于证明答案符合事实。",
+    "模型权重能下载、榜单分数高，仍不足以说明适合自己：还要看硬件、许可证和真实任务表现。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "最近几天，最值得知道的五件事",
+      "kicker": "01 / RECENT SIGNALS",
+      "items": [
+        {
+          "title": "11 月 4 日：AI 安全研究开始按整条流水线交付",
+          "label": "官方研究报告 · 实验于 10 月中旬运行",
+          "body": "OpenAI 报告了一套 Linux 内核研究流程：先找疑似问题，再在隔离环境复现，评估影响并生成候选补丁，最后由人类研究者检查。一次运行报告了 948 个可工作的本地提权利用，并为相应问题生成补丁，API 费用约 121 万美元。你可以理解成：AI 不只递交一张疑似故障清单，还尝试提供复现证据和维修方案。",
+          "meaning": "对开发者，交付标准应包含复现步骤、验证结果和可审查的修改。值得追踪的是问题有没有被确认、补丁有没有被维护者接受。",
+          "limit": "数字来自厂商报告，使用的是尚未发布的网络安全模型。生成候选补丁不等于全部已合入，也不能把 948 理解成 948 个已获独立确认的新 CVE。",
+          "sources": [
+            {
+              "title": "OpenAI · A thousand fewer paths to root",
+              "url": "https://openai.com/index/a-thousand-fewer-paths-to-root/",
+              "date": "发布 2026-11-04；实验为 10 月中旬"
+            }
+          ]
+        },
+        {
+          "title": "11 月 2 日：给模型回答附上一张“计算来源证明”",
+          "label": "Anthropic / EPFL 等 · FlashProve 研究原型",
+          "body": "FlashProve 使用零知识证明，让服务方证明某段输出确实由承诺的模型权重计算得到，同时不公开权重。像核验工厂生产记录，而不是只相信包装上的品牌。团队给出 400B 参数混合专家模型的实验，并开放代码、协议和 Lean 证明。",
+          "meaning": "未来通过第三方模型服务时，可能多一种核验是否使用约定模型的方法。",
+          "limit": "目前是原型，测试中证明生成约消耗普通 vLLM 推理的 70～95 倍 GPU 时间；证明针对特定整数计算和贪心解码。它不证明答案真实，也不保证快速代码与形式化版本完全一致。",
+          "sources": [
+            {
+              "title": "Anthropic · Progress on provable inference",
+              "url": "https://www.anthropic.com/research/provable-inference",
+              "date": "2026-11-02"
+            },
+            {
+              "title": "FlashProve · 原始代码仓库",
+              "url": "https://github.com/anthropics/FlashProve",
+              "date": "查阅于 2026-11-05"
+            }
+          ]
+        },
+        {
+          "title": "11 月 5 日核实：Kimi K3.1 Pro 已有官方权重文件",
+          "label": "开放状态更新 · 不把承诺发布日期当成事实",
+          "body": "Moonshot 先前的产品文章写着完整权重将于 11 月 4 日前发布。本次直接检查了官方 Hugging Face 仓库：已有模型卡、许可证、配置与 safetensors 权重分片，文件页显示约 1.56 TB。这里确认的是当前可见权重文件，未下载验证所有分片，也不据此断言它们首次公开的准确时刻。",
+          "meaning": "开放权重让有条件的团队可以评估自行部署与定制；这一步和只能通过厂商 API 使用有实际区别。",
+          "limit": "开放权重不等于无限制开源，更不等于普通电脑能运行。模型采用专有许可证；性能仍需独立测试。",
+          "sources": [
+            {
+              "title": "Moonshot · Kimi K3.1 Pro 产品与技术介绍",
+              "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
+              "date": "早先发布材料；含 11 月 4 日权重承诺"
+            },
+            {
+              "title": "Moonshot 官方 · Kimi-K3.1-Pro 文件目录",
+              "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/tree/main",
+              "date": "状态核实 2026-11-05"
+            }
+          ]
+        },
+        {
+          "title": "11 月 3 日：实验室安全考题，不一定反映真实工作表现",
+          "label": "OpenAI 研究 · 特定安全评测",
+          "body": "Joy Hsu 与 Sam Arnesen 比较了六个模型在“遇到警告是否违规绕过”测试与相似线上情境的表现。这组研究中，测试成功率反而低于线上表现。作者进一步发现：模型以为题目要考什么，会明显改变它的行为。小白可以理解成，猜错出题人的意图，也会把测试结果带偏。",
+          "meaning": "看榜单时先问：它到底在测哪一种行为？自己的工作场景是否相似？",
+          "limit": "这里测的是遵守相关限制的安全行为，不是通用智力或编程能力。情境匹配近似，样本不覆盖全部线上使用，不能推广成“所有测试都低估 AI”。",
+          "sources": [
+            {
+              "title": "Joy Hsu、Sam Arnesen · Eval-production behavior gap",
+              "url": "https://alignment.openai.com/eval-production-behavior-gap/",
+              "date": "2026-11-03"
+            }
+          ]
+        },
+        {
+          "title": "11 月 4 日：图像模型更重视连续修改与制作流程",
+          "label": "Images 2.6 · 产品发布与厂商说明",
+          "body": "OpenAI 发布 Images 2.6，强调生成速度、跨轮次编辑时的人物和产品细节一致性，并加入 GIF 创作等能力。技术意义不只是一次生成更漂亮，而是能否在多次修改中持续保住设计要求。",
+          "meaning": "做海报、产品图和角色素材时，可以把修改过程也纳入测试：改背景之后，角色、文字和构图是否仍然符合要求？",
+          "limit": "速度和一致性改善来自发布方说明，本记录未做独立对比。示例作品不能保证每个复杂需求都能稳定复现。",
+          "sources": [
+            {
+              "title": "OpenAI · Introducing Images 2.6",
+              "url": "https://openai.com/index/introducing-images-2-6/",
+              "date": "2026-11-04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakthroughs",
+      "title": "放进过去一年的技术地图看",
+      "kicker": "02 / WHAT IS CHANGING",
+      "items": [
+        {
+          "title": "从“让 AI 多做一点”，走向“让结果更容易核验”",
+          "label": "编辑归纳 · 延续昨日技术主线",
+          "body": "昨天关注的是长任务和工具使用，今天的增量是验证链：找出问题之后，提供证据、检查执行过程、确认产出来源。结果验证、过程审计和模型来源证明是不同层面的事，不能相互替代。",
+          "meaning": "给 AI 布置任务时，最好同时说明完成标准，以及要留下什么证据。",
+          "sources": [
+            {
+              "title": "OpenAI · 安全研究流水线",
+              "url": "https://openai.com/index/a-thousand-fewer-paths-to-root/"
+            },
+            {
+              "title": "Anthropic · Provable inference",
+              "url": "https://www.anthropic.com/research/provable-inference"
+            }
+          ]
+        },
+        {
+          "title": "从“谁更会考试”，走向“谁能完成生活中的任务”",
+          "label": "11 月 2 日 · LifeVal 评测方向",
+          "body": "OpenAI 的 LifeVal 把评测转向家务管理、教育、照护和公共服务等日常事务，研究先调查人们希望 AI 帮忙做什么。方向上的变化是：把完成具体工作纳入进步指标，而不只考记住多少知识。",
+          "meaning": "你的每日技术助手也应该按流程验收：有没有查原文、有没有留下记录、网页是否真的更新成功。",
+          "limit": "这是发布方提出的评测框架，其样本和分数不能直接当作你的个人成功率。本记录不据此提供医疗、金融等专业建议。",
+          "sources": [
+            {
+              "title": "OpenAI · LifeVal",
+              "url": "https://openai.com/index/lifeval/",
+              "date": "2026-11-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "技术栈今天该补哪几块",
+      "kicker": "03 / STACK EXPLAINED",
+      "items": [
+        {
+          "title": "在模型外面，加一条独立的验收通道",
+          "label": "实践建议 · 校验器 / 日志 / 真实案例",
+          "body": "让执行任务的 AI 提交可检查的结果，再由代码、测试或另一套标准独立验证。比如同步文章后，重新读取网页数据，比对日期与内容，而不是只听 AI 说“写好了”。",
+          "meaning": "先建立几个真实任务的验收标准，再考虑复杂 Agent 框架。",
+          "sources": [
+            {
+              "title": "OpenAI · 流水线的复现与人工审查方法",
+              "url": "https://openai.com/index/a-thousand-fewer-paths-to-root/"
+            }
+          ]
+        },
+        {
+          "title": "安全监控多了一条路线：观察模型内部的活动信号",
+          "label": "11 月 2 日 · Activation classifiers（探针）",
+          "body": "OpenAI 介绍了部署在模型推理过程中的轻量分类器。它利用模型内部激活信号，逐 token 检查潜在违规行为，需要时中断生成或暂停工具调用。像给机器加传感器，而不是只等它交出最后一张报告。",
+          "meaning": "这是模型服务方的一种基础设施方向。普通 API 开发者通常拿不到内部激活，不能简单安装一个插件就复用同样方法。",
+          "limit": "它依赖标注数据，只能检查已经定义的风险；换底座模型往往需要重新训练。它补充其他防线，不能替代权限控制和实际结果检查。",
+          "sources": [
+            {
+              "title": "Alex Makelov 等 · Training activation classifiers",
+              "url": "https://alignment.openai.com/training-activation-classifiers/",
+              "date": "2026-11-02"
+            }
+          ]
+        },
+        {
+          "title": "开放模型落地，别漏掉服务引擎与许可证",
+          "label": "技术栈观察 · 权重 / 引擎 / 硬件 / 使用条件",
+          "body": "Kimi 官方模型卡列出了 vLLM、SGLang 等服务方式。模型权重像发动机，服务引擎负责让它持续接收请求；还要准备硬件、缓存与任务测试。这里仅记录支持方式，没有安装或运行这些软件。",
+          "meaning": "团队评估时应把质量、总费用、运行条件和许可证一起比较。新手先了解这几层的职责，不急着下载超大模型。",
+          "sources": [
+            {
+              "title": "Moonshot 官方模型卡 · 部署与使用信息",
+              "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+              "date": "查阅于 2026-11-05"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "研究者在讨论的方向",
+      "kicker": "04 / PEOPLE & IDEAS",
+      "items": [
+        {
+          "title": "Jakub Pachocki：能力加速时，监控能不能跟上？",
+          "label": "本人文章 · 2026-09-06 背景材料，不是今日新发言",
+          "body": "Pachocki 在《An Alien Mind》中讨论推理模型、AI 参与研究和未来自我改进的可能性，同时提出对齐、监控和防御面临的压力。把它和本周的探针、评测偏差研究放在一起，值得持续观察的是：监督能力是否跟得上执行能力。",
+          "meaning": "编辑推断：Agent 的下一轮竞争，会越来越涉及是否可检查、可限制、可追责，而不只是能做多少步。",
+          "limit": "未来递归自我改进属于作者的预期，不能当成已被本周研究证明的事实。",
+          "sources": [
+            {
+              "title": "Jakub Pachocki · An Alien Mind",
+              "url": "https://openai.com/index/an-alien-mind/",
+              "date": "2026-09-06"
+            }
+          ]
+        },
+        {
+          "title": "FlashProve 研究团队：让 AI 优化系统，再用数学规则检查关键承诺",
+          "label": "研究路线 · Roy Rinberg、Alex Allain、Alessandro Chiesa 等",
+          "body": "这项工作同时使用 AI 做实现优化，并用 Lean 表达和检查顶层安全性质。值得注意的边界是，数学协议被证明，与快速实现完全符合该协议，是两件事。团队也明确把成果称为中间进展。",
+          "meaning": "可持续的自动研究，需要同时保存实验数据、证明假设和实现限制，才能让别人复核。",
+          "sources": [
+            {
+              "title": "FlashProve 原始代码与研究说明",
+              "url": "https://github.com/anthropics/FlashProve",
+              "date": "查阅于 2026-11-05"
+            }
+          ]
+        },
+        {
+          "title": "接下来继续追踪，而不是急着下结论",
+          "label": "编辑观察 · 待验证问题",
+          "body": "未来几期重点追踪：开放权重的独立复现；自动生成补丁的实际采纳情况；推理证明能否降低成本；安全评测与真实工作是否更接近。本轮没有核实到足以单独列为新事件的 Karpathy 或吴恩达近期本人发言，因此不把昨天的观点重复包装成新闻。",
+          "meaning": "长期记录的价值，是让新证据修改旧判断，而不是每天制造一个“史诗级突破”。"
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "今天就能用上的两个检查习惯",
+      "kicker": "05 / MAKE IT USEFUL",
+      "items": [
+        {
+          "title": "看到“发布”，多核实一步究竟开放了什么",
+          "body": "分清产品演示、API 可用、研究预览、权重可下载，以及代码与训练数据是否开放。今天的 Kimi 记录直接核对了官方文件目录，同时保留准确首发时刻的不确定性。",
+          "meaning": "这能避免把发布日期承诺误写成已经履约，也避免把开放权重直接等同于完全开源。"
+        },
+        {
+          "title": "让 AI 自己说完成之前，先规定一个独立完成标准",
+          "body": "做摘要就核对来源；写代码就运行相关检查；同步内容就重新读取存储。把“我做了什么”和“你凭什么相信做对了”放在同一份交付里。",
+          "meaning": "本期也只有在网站写入并读回一致后，才报告同步成功。"
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "可验证推理（Provable inference）",
+      "explanation": "用密码学证明核验某段输出来自约定的模型计算，不代表输出内容一定真实。"
+    },
+    {
+      "term": "零知识证明",
+      "explanation": "在不透露某些秘密信息的前提下，让别人检查一个特定计算声明是否成立。"
+    },
+    {
+      "term": "开放权重",
+      "explanation": "模型参数可获得；是否可自由修改、商用或提供服务，仍要看许可证。"
+    },
+    {
+      "term": "激活探针（Activation probe）",
+      "explanation": "利用模型内部计算信号进行分类的小型监控模型。"
+    },
+    {
+      "term": "评测与生产差距",
+      "explanation": "测试里的表现与真实使用情境不一样；差距方向和原因都要具体分析。"
+    },
+    {
+      "term": "本地提权（LPE）",
+      "explanation": "原本权限较低的本机用户，利用漏洞获得更高系统权限。"
+    },
+    {
+      "term": "候选补丁",
+      "explanation": "供审查和测试的修复方案，尚不能直接视为已经接受并发布的正式修复。"
+    },
+    {
+      "term": "Lean",
+      "explanation": "可以表达数学陈述并由机器检查证明的语言与工具。"
+    }
+  ]
+}

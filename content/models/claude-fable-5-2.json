@@ -1,0 +1,50 @@
+{
+  "id": "claude-fable-5-2",
+  "kind": "model-release",
+  "model": "Claude Fable 5.2",
+  "family": "Claude Fable",
+  "vendor": "Anthropic",
+  "eventDate": "2026-11-09",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-10",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本",
+    "图像输入"
+  ],
+  "summary": "Fable 5.2 升级了代码、推理和看图能力。Anthropic 的同档测试中，它在 FrontierCode 2.0 上从前代的 32.4% 提升到 49.1%，适合用有测试可验收的代码改动来试用。它与 Mythos 5.2 共用底层模型，访问范围与护栏不同，发布测试分数仍需用实际任务复核。",
+  "changes": [
+    "FrontierSWE v2 在同 Xhigh 条件下由 56.3% 升至 69.9%，为发布方测试。",
+    "厂商称常规输出速度比前代最多快 30%，另有 Fast 档。",
+    "在已提供证明路线、引理与验收环境的案例中，多 Agent 将费马大定理既有证明写成 Lean 可检查的形式。"
+  ],
+  "useCases": [
+    "大型代码改动先用可复现的单元测试和人工评审验收。",
+    "读取图表、技术图片以及长篇工程材料。"
+  ],
+  "limits": [
+    "费马案例每个模型各跑一次，投入约千个 Agent 和 30 小时，不能按普通聊天的成本或成功率理解。",
+    "FrontierSWE v2 与 SWE-bench Verified 使用不同任务和设置。",
+    "公告未提供可下载权重。"
+  ],
+  "previousModel": "Claude Fable 5.1",
+  "comparison": {
+    "capability": "FrontierCode 2.0 同为 Xhigh 时 32.4% → 49.1%。",
+    "access": "Claude 与标准 API 渠道公开可用，产品计划和地区限制随平台。",
+    "cost": "官方标准 API 每百万输入/输出 token 分别 8/40 美元，Fast 档 16/80 美元。",
+    "evidence": "数字来自 Anthropic 发布评测与标价。"
+  },
+  "sources": [
+    {
+      "title": "Anthropic 发布公告与评测",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "date": "2026-11-09"
+    },
+    {
+      "title": "Anthropic 多 Agent 实验详述",
+      "url": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/",
+      "date": "2026-11-09"
+    }
+  ]
+}

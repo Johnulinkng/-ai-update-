@@ -1,0 +1,63 @@
+{
+  "id": "rumble-2-flash-weights",
+  "kind": "model-release",
+  "model": "Rumble-2-Flash",
+  "family": "Rumble-2",
+  "vendor": "Reson8",
+  "eventDate": "2026-11-18",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-19",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "音频输入",
+    "文本转写输出"
+  ],
+  "summary": "Reson8 公开约五亿参数的语音转写模型 Rumble-2-Flash，支持 45 种语言，许可为 Apache 2.0。学生先转写，再由教师逐词反馈，使用 GOLD 对齐分词器。它兼容 Transformers 和 vLLM 并可控制转写格式；宣传速度来自 H200 满批量测试，单次延迟需另测。",
+  "changes": [
+    "发布约 0.5B 参数的蒸馏语音识别模型，模型卡列出 45 种语言。",
+    "采用 Qwen3-ASR 架构及 on-policy distillation；教师 Rumble-2 评价学生实际生成的转写，GOLD 处理分词器差异。",
+    "提供 Transformers 与 vLLM 运行示例，支持强制语言、数字格式、语气词与重复词输出控制。",
+    "本轮实际读到公开、无门槛的 model.safetensors、模型卡和 Apache 2.0 LICENSE；仓库创建于十月，不据此推断当时已经公开发布。"
+  ],
+  "useCases": [
+    "多语言录音转写",
+    "需要自部署和输出格式控制的语音工作流"
+  ],
+  "limits": [
+    "超过 7,000 RTFx 的说法来自 H200、大数据集满批量条件；不能当单段音频端到端等待时间或普通电脑速度。",
+    "模型卡的多语言平均分只覆盖所列测试语言，中文使用 CER、其他语言多用 WER；不等于全部 45 种语言同等准确。",
+    "302 小时电话测试主要覆盖英语的 14 种口音；作者报告 7.86% WER 与 Nemotron 3.5 Transcribe 的 7.78% 接近，本站未复现，不能推断所有业务都相同。",
+    "未提供与生产版教师 Rumble-2 在同一设置下可直接比较的完整质量数据；本轮只核实公开权重与许可，未核实全部训练数据或配方均开放。",
+    "本次按作者 11 月 18 日公开权重公告归档，不将仓库创建或最近修改时间当首发日。"
+  ],
+  "previousModel": "Rumble-2（生产版教师）；Flash 是新蒸馏型号，并非相同参数规模的直接替换",
+  "comparison": {
+    "capability": "更小的语音识别模型兼容现有 Qwen3-ASR 运行栈。作者列出公开 ASR 测试和电话测试，未提供可直接量化相对教师全部能力变化的同条件对照。",
+    "access": "无门槛公开权重，Apache 2.0；可以自行部署，亦有 Reson8 托管 API 入口。",
+    "cost": "权重可免费获取，自部署仍承担硬件和运行费用；本轮未核实托管 API 的价格、免费额度及速率上限。",
+    "evidence": "作者 11 月 18 日发布文章、官方模型卡、公开文件目录及实际 LICENSE；模型卡注明 Open ASR Leaderboard v1.16.1、H200 与 vLLM 设置，相关数字按作者材料转述。11 月 19 日为本站核实日。"
+  },
+  "sources": [
+    {
+      "title": "Rumble-2-Flash 作者发布与蒸馏方法",
+      "url": "https://huggingface.co/blog/rumble-2-flash",
+      "date": "2026-11-18 官方页面日期"
+    },
+    {
+      "title": "官方模型卡与测试设置",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash",
+      "date": "查阅于2026-11-19"
+    },
+    {
+      "title": "实际权重目录",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash/tree/main",
+      "date": "2026-11-19 核实 model.safetensors 及公开状态"
+    },
+    {
+      "title": "Apache 2.0 LICENSE",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash/blob/main/LICENSE",
+      "date": "2026-11-19 实际读取"
+    }
+  ]
+}

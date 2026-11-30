@@ -1,0 +1,64 @@
+{
+  "id": "magi-2-flagship",
+  "kind": "model-release",
+  "model": "MAGI-2 480B",
+  "family": "MAGI",
+  "vendor": "Sand.ai",
+  "eventDate": "2026-11-24",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-27",
+  "eventType": "版本迭代",
+  "availability": "受限访问",
+  "modalities": [
+    "文本和图像、音频、视频参考",
+    "同步音视频输出"
+  ],
+  "summary": "Sand.ai 发布 MAGI-2 旗舰版，把预览版约 114B 参数扩大到 480B，并把画面与声音放在同一生成流程。产品说明公布最长 30 秒的 1080p 和 25 帧每秒规格，可参考已有图、音频和视频做分镜或修改。平台列出 API 价格但暂不支持充值，旗舰版权重仍待公开。",
+  "changes": [
+    "旗舰版本体约有 480B 参数，每步约激活 28B。多头专家混合和放大器协作，让音画同步生成并补足细节。",
+    "支持参考多种媒体和时间线编辑。文章最多 20 项媒体参考为原生请求上限，仍须遵守接口的媒体类别和总时长限制。"
+  ],
+  "useCases": [
+    "把现有画面与声音素材做成同步的短分镜。",
+    "用提示描述镜头变化或只调整保持主体的局部内容。"
+  ],
+  "limits": [
+    "Sand.ai 的发布文承认高速运动有时不连贯，复杂声景仍不够逼真。",
+    "作者披露部分预训练表现经审美微调后更难触发。上线模型的画面偏好不能代表一般推理能力。",
+    "目前能下载的是 8 月公布的 114B 预览权重，480B 旗舰版权重与完整技术报告尚待发布。"
+  ],
+  "previousModel": "MAGI-2 Preview（2026-08-05，约 114B 总参数与约 6B 激活）",
+  "comparison": {
+    "capability": "厂商公告援引 AA-Video Arena v2.1 四种任务的平均 Elo 涨幅，从 998.5 到 1150.3。独立核对的 AA-Video-I2V v2.1 当前旗舰条目为 1163±14 Elo，属于图生视频单榜，不是四任务平均。未独立重算四任务对照。",
+    "access": "官网列官方合作伙伴 VidMuse，开发文档列带授权的 magi-2 API。充值暂未开放，账户可用额度和范围未实测。无公开旗舰权重。",
+    "cost": "Sand.ai 价格档案列 1080p 每生成秒 0.08 美元，同时注明目前不支持充值。未核实合作伙伴实际费率和本地推理成本。",
+    "evidence": "官方发布、API 与价格档案和独立 AA 单榜均实际读取。旗舰版权重的计划与 8 月的预览权重明确分开。"
+  },
+  "sources": [
+    {
+      "title": "Sand.ai MAGI-2 旗舰正式发布",
+      "url": "https://sand.ai/blog/magi-2/",
+      "date": "2026-11-24 发布"
+    },
+    {
+      "title": "Sand AI 模型与定价",
+      "url": "https://platform.sand.ai/docs/model-pricing/",
+      "date": "2026-11-27 实读"
+    },
+    {
+      "title": "Sand AI 生成接口与参考媒介",
+      "url": "https://platform.sand.ai/docs/create-generation/",
+      "date": "2026-11-27 实读"
+    },
+    {
+      "title": "AA-Video-I2V v2.1 第三方单榜",
+      "url": "https://artificialanalysis.ai/video/leaderboard/image-to-video",
+      "date": "2026-11-27 实读"
+    },
+    {
+      "title": "旧版预览权重",
+      "url": "https://huggingface.co/sand-ai/MAGI-2-preview",
+      "date": "2026-08-05 预览"
+    }
+  ]
+}

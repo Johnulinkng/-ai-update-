@@ -1,0 +1,70 @@
+{
+  "id": "china-telecom-xing4-1-preview-weights",
+  "kind": "model-release",
+  "model": "中国电信 Xing4.1-Preview",
+  "family": "星辰 Xing 4 / TeleChat",
+  "vendor": "中国电信人工智能科技（北京）",
+  "eventDate": "2026-11-28",
+  "dateBasis": "首次核实日",
+  "checkedAt": "2026-11-28",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入",
+    "文本、工具调用输出"
+  ],
+  "summary": "中国电信已提供 Xing4.1-Preview 的 PyTorch 与 MindSpore 权重，PyTorch 仓采用 Apache 2.0。模型卡列出 2850 亿总参数、每次激活 170 亿、百万 Token 上下文，面向长文档和多步编程。厂商在 SWE-Bench Pro V2 的 Hard51 子集报 74.5 分，仍需同条件独立复测。",
+  "changes": [
+    "开发方称以 8,192 张昇腾 910C 和 MindSpore 协同训练。稀疏注意力选择部分历史位置来处理长文本。",
+    "官方仓的 PyTorch 权重索引含 46 个分片，最后一片在北京时间 11 月 25 日 14:13 提交。另一个官方仓提供 MindSpore 格式。",
+    "官方天翼平台文档列出 Chat Completions、Anthropic API 和 Responses API 接入。"
+  ],
+  "useCases": [
+    "分析较长的文档并在需要时调用工具。",
+    "对照测试不同 Agent 框架下的编程工作流。"
+  ],
+  "limits": [
+    "74.5 来自厂商自测 Hard51 子集。原卡使用不同来源与框架的对照成绩，本轮未核实同条件独立结果。",
+    "公开权重索引约 573.19 GB。实际部署内存与速度取决于精度、缓存、设备和推理框架。",
+    "本条以 11 月 28 日首次核实日入档。11 月 25 日是权重提交日期，11 月 26 日是 API 文档更新时间。MindSpore 仓的独立许可证正文未读到。"
+  ],
+  "previousModel": "Xing4.0-29B-A4B（同系列旧型号，规模不同）",
+  "comparison": {
+    "capability": "官方卡提供编程与多步工具任务测试，未提供可直接和 Xing4.0 同条件比较的独立数据。",
+    "access": "转码的 PyTorch 权重公开，已读最后一个分片的 HTTP 206。MindSpore 另仓亦抽样读通。平台 API 需要订阅型号并获取密钥。",
+    "cost": "未核实正式 API 单价。自部署需要为权重、上下文缓存和推理框架预留资源。",
+    "evidence": "官方开发者模型卡、文件目录与许可；开放平台产品页、API 文档与权重提交记录。"
+  },
+  "sources": [
+    {
+      "title": "星辰官方模型卡",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview",
+      "date": "2026-11-28 实读"
+    },
+    {
+      "title": "PyTorch 权重列表和提交历史",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview/commits/main",
+      "date": "2026-11-25 权重提交"
+    },
+    {
+      "title": "PyTorch 权重 Apache 2.0 许可证",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview/raw/main/LICENSE",
+      "date": "2026-11-28 实读"
+    },
+    {
+      "title": "官方 MindSpore 权重仓",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Preview-MindSpore/tree/main",
+      "date": "2026-11-28 实读"
+    },
+    {
+      "title": "中国电信天翼开放平台产品页",
+      "url": "https://www.teleai.com.cn/product/Xing4-1-Preview",
+      "date": "2026-11-28 实读"
+    },
+    {
+      "title": "天翼官方 API 接入文档",
+      "url": "https://www.teleai.com.cn/doc/gWIMlX7SG3URnprakWGF/zBu7z5IBYuEJwcDsFB8g",
+      "date": "2026-11-26 文档更新"
+    }
+  ]
+}

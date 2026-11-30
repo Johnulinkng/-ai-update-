@@ -1,0 +1,64 @@
+{
+  "id": "tencent-dfly2-drafter-weights",
+  "kind": "model-release",
+  "model": "腾讯混元 DFly2 B6 草稿模型",
+  "family": "DFly2",
+  "vendor": "腾讯混元",
+  "eventDate": "2026-11-26",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-29",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本生成加速"
+  ],
+  "summary": "腾讯混元公开了三套 DFly2 B6 草稿模型权重，分别配合 Hy4-flash、DeepSeek-V4.1-Flash 和 GLM-5.3-Flash 使用。小模型先猜接下来的几个词元，大模型再批量核对，猜中越多就越可能少等几轮。在 Hy4-flash 的长任务厂商测试中，每轮平均接受 3.88 个 token，对照 DSpark 是 2.95 个。",
+  "changes": [
+    "在 Hy4-flash 内置的稠密 DFly2 草稿模块之外，公开三套独立的三层混合专家草稿权重，每套只配合对应的主模型。",
+    "草稿模型复用主模型已有的历史缓存，减少为同一上下文保存两套完整缓存的开销。",
+    "三套权重均抽查读通，模型仓的许可证均为 Apache 2.0。主模型的权重和许可证需要分别确认。"
+  ],
+  "useCases": [
+    "测试长代码输出和多步骤工具工作流的生成速度。",
+    "评估长上下文服务在不同并发量下的显存与吞吐。"
+  ],
+  "limits": [
+    "3.88 对 2.95 来自厂商在 H20 单引擎、采样温度 0.9 的 Hy4-flash 长任务对照，数字含核验后额外生成的 token。它衡量每轮接受量，实际端到端延迟需在部署后实测。",
+    "各模型仓均将公开 vLLM 支持标为进行中。草稿模型需要对应的主模型。",
+    "本轮未核实独立同条件测试或商用托管费率。"
+  ],
+  "previousModel": "Hy4-flash 内置的稠密 DFly2 草稿模块。DeepSeek、GLM 是另外两套主模型适配。",
+  "comparison": {
+    "capability": "厂商在相同训练配方与数据下比较了草稿接收效率。本轮未核实端到端独立对照。",
+    "access": "三种 B6 权重各有公开模型仓。已实际抽查每个仓的权重文件和 Apache 2.0 许可。模型卡注明公开 vLLM 支持仍在推进。",
+    "cost": "权重可下载。部署需要对应主模型与额外的草稿模型资源，实际成本取决于设备、并发和序列长度。",
+    "evidence": "腾讯官方项目公告、技术论文、三份模型卡、公开权重抽样和许可证原文。"
+  },
+  "sources": [
+    {
+      "title": "腾讯 AngelSpec 发布公告与技术说明",
+      "url": "https://github.com/Tencent/AngelSpec",
+      "date": "2026-11-26 发布"
+    },
+    {
+      "title": "DFly2 作者技术论文",
+      "url": "https://arxiv.org/abs/2611.34776",
+      "date": "2026-11-26 北京时间"
+    },
+    {
+      "title": "Hy4-flash DFly2 模型卡和权重",
+      "url": "https://huggingface.co/AngelSlim/Hy4-flash-DFly2-B6",
+      "date": "2026-11-26 权重发布"
+    },
+    {
+      "title": "DeepSeek-V4.1-Flash DFly2 模型卡和权重",
+      "url": "https://huggingface.co/AngelSlim/DS-V4.1-Flash-DFly2-B6",
+      "date": "2026-11-26 权重发布"
+    },
+    {
+      "title": "GLM-5.3-Flash DFly2 模型卡和权重",
+      "url": "https://huggingface.co/AngelSlim/GLM-5.3-Flash-DFly2-B6",
+      "date": "2026-11-26 权重发布"
+    }
+  ]
+}

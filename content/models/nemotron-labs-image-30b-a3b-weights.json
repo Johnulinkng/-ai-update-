@@ -1,0 +1,60 @@
+{
+  "id": "nemotron-labs-image-30b-a3b-weights",
+  "kind": "model-release",
+  "model": "NVIDIA Nemotron-Labs-Image-30B-A3B",
+  "family": "Nemotron Labs VisualCreation",
+  "vendor": "NVIDIA",
+  "eventDate": "2026-11-28",
+  "dateBasis": "首次核实日",
+  "checkedAt": "2026-11-28",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入",
+    "图像输出"
+  ],
+  "summary": "英伟达已开放可下载的 Nemotron-Labs-Image-30B-A3B 权重。模型把图像转成一串视觉符号，再像补写文字一样逐个生成，最后用随包解码器还原图像。它适合研究文字出图与视觉编码，权重许可限定非商业研究和评估。模型卡中的整套系统成绩另用了外部组件。",
+  "changes": [
+    "以 Nemotron 3 Nano 为初始化，经过中期训练与 GRPO 后训练，模型卡标注 300 亿总参数、每次激活 30 亿参数。",
+    "官方仓库含 32 个主模型 BF16 分片、图像解码器权重、模型定义和推理代码。",
+    "VisualCreation 的完整智能体流程和 VisionCode 仍列为待开放组件。"
+  ],
+  "useCases": [
+    "研究自回归图像生成与视觉标记。",
+    "按实际分辨率和推理预算比较文字出图效果。"
+  ],
+  "limits": [
+    "官方仓库的 NVIDIA License 第 3.3 条限定非商业研究或评估。",
+    "模型卡将多种配置的最佳成绩合列为 VisualCreation 系统结果，不能归到已开放的单个生成器。",
+    "仓库清理快照提交于北京时间 11 月 25 日 05:55，材料未明确首发时刻。"
+  ],
+  "previousModel": "Nemotron 3 Nano（初始化底座，任务与图像生成器不同）",
+  "comparison": {
+    "capability": "公开模型可独立完成文字出图。模型卡列出整套 VisualCreation 的系统级指标，未见可直接比较的同条件独立测评。",
+    "access": "已核对官方文件清单和原始许可证，并对一个主模型权重分片实读到 HTTP 206。模型卡推荐 BF16、张量并行 4，另含视觉解码器。",
+    "cost": "未核实单独托管 API 定价。主模型权重索引标注约 130.54 GB，另需下载解码器并准备相应算力。",
+    "evidence": "官方模型卡、权重索引、分片读取、许可与提交历史；未运行推理测评。"
+  },
+  "sources": [
+    {
+      "title": "NVIDIA 官方模型卡与开放范围",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
+      "date": "2026-11-28 实读"
+    },
+    {
+      "title": "官方权重文件与解码器目录",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/tree/main",
+      "date": "2026-11-28 实读"
+    },
+    {
+      "title": "NVIDIA 权重许可证",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/raw/main/LICENSE",
+      "date": "2026-11-28 实读"
+    },
+    {
+      "title": "官方仓库提交历史",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/commits/main",
+      "date": "2026-11-25 北京时间材料提交"
+    }
+  ]
+}

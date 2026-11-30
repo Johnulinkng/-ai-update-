@@ -1,0 +1,55 @@
+{
+  "id": "minimax-m3-1-flash",
+  "model": "MiniMax M3.1 Flash",
+  "family": "MiniMax M3",
+  "vendor": "MiniMax",
+  "eventDate": "2026-10-19",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入/输出",
+    "图像输入",
+    "视频输入"
+  ],
+  "summary": "MiniMax M3.1 Flash 面向编程、电脑操作和多步骤办公任务，除了任务能力，还强调完成一次工作的时间和资源成本。官方模型卡说明其沿用 M3 主体结构，并采用稀疏注意力、量化感知训练与猜测解码提高效率。旧发布文曾预告稍后开放权重，但本轮已核实官方仓库有实际文件；部署仍需要合适硬件并遵守社区许可。",
+  "changes": [
+    "沿用M3主体结构，改为全程稀疏注意力：减少每一步必须细读的信息。",
+    "加入量化感知训练与DSpark猜测解码，在训练和出字环节降低资源消耗。"
+  ],
+  "useCases": [
+    "代码修改与测试",
+    "跨应用办公流程",
+    "需要读图或视频的工具任务"
+  ],
+  "limits": [
+    "10月19日文章曾写权重稍后开放；截至11月6日官方HF已能核实权重文件，本条不推测首次上架日。",
+    "官方权重库约252GB，部署仍需要相应硬件与兼容推理框架；遵守MiniMax Community许可。"
+  ],
+  "previousModel": "MiniMax M3",
+  "comparison": {
+    "capability": "官方模型卡解释相对M3的结构变化；未提供可直接比较的数据来量化M3同条件能力提升。",
+    "access": "官方API、M Plan与MiniMax Code可用；11月6日亦核实官方HF有48片权重及本地部署指引。",
+    "cost": "发布文称智能体任务总体使用成本比前代低约70%；未明确该成本句的具体前代型号，不解释成每次调用都省70%。",
+    "evidence": "发布日期据官网；当前开放状态据官方HF文件列表。模型卡注明评测工具、上下文等条件，第三方量化结果可能不同。"
+  },
+  "sources": [
+    {
+      "title": "MiniMax M3.1 Flash: Redefining Agent Performance and Cost",
+      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "date": "2026-10-19"
+    },
+    {
+      "title": "MiniMaxAI/MiniMax-M3.1-Flash 官方模型卡",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+      "date": "2026-11-06（核实日期，非首次发布日）"
+    },
+    {
+      "title": "MiniMax M3.1 Flash 官方权重文件",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/tree/main",
+      "date": "2026-11-06（核实日期）"
+    }
+  ],
+  "kind": "model-release",
+  "checkedAt": "2026-11-06",
+  "dateBasis": "发布日"
+}

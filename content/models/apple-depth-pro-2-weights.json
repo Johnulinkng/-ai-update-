@@ -1,0 +1,73 @@
+{
+  "id": "apple-depth-pro-2-weights",
+  "kind": "model-release",
+  "model": "Depth Pro 2",
+  "family": "Depth Pro",
+  "vendor": "Apple",
+  "eventDate": "2026-11-21",
+  "dateBasis": "首次核实日",
+  "checkedAt": "2026-11-21",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "单张图像输入",
+    "视频与实时相机帧输入",
+    "米制深度图与焦距输出"
+  ],
+  "summary": "Apple 的 Depth Pro 2 用同一网络处理照片、视频和相机帧，输出以米为单位的逐像素深度，兼顾轮廓清晰与画面稳定。官方公开四种规模及推理代码，本轮核实真实权重可访问。权重仅限非商业科研和学术开发；本站以首次核实日入档，不能把论文日期或仓库创建日当作权重首发。",
+  "changes": [
+    "相对原 Depth Pro，官方强调同一网络处理静态与多帧输入，在原始分辨率联合预测，减少视频逐帧抖动而保留对象边界。",
+    "四款权重为 S 24M/约97MB、B 97M/约386MB、L 334M/约1.3GB、H+ 872M/约3.5GB；另共用 23.5M、94MB 焦距估计器。",
+    "官方提供 PyTorch 推理、CUDA/MPS/CPU 入口以及 Core ML 导出；视频可按 16 帧窗口联合处理。",
+    "本轮读取四个 HF 仓库真实 safetensors 文件元数据，H+ 实际权重 HEAD 200；公开代码不含训练与评测流程。"
+  ],
+  "useCases": [
+    "非商业科研中的单目视频深度估计与时序稳定性研究",
+    "研究视频合成、重建或机器人感知的深度输入，实际用途须符合许可"
+  ],
+  "limits": [
+    "首次公开权重的确切日期未确认；本条 11 月 21 日为本站首次核实日，不冒充模型首发。HF 权重仓库创建于 11 月 5 日、论文后续发布，均不等于当时已公开下载。",
+    "权重 LICENSE_MODEL/Apple Machine Learning Research Model License 仅允许非商业科学研究与学术开发，明确排除商业开发与产品/服务。代码 LICENSE 与权重许可不同，不能混用。",
+    "深度是相机视线方向的 z 坐标，并非相机到点的欧氏距离；焦距偏差会线性影响尺度，天空值可能无穷大。",
+    "仓库不含训练或评测代码；作者结果未由本站独立复测，不把估计深度当作有保证的真实距离或安全系统测量。"
+  ],
+  "previousModel": "Depth Pro（2024 年单图模型）；此版本扩展视频和时序一致性",
+  "comparison": {
+    "capability": "作者声明兼顾米制准确度、边界清晰与时序稳定；本条主要核实公开模型和部署限制。未提供本站可独立复现的同条件前代实验，不将原 Depth Pro 的 0.3 秒速度移给 Depth Pro 2。",
+    "access": "官方 GitHub 推理代码、HF 四规模权重及 Core ML 资源公开；H+ 文件 3,488,493,012 字节，模型使用受非商业科研许可约束，无托管通用 LLM API。",
+    "cost": "无需购买 token，但需符合研究许可并自备计算；S 权重小不代表所有任务都实时，模型与焦距估计器、视频窗口共同影响运行开销。",
+    "evidence": "11 月 21 日实际读 Apple 官方研究页、代码/模型卡、四个权重目录、H+ 文件 HEAD 与完整 LICENSE_MODEL。正式首发日不确定，按本站首次核实日记录；论文首投、HF 创建与核实日分开。"
+  },
+  "sources": [
+    {
+      "title": "Apple 官方研究页",
+      "url": "https://machinelearning.apple.com/research/depth-pro-2-monocular",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "Apple 官方代码与限制",
+      "url": "https://github.com/apple-aiml-research/ml-depth-pro-2",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "官方模型索引与四种规模",
+      "url": "https://huggingface.co/apple/DepthPro2",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "实际H+权重目录",
+      "url": "https://huggingface.co/apple/DepthPro2-H/tree/main",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "权重的完整研究许可",
+      "url": "https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE_MODEL",
+      "date": "2026-11-21 实际查阅"
+    },
+    {
+      "title": "代码采用另一份许可",
+      "url": "https://github.com/apple-aiml-research/ml-depth-pro-2/blob/main/LICENSE",
+      "date": "2026-11-21 实际查阅"
+    }
+  ]
+}

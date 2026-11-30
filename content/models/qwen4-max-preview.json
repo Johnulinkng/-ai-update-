@@ -1,0 +1,57 @@
+{
+  "id": "qwen4-max-preview",
+  "kind": "model-release",
+  "model": "Qwen4-Max-Preview",
+  "family": "Qwen4",
+  "vendor": "阿里通义 Qwen",
+  "eventDate": "2026-11-11",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-26",
+  "eventType": "新模型",
+  "availability": "研究预览",
+  "modalities": [
+    "文本",
+    "图像输入",
+    "视频输入"
+  ],
+  "summary": "Qwen4-Max-Preview 原来通过 Token Plan 提供读图、视频理解、推理和工具调用。阿里云确认，该预览版于 11 月 25 日退役，使用原模型 ID 的请求自动转到正式 Qwen4-Max，预览优惠结束，改按正式版标准费率计费。旧 ID 继续响应时，结果来自新的正式服务。",
+  "changes": [
+    "官方列出 1M token 上下文，最大输出 393,216 token，包含思考。",
+    "支持 Function Calling、联网搜索、JSON Schema 及 OpenAI/Anthropic 兼容协议。",
+    "本型号的 max_tokens 与 max_completion_tokens 均限制思考加最终答案总量。"
+  ],
+  "useCases": [
+    "以可重复的仓库任务、图表或视频问题评估预览版。",
+    "验证工具调用、结构化输出和现有应用的输出预算设置。"
+  ],
+  "limits": [
+    "仅 Token Plan Personal/Team，暂不支持按量付费。",
+    "预览结束后模型下线。",
+    "官方本次材料未提供可下载权重。",
+    "历史预览和退役后路由到的正式模型是两种不同服务状态，不互用规格或分数。"
+  ],
+  "previousModel": "同系列产品参考 Qwen3.8-Max；官方本次未提供同条件前代对照",
+  "comparison": {
+    "capability": "未提供可直接比较的同条件前代数据。",
+    "access": "原预览窗口为北京时间 11 月 11 日 10 点至 25 日 24 点。阿里云 11 月 25 日退役条目确认，原 qwen4-max-preview 模型 ID 自动路由到正式 qwen4-max。未实际发起付费调用。",
+    "cost": "预览期按 Token Plan 与 Credits 计费。官方现说明原 ID 路由到正式版后，按 qwen4-max 标准费率计费，限时预览折扣取消。",
+    "evidence": "依据官方预览窗口、模型规格与兼容说明。 11 月 26 日读取阿里云国际上线日志中的退役与路由说明。"
+  },
+  "sources": [
+    {
+      "title": "阿里云官方模型说明",
+      "url": "https://help.aliyun.com/en/model-studio/qwen4-max-preview",
+      "date": "预览于北京时间 2026-11-11 10:00 开始"
+    },
+    {
+      "title": "阿里云官方首发活动",
+      "url": "https://www.aliyun.com/activity/hub/qianwenai1111",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "阿里云官方上线日志 · Preview 退役与路由",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+      "date": "2026-11-25 退役，11-26 核实"
+    }
+  ]
+}

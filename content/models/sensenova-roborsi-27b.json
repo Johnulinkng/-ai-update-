@@ -1,0 +1,65 @@
+{
+  "id": "sensenova-roborsi-27b",
+  "kind": "model-release",
+  "model": "SenseNova-RoboRSI-27B",
+  "family": "SenseNova-RoboRSI",
+  "vendor": "商汤科技 / SenseTime",
+  "eventDate": "2026-11-23",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-27",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文字和图像输入",
+    "文本规划和机械臂动作"
+  ],
+  "summary": "商汤 11 月 23 日公开 RoboRSI-27B 正式版权重，11 月 26 日补齐 RoboDojo 评测代码和复现入口。团队先用失败记录改机器人工具框架，再用新框架生成的示范微调模型，连续做了三轮。厂商在同一个仿真设置下复测前代得到 10.0 分，正式版为 34.7 分，结果范围限于所测配置。",
+  "changes": [
+    "一个 27B 视觉语言模型可阅读场景与执行反馈，选择沿用机器人动作策略的建议或在目标位置需要修正时切换动作方式。",
+    "联合更新工具框架与模型权重。厂商用通用工具框架、无任务专用技能，在 RoboDojo Agent 新协议的固定种子与布局测试。",
+    "11 月 26 日官方仓库合并 RoboDojo 评测入口和复现说明，便于对照。"
+  ],
+  "useCases": [
+    "研究机器人在堆叠、抓放等任务中如何根据相机观察修正动作。",
+    "比较只更新模型、只更新工具框架和两者联合更新。"
+  ],
+  "limits": [
+    "正式版与 Preview 的 34.7 与 10.0 是厂商同设置复测的进度分，单位不是成功率。",
+    "真机抓放与叠方块各只报告 10 次试验，不能外推到未测平台或任务。模型卡给出的 BF16 示例依赖 4 张 GPU，机器人还需匹配传感与控制接口。",
+    "公开了模型权重和一部分工具及复现代码，完整训练数据与训练流水线未核实。"
+  ],
+  "previousModel": "SenseNova-RoboRSI-27B-Preview",
+  "comparison": {
+    "capability": "官方 11 月 25 日技术说明报告，固定种子 0 和布局 0 的 RoboDojo Agent 进度均分从 10.0 到 34.7。单独的外部榜单配置不可直接混比，暂未找到对正式版的独立同条件复测。",
+    "access": "厂商模型卡明确为 Apache 2.0。目录实读到 12 片 BF16 权重且首片支持无需登录的范围读取。模型仓未见独立 LICENSE 文件，配套代码仓有 Apache 2.0 原文。",
+    "cost": "公开权重无需支付下载费用。模型卡的 vLLM 示例为 4 张 GPU 并行，实际成本另受显存、上下文、仿真和真机配置影响。未核实官方托管单价。",
+    "evidence": "官方项目日志标注 11 月 23 日已可用，11 月 25 日作者发文解释实验，11 月 26 日公开 RoboDojo 复现入口。三个日期各自对应不同事件。"
+  },
+  "sources": [
+    {
+      "title": "官方项目发布记录",
+      "url": "https://github.com/OpenSenseNova/SenseNova-RoboRSI#news",
+      "date": "2026-11-23 发布，11-26 复现代码"
+    },
+    {
+      "title": "商汤作者方法与实验说明",
+      "url": "https://huggingface.co/blog/sensenova/roborsi",
+      "date": "2026-11-25 发表于 HF"
+    },
+    {
+      "title": "正式版官方模型卡与许可声明",
+      "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B",
+      "date": "2026-11-27 实读"
+    },
+    {
+      "title": "官方模型权重文件",
+      "url": "https://huggingface.co/sensenova/SenseNova-RoboRSI-27B/tree/main",
+      "date": "2026-11-27 实读"
+    },
+    {
+      "title": "RoboDojo 评测入口合并记录",
+      "url": "https://github.com/OpenSenseNova/SenseNova-RoboRSI/pull/52",
+      "date": "2026-11-26 合并"
+    }
+  ]
+}

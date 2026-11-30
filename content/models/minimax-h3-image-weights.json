@@ -1,0 +1,64 @@
+{
+  "id": "minimax-h3-image-weights",
+  "kind": "model-release",
+  "model": "MiniMax H3-Image",
+  "family": "MiniMax H3",
+  "vendor": "MiniMax",
+  "eventDate": "2026-11-10",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-11",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入",
+    "图像输入",
+    "图像输出"
+  ],
+  "summary": "MiniMax H3-Image 公开了图像生成与编辑权重，把 H3 的图像能力独立出来，支持多张参考图和约 1600 万像素输出。官方模型采用六步采样，模型卡列出最多 16 张参考图。自部署还需要文本编码器和合适显存，使用范围受自定义许可约束，官方速度展示也取决于硬件和请求设置。",
+  "changes": [
+    "去掉 H3 的音频分支，统一图像生成与编辑。",
+    "DiT 为 33.1B 参数，主仓库实际提供 DiT 分片和 VAE，随后增加 Diffusers 格式。"
+  ],
+  "useCases": [
+    "在许可允许范围内研究多参考图生成、局部编辑与本地部署。"
+  ],
+  "limits": [
+    "默认许可排除欧盟、英国、韩国及美国。",
+    "年化营收超过 100 万美元或向第三方提供托管服务，需要 MiniMax 事先书面授权。",
+    "4K 速度依赖硬件，vLLM 示例使用 4 张 H200、并发 1。"
+  ],
+  "previousModel": "MiniMax H3 的图像分支",
+  "comparison": {
+    "capability": "未提供可直接比较的统一前代数据。",
+    "access": "开放权重；也可通过 MiniMax API、Hailuo 与 MiniMax Code 使用。",
+    "cost": "本文未核实统一 API 价格，自部署还需考虑硬件和许可。",
+    "evidence": "权重提交、模型卡、许可及 vLLM 配置均已读取。"
+  },
+  "sources": [
+    {
+      "title": "MiniMax H3-Image 发布文",
+      "url": "https://www.minimax.io/blog/minimax-h3-image",
+      "date": "北京时间 2026-11-11 00:23"
+    },
+    {
+      "title": "模型卡与权重文件",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+      "date": "北京时间 2026-11-10 22:50 首批权重"
+    },
+    {
+      "title": "官方许可",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "官方提交历史",
+      "url": "https://huggingface.co/api/models/MiniMaxAI/MiniMax-H3-Image/commits/main",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "vLLM 示例配置",
+      "url": "https://recipes.vllm.ai/MiniMaxAI/MiniMax-H3-Image",
+      "date": "2026-11-11"
+    }
+  ]
+}

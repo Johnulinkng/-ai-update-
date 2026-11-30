@@ -1,0 +1,445 @@
+{
+  "date": "2026-11-26",
+  "title": "AI 观察室日报｜模型会答，还要看它答得稳不稳",
+  "subtitle": "北京时间 2026 年 11 月 26 日。回看近一周的可靠性评测、后训练研究和模型发布。",
+  "tags": [
+    "模型可靠性",
+    "后训练",
+    "Agent",
+    "开放权重",
+    "开发工具"
+  ],
+  "summary": [
+    "Google DeepMind 的基础题评测 HFE 让模型反复回答相近问题。报告前五个模型单次准确率在 96% 至 98%，要求反复都答对时，平均为 85.8%。",
+    "后训练有两条新线索。E2L 先挑值得写回参数的经验，再让模型学习。另一篇预印本发现，按顺序重放强化学习的历史答卷，可以接近原训练曲线。",
+    "Cognition 把 SWE-2.1 接入 Devin。模型页另记录四项决策、音频和图像模型变化。Qwen4-Max-Preview 已退役，旧请求会按正式版计费。"
+  ],
+  "sections": [
+    {
+      "id": "evaluation",
+      "title": "简单题能否反复答对",
+      "kicker": "EVALUATION",
+      "items": [
+        {
+          "title": "DeepMind 发布 HFE，把简单题答得稳也算本事",
+          "label": "11 月 24 日 · 评测发布与作者实验",
+          "body": "Google DeepMind 把 544 道基础文字和图片题分成 136 组。每组四个相近问题，重复抽样，严格指标估计四题各答四次都答对的概率。报告前五个模型单次正确率为 96% 至 98%，严格指标平均为 85.8%。",
+          "meaning": "测试工作助手时，给同一任务换几种说法，并重复运行，能看到偶发出错带来的风险。",
+          "limit": "题目特意筛出容易暴露模型盲点的例子，评分使用同一家族的模型，公开题约占两成。分数不能当成日常工作的平均成功率。",
+          "sources": [
+            {
+              "title": "Oran Kelly · Google DeepMind 官方发布",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/humanitys-first-exam/",
+              "date": "2026-11-24"
+            },
+            {
+              "title": "HFE 原始技术报告 · 计分、表 4 和限制",
+              "url": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+              "date": "2026-11-24"
+            }
+          ]
+        },
+        {
+          "title": "LiveBench 版本维持 11 月 6 日，端点实测与能力分分开看",
+          "label": "11 月 26 日核验 · 官方榜单与第三方",
+          "body": "LiveBench 官网页面仍指向 11 月 6 日版，41 行结果及同版分项和说明文件与上次核对一致。总分按官方权重计算，长程 Agent 加权为 2，编程与设计各为 1.5，其余各为 1。SWE-bench Verified 仍有 180 条模型与 Agent 配置提交，最近提交日期为 2 月 26 日。",
+          "limit": "11 月 25 日 Artificial Analysis 更新的是两家服务商的推理端点实测，能力方法仍为 v5.0.2。此次读取日期不作评测日期，未收录新型号不补分。",
+          "sources": [
+            {
+              "title": "LiveBench 官网版本入口",
+              "url": "https://livebench.ai/",
+              "date": "11-26 实读"
+            },
+            {
+              "title": "同版 LiveBench 原始成绩",
+              "url": "https://livebench.ai/data/20261106/table.csv",
+              "date": "数据版本 2026-11-06"
+            },
+            {
+              "title": "同版 LiveBench 类别和权重",
+              "url": "https://livebench.ai/data/20261106/categories.json",
+              "date": "数据版本 2026-11-06"
+            },
+            {
+              "title": "SWE-bench 官方榜单仓库 JSON",
+              "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
+              "date": "Verified 最近提交 2026-02-26"
+            },
+            {
+              "title": "Artificial Analysis 官方变更日志",
+              "url": "https://artificialanalysis.ai/changelog",
+              "date": "2026-11-25 端点条目"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research",
+      "title": "训练学什么，推理如何省力",
+      "kicker": "RESEARCH",
+      "items": [
+        {
+          "title": "E2L 先挑值得学的经验，再把它写回模型",
+          "label": "11 月 25 日 arXiv 批次 · 后训练预印本",
+          "body": "有些提示能帮模型当场答对，拿去训练却未必有效。E2L 先用一小批带答案的诊断题看候选经验能否把训练带向正确方向，再让 Qwen3-8B 模仿自己参考该经验时的回答。作者的三次训练平均显示，不携带经验提示参加测试时，AIME 2025 从 19.72% 提至 22.03%，HotPotQA 严格答案匹配率从 52.08% 提至 56.14%。",
+          "limit": "学生只验证了 Qwen3-8B，筛选需要有标签的诊断题和额外算力，候选经验由外部模型参与生成。长期多轮自我进化还有待验证。",
+          "sources": [
+            {
+              "title": "Li 等 · Evolve to Learn: Gradient-aligned experience evolution for model self-improvement",
+              "url": "https://arxiv.org/abs/2611.32390",
+              "date": "v1 提交 11 月 24 日 18:54 北京时间，归入 11 月 25 日批次"
+            },
+            {
+              "title": "论文 v1 · §4.1–4.2、表 1、§6",
+              "url": "https://arxiv.org/html/2611.32390v1",
+              "date": "11 月 26 日实读"
+            },
+            {
+              "title": "昨日 RSI 研究背景 · TT-RSI 原论文",
+              "url": "https://arxiv.org/abs/2611.30965",
+              "date": "11 月 25 日日报已记录"
+            }
+          ],
+          "meaning": "给做后训练的人一种筛选办法。从多套提示或改错经验里挑出可能值得蒸馏的，再投入完整训练。 昨日记录的 TT-RSI 研究让模型把改答经验学回权重，本篇进一步追问，哪些经验写回去才有用。"
+        },
+        {
+          "title": "强化学习的历史答卷，可以按顺序重放再训练",
+          "label": "11 月 25 日 arXiv 批次 · 后训练预印本",
+          "body": "作者把强化学习每轮生成的回答按原顺序存档，再从同一基础模型出发，每批只做一次模仿训练，正确和错误回答都保留。Qwen3-1.7B-Base 在四项测试上的学习曲线接近原在线 MaxRL，MATH-500 在不同答题次数与训练步上的平均绝对差为 0.2 个百分点，打乱顺序后则落后于在线训练。",
+          "limit": "原训练仍需先完成并保存样本。仅用最后一批在部分任务上够用，SmolLM2-360M 的 GSM8K 实验需要更长的档案才接近原结果。",
+          "sources": [
+            {
+              "title": "Sheng 等 · Reinforcement Learning Can Be Recovered From Its Own Rollouts",
+              "url": "https://arxiv.org/abs/2611.33102",
+              "date": "v1 提交 11 月 25 日 02:38 北京时间，归入 11 月 25 日批次"
+            },
+            {
+              "title": "论文 v1 · §4.2–4.3、表 2、图 8",
+              "url": "https://arxiv.org/html/2611.33102v1",
+              "date": "11 月 26 日实读"
+            }
+          ],
+          "meaning": "已有强化学习训练时，保存按轮次归档的样本，为之后复现学习曲线或向其他模型迁移能力提供材料。"
+        },
+        {
+          "title": "Harvey 复用后训练方案，合同任务上也看到取舍",
+          "label": "11 月 24 日 · 厂商研究报告",
+          "body": "Harvey 与 Baseten 将同一套面向多步法律工作的强化学习方法用在五个开放权重基座上，按最终交付物是否符合逐项规则给奖励。厂商测试中，Inkling 2 Small 的 LAB Contracts 全部达标率从 4.0% 升到 13.0%，但五个模型的 CUAD 合同信息抽取 F1 均下降 2.4 至 9.4 分。",
+          "meaning": "给模型做行业专项训练时，可以同时测流程交付和基础信息提取，分别观察收益和退步。",
+          "limit": "作者为每个模型挑出保留集上表现最好的检查点，未核实独立团队复现。这是对基准题的测量，不能外推到实际法律工作的正确率。",
+          "sources": [
+            {
+              "title": "Harvey Research · Tenet 后训练技术报告及附录",
+              "url": "https://www.harvey.ai/blog/applying-the-harvey-tenet-training-recipe-to-us-open-weight-models",
+              "date": "2026-11-24"
+            }
+          ]
+        },
+        {
+          "title": "Wavefront 让轻量模块并行改完草稿，再交大模型验收",
+          "label": "11 月 25 日 arXiv 批次 · 推理系统预印本",
+          "body": "Wavefront 用小模块先猜一串词元，再让各位置参考前文、并行修订几轮，最后由原模型查验。作者在 vLLM nightly 中测得，单并发 Qwen3-8B 的 DeepSpec 平均吞吐比最强对照 xPress 高 2.6%，长输入 SPEED-Bench 高 9.6%。",
+          "limit": "数字来自作者在 H100/H200 上对两款 Qwen 模型的贪心解码实验。其他硬件、模型和有随机性的采样模式仍需实测。",
+          "sources": [
+            {
+              "title": "Nguyen、Huang · Wavefront: Low-Rank Drafting with Parallel Causal Refinement for Speculative Decoding",
+              "url": "https://arxiv.org/abs/2611.31638",
+              "date": "v1 提交 11 月 24 日 06:28 北京时间，归入 11 月 25 日批次"
+            },
+            {
+              "title": "论文 v1 · §5.4、§6.1–6.2、表 3–4",
+              "url": "https://arxiv.org/html/2611.31638v1",
+              "date": "11 月 26 日实读"
+            }
+          ],
+          "meaning": "给模型服务开发者一个思路。先用便宜的模块起草，再让大模型成批确认，降低逐词生成的开销。"
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "模型迭代和开放情况",
+      "kicker": "MODEL UPDATES",
+      "items": [
+        {
+          "title": "Cognition SWE-2.1",
+          "label": "2026-11-24 发布日 · 版本迭代",
+          "body": "Cognition 在 Kimi K3 上继续做强化学习，发布面向代码库和长时间工程任务的 SWE-2.1，已接入 Devin 云端、桌面和命令行。厂商的 FrontierCode 2.0 榜单中，SWE-2.1 在 Devin CLI 的 max 档得 41.3%，前代 high 档为 24.1%。档位不同，分差不能完全归因于模型升级。",
+          "limit": "结果为 Cognition 发布或汇集的成绩，不同模型可能使用不同工具框架和思考档。 官方材料未给出同档前代对照，未提供可直接比较的数据。没有核实该型号的独立同条件复测。 公开公告未提供 SWE-2.1 可下载权重或本地硬件要求。",
+          "sources": [
+            {
+              "title": "Cognition 官方发布 · SWE-2.1",
+              "url": "https://cognition.com/blog/swe-2-1",
+              "date": "2026-11-24 公告"
+            },
+            {
+              "title": "Cognition FrontierCode 2.0 官方榜单与方法",
+              "url": "https://cognition.com/frontiercode",
+              "date": "2026-11-26 核实"
+            },
+            {
+              "title": "Cognition 官方前代 SWE-2 发布",
+              "url": "https://cognition.com/blog/swe-2",
+              "date": "2026-09-10 公告"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=swe-2-1",
+              "date": "2026-11-26 入档"
+            }
+          ]
+        },
+        {
+          "title": "阿里云 decision-model 正式版",
+          "label": "2026-11-25 发布日 · 版本迭代",
+          "body": "阿里云百炼 11 月 25 日上架 decision-model 正式版，可一次为同一份文字、图片或业务资料做多项分类、是非判断和评分，并返回每个选项的概率。相比只接收文字、输入上限 65,536 Token 的预览版，正式版支持图片，输入上限增至 268,288 Token。它适合做工单分流或结果初筛，官方未提供可直接比较的准确率数据。",
+          "limit": "厂商未公开参数或可本地部署的权重。 规格页未给出美国弗吉尼亚的价格或限流。上线日志与规格页的地域条目范围不同。 无函数调用、联网搜索、批量推理和模型调优。概率仍需用真实业务数据验证。",
+          "sources": [
+            {
+              "title": "阿里云国际站上架与更新",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+              "date": "2026-11-25 新加坡、弗吉尼亚条目"
+            },
+            {
+              "title": "阿里云中国站上架与更新",
+              "url": "https://help.aliyun.com/en/model-studio/newly-released-models",
+              "date": "2026-11-25 北京条目"
+            },
+            {
+              "title": "decision-model 正式版规格与价格",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/decision-model-stable",
+              "date": "2026-11-25 规格更新"
+            },
+            {
+              "title": "decision-model-preview 规格",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/decision-model-preview",
+              "date": "2026-10-11 规格更新"
+            },
+            {
+              "title": "官方 Decision Model 接口",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/decision-model-api",
+              "date": "2026-11-26 文档实读"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=alibaba-decision-model-stable",
+              "date": "2026-11-26 入档"
+            }
+          ]
+        },
+        {
+          "title": "LemonDecider 4B v3.2",
+          "label": "2026-11-26 首次核实日 · 版本迭代",
+          "body": "蚂蚁 inclusionAI 的 LemonDecider 4B v3.2 已可下载，官方仓库显示两片新权重于 11 月 24 日提交。它基于 Qwen3.5-4B，把同一份文字或图片连同多个问题一起处理，直接给出类别、是非概率或分级评分，可用来做分流和初筛。11 月 26 日是本站首次核实日，实际对外开放时间仍待确认。",
+          "limit": "此前权重仍可用历史提交定位。公开仓库的提交时间不能证明当时已对外开放。 文字、图像面板结果来自作者评测。本轮没有核实旧版或其他决策接口在完全相同条件下的结果。 权重仓附 Apache 2.0 许可文本，另有 MIT 代码许可文件。完整训练材料范围尚待核实。",
+          "sources": [
+            {
+              "title": "inclusionAI LemonDecider 官方模型卡",
+              "url": "https://huggingface.co/inclusionAI/LemonDecider",
+              "date": "2026-11-26 实读"
+            },
+            {
+              "title": "官方实际权重目录",
+              "url": "https://huggingface.co/inclusionAI/LemonDecider/tree/main",
+              "date": "2026-11-26 实读"
+            },
+            {
+              "title": "官方提交历史（v3.1 与 v3.2）",
+              "url": "https://huggingface.co/api/models/inclusionAI/LemonDecider/commits/main",
+              "date": "2026-11-24 权重提交"
+            },
+            {
+              "title": "仓库的 Apache 2.0 许可文本",
+              "url": "https://huggingface.co/inclusionAI/LemonDecider/raw/85f8ee9918d5996d429458752953dd8f6c676f36/LICENSE",
+              "date": "2026-11-26 实读"
+            },
+            {
+              "title": "仓库单独的 MIT 代码许可",
+              "url": "https://huggingface.co/inclusionAI/LemonDecider/raw/main/LICENSE.code",
+              "date": "2026-11-26 实读"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=lemondecider-4b-v3-2",
+              "date": "2026-11-26 入档"
+            }
+          ]
+        },
+        {
+          "title": "Qwen-Audio-3.1-Captioner",
+          "label": "2026-11-23 发布日 · 新模型",
+          "body": "阿里云百炼 11 月 23 日在北京上架 Qwen-Audio-3.1-Captioner，能给录音里的说话人、时间戳、音效、音乐和环境声做标注，还可把说话人和背景音分开。它适合做素材检索或字幕整理。这是音频分析接口，同批上线的 Qwen-Audio-3.1-Live 则面向实时语音对话。",
+          "limit": "只确认华北2（北京）的 HTTP 调用和公开价格，未核实其他地区或可下载权重。 官方规格未给出完整上下文长度，也未支持体验页、函数调用和通用 JSON Mode。 厂商未公布和旧版同条件的转写错误率与分离质量数据。",
+          "sources": [
+            {
+              "title": "阿里云中国站型号上架与更新",
+              "url": "https://help.aliyun.com/en/model-studio/newly-released-models",
+              "date": "2026-11-23 北京上线条目"
+            },
+            {
+              "title": "Qwen-Audio-3.1-Captioner 官方型号规格",
+              "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-captioner",
+              "date": "2026-11-23 文档更新"
+            },
+            {
+              "title": "Qwen3-Omni Captioner 官方规格",
+              "url": "https://help.aliyun.com/zh/model-studio/qwen3-omni-30b-a3b-captioner",
+              "date": "2026-11-26 实读"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=qwen-audio-3-1-captioner",
+              "date": "2026-11-26 入档"
+            }
+          ]
+        },
+        {
+          "title": "商汤 SenseNova U1.6（8B-MoT）",
+          "label": "2026-11-24 发布日 · 开放权重",
+          "body": "商汤 11 月 24 日公开 SenseNova U1.6 权重，沿用 U1.5 的图像理解与生成架构，增添了生成后自查错字并重新绘图的功能。商汤报告 U1.6 Lite 在密集信息图测试中，开启自查后从 86.04 升至 92.28，复杂排版仍可能出错。此次模型有实际可下载的 Apache 2.0 权重，可通过 ComfyUI 使用。",
+          "limit": "86.04 至 92.28 来自厂商对 U1.6 Lite 的指定信息图子任务。没有可直接比较的独立同条件结果。 官方模型卡仍列出密集小字、多个参考图和复杂布局的失败情况。 完整训练数据及可端到端重建本版 checkpoint 的材料范围未核实。",
+          "sources": [
+            {
+              "title": "商汤 11 月 24 日发布公告及厂商评测",
+              "url": "https://sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152",
+              "date": "2026-11-24 发布"
+            },
+            {
+              "title": "SenseNova U1 模型代码与部署指南",
+              "url": "https://github.com/OpenSenseNova/SenseNova-U1",
+              "date": "2026-11-24 版本日志"
+            },
+            {
+              "title": "官方 Hugging Face 权重与模型卡",
+              "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT/tree/main",
+              "date": "2026-11-26 实读"
+            },
+            {
+              "title": "权重的 Apache 2.0 原始许可",
+              "url": "https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT/raw/main/LICENSE",
+              "date": "2026-11-26 实读"
+            },
+            {
+              "title": "ComfyUI 官方组织打包权重",
+              "url": "https://huggingface.co/Comfy-Org/SenseNova-U1",
+              "date": "2026-11-26 实读"
+            },
+            {
+              "title": "本站型号档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=sensenova-u1-6-8b-mot",
+              "date": "2026-11-26 入档"
+            }
+          ]
+        },
+        {
+          "title": "Qwen4-Max-Preview 退役，旧 ID 转到正式服务",
+          "label": "11 月 25 日 · 访问与计费变更",
+          "body": "阿里云确认预览版已退役。原 qwen4-max-preview 请求自动转到正式 qwen4-max，原预览优惠结束，改按正式版标准费率计费。已更新预览档案的访问说明，保留原发布日。",
+          "limit": "结论来自阿里云上线日志，本次没有发起付费调用。正式版的现行规格和成绩不能套用于预览期。",
+          "sources": [
+            {
+              "title": "阿里云官方上线与退役日志",
+              "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+              "date": "11 月 25 日退役"
+            },
+            {
+              "title": "本站 Qwen4-Max-Preview 档案",
+              "url": "https://ai-daily-hans-20261104.tangibbon.chatgpt.site/?view=models&model=qwen4-max-preview",
+              "date": "11 月 26 日补充"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "工程工具与科研实践",
+      "kicker": "ENGINEERING",
+      "items": [
+        {
+          "title": "LangGraph CLI 改善 Agent 部署管理",
+          "label": "11 月 26 日北京时间 · 正式版工具更新",
+          "body": "LangGraph CLI 0.4.44 在部署列表的 JSON 输出里加上地址，方便自动化脚本查找已经上线的服务。它还支持用 API 密钥向自带云环境提交部署，并修正了更新部署时发送空密钥列表的行为。",
+          "limit": "这是管理部署的命令行更新。发布说明没有给出 Agent 答题能力或模型推理速度的变化。",
+          "sources": [
+            {
+              "title": "LangGraph CLI 0.4.44 官方变更清单",
+              "url": "https://github.com/langchain-ai/langgraph/releases/tag/cli%3D%3D0.4.44",
+              "date": "2026-11-25 20:52 UTC／北京时间 11-26 04:52"
+            }
+          ]
+        },
+        {
+          "title": "两位数学作者披露 GPT-6.2 Astra 参与华林问题预印本",
+          "label": "11 月 22 日提交 · 数学预印本与作者披露",
+          "body": "Chow 与 Dietmann 讨论把足够大的整数写成若干个 k 次幂之和，论文声称需要的项数与 k 同阶，将此前的上界从 k log k 量级降到线性量级。论文使用数论的圆法，并说明原始工作由 GPT-6.2 Astra 完成，作者重写，再由同一型号检查。",
+          "limit": "这是预印本和作者披露。同一模型再检查不能替代独立同行审查，其中一位作者也披露了来自 OpenAI 的研究使用资助。",
+          "sources": [
+            {
+              "title": "Chow、Dietmann · 预印本 v1 与 AI 声明",
+              "url": "https://arxiv.org/html/2611.29821v1",
+              "date": "2026-11-22 arXiv 提交日"
+            }
+          ]
+        },
+        {
+          "title": "论文、项目和社区来源巡检",
+          "label": "11 月 26 日北京时间 · 入口状态",
+          "body": "arXiv 三分类合并源最新为 11 月 25 日批次 787 条，Hugging Face 的同日索引有 50 项，26 日索引因日期上限返回 400。八个 GitHub 仓库发布接口、HN 搜索和三份通讯 RSS 均可读。AINews 新一期发布于北京时间 26 日，Interconnects 最新为 14 日，Import AI 最新为 23 日第 482 期。",
+          "limit": "索引日期和原文发布日期各自记录。11 家指定厂商均已巡检，DeepSeek 的 Hugging Face 首次列表未读通，备用组织页和 GitHub 可读。Meta 备用新闻链接返回 404，官方模型入口可读。定时检索可能漏收，社区热度只用于发现线索。",
+          "sources": [
+            {
+              "title": "arXiv 官方合并 RSS",
+              "url": "https://rss.arxiv.org/rss/cs.AI+cs.CL+cs.LG",
+              "date": "11 月 25 日批次"
+            },
+            {
+              "title": "Hugging Face 官方 11 月 25 日论文索引",
+              "url": "https://huggingface.co/api/daily_papers?date=2026-11-25",
+              "date": "11 月 26 日实读"
+            },
+            {
+              "title": "HN Algolia 发现接口",
+              "url": "https://hn.algolia.com/api/v1/search_by_date?query=AI&tags=story",
+              "date": "11 月 26 日实读"
+            },
+            {
+              "title": "AINews 官方 RSS",
+              "url": "https://latent.space/feeds/news.xml",
+              "date": "11 月 26 日实读"
+            },
+            {
+              "title": "Interconnects 作者 RSS",
+              "url": "https://www.interconnects.ai/feed",
+              "date": "11 月 26 日实读"
+            },
+            {
+              "title": "Import AI 作者 RSS",
+              "url": "https://importai.substack.com/feed",
+              "date": "11 月 26 日实读"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "后训练",
+      "explanation": "在一个已经训练好的模型上继续学习，让它在特定任务、回答方式或工具操作上表现更好。"
+    },
+    {
+      "term": "题组可靠性",
+      "explanation": "给相似问题换几种说法，并多测几次，看模型的正确表现能否持续。"
+    },
+    {
+      "term": "推测解码",
+      "explanation": "先让计算量小的模块写草稿，再由原模型成批检查，以减少逐个生成的等待。"
+    },
+    {
+      "term": "推理档位",
+      "explanation": "模型运行时投入多少计算来思考。较高档位可能让结果变化，也可能提高耗时或成本。"
+    }
+  ]
+}

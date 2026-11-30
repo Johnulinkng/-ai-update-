@@ -1,0 +1,60 @@
+{
+  "id": "upstage-solar-mini-4-5-preview",
+  "kind": "model-release",
+  "model": "Upstage Solar Mini 4.5 Preview",
+  "family": "Solar Mini",
+  "vendor": "Upstage",
+  "eventDate": "2026-11-23",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-29",
+  "eventType": "版本迭代",
+  "availability": "研究预览",
+  "modalities": [
+    "文本输入",
+    "文本、工具调用输出"
+  ],
+  "summary": "Solar Mini 4.5 已开放 API 预览，保留前代 512K token 长上下文、工具调用和结构化输出，知识截止时间由 2026 年 2 月推进到 8 月。实际用途是读较长的资料并按要求调用工具、输出表格字段等。厂商称多步任务有改善，但本轮未核实独立同条件结果。",
+  "changes": [
+    "官方文档列出 350 亿总参数、每次计算激活约 30 亿，支持 512K token 输入上下文和最长 128K token 输出。四项规格与 Solar Mini 4 一致。",
+    "知识截止时间从 2026 年 2 月更新到 2026 年 8 月。推理、工具调用和结构化输出均在官方功能表中。",
+    "官方型号页列出的版本发布日期为 11 月 23 日。厂商次日公告预计 11 月 25 日经 OpenRouter 开放，该平台现可查到对应型号。"
+  ],
+  "useCases": [
+    "从长文档提取结构化字段。",
+    "用低价预览 API 验证多步工具调用工作流。"
+  ],
+  "limits": [
+    "预览价格和可用范围可能变化，厂商公告中的 12 月 3 日正式版和别名迁移当时仍是计划。",
+    "本轮未找到同条件的独立 Agent 测试或可直接和前代比较的公开详表。",
+    "本轮未核实可下载权重和自部署许可。"
+  ],
+  "previousModel": "Solar Mini 4",
+  "comparison": {
+    "capability": "保留前代长上下文规格，知识截止更新至 2026 年 8 月。厂商称部分复杂工具任务改善，未提供可直接比较的独立证据。",
+    "access": "Upstage Console 与 OpenRouter 均有公开型号页。OpenRouter 概览给出自己的 11 月 24 日日期，厂商公告写 11 月 25 日对外开放。",
+    "cost": "官方文档列出的预览期每百万 token 输入为 0.01 美元，输出 0.04 美元，缓存输入 0.001 美元。韩国站发布公告将其标为限时优惠，列出 11 月 30 日截止。",
+    "evidence": "Upstage 官方模型规格、前代规格和带日期的发布公告。"
+  },
+  "sources": [
+    {
+      "title": "Upstage Solar Mini 4.5 Preview 官方型号页与版本记录",
+      "url": "https://console.upstage.ai/docs/models/solar-mini-4-5-preview",
+      "date": "2026-11-23 发布"
+    },
+    {
+      "title": "Upstage 官方发布公告与预览优惠",
+      "url": "https://www.upstage.ai/ko/blog/ko/20261124-console",
+      "date": "2026-11-24 公告"
+    },
+    {
+      "title": "Upstage Solar Mini 4 官方前代规格",
+      "url": "https://console.upstage.ai/docs/models/solar-mini-4",
+      "date": "2026-11-29 实读"
+    },
+    {
+      "title": "OpenRouter 该型号目录",
+      "url": "https://openrouter.ai/upstage/solar-mini-4-5-20261125",
+      "date": "2026-11-29 实读"
+    }
+  ]
+}

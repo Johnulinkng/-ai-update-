@@ -1,0 +1,56 @@
+{
+  "id": "sakana-namazu-small",
+  "kind": "model-release",
+  "model": "Sakana Namazu Small",
+  "family": "Sakana Namazu",
+  "vendor": "Sakana AI",
+  "eventDate": "2026-11-25",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-30",
+  "eventType": "新模型",
+  "availability": "受限访问",
+  "modalities": [
+    "文本输入",
+    "文本输出",
+    "结合网页搜索工具"
+  ],
+  "summary": "Sakana AI 公布了 Namazu Small，用 NVIDIA Nemotron 3 Nano 的预训练底座继续学习，再集中训练网页检索和长文问答。厂商测得 BrowseComp 网页检索题得分 73.5，两个 Nemotron 对照为 29.3 和 36.1，测试使用各模型推荐设置。厂商计划 12 月上半月公布企业内网部署细节，公开 API 和可下载权重尚待核实。",
+  "previousModel": "同系列是此前基于 Kimi K2.6 的 Sakana Namazu API。Small 换用 NVIDIA Nemotron 3 Nano 的预训练底座。",
+  "changes": [
+    "Sakana AI 在 300 亿总参数规模上做了继续预训练与后训练，用于多轮网页取证、读长文和按来源回答。",
+    "官方附录写明本次厂商评测按 262,144 词元上下文和最多 32,768 词元输出运行 Small，这些是评测配置。",
+    "厂商把 11 月 25 日作为型号公开公告日，企业内网交付细节当时预计 12 月上半月披露。"
+  ],
+  "useCases": [
+    "从多份内部报告里提取可回查的依据，针对长文档回答问题。",
+    "研究公司、行业或技术时，用搜索工具反复查找并交叉核对来源。"
+  ],
+  "limits": [
+    "BrowseComp 和其他 24 项成绩来自 Sakana 自测，参评模型采用各自推荐的推理参数，本轮未核实独立同条件复测。",
+    "只靠自身记忆作答的表现起伏更大。例如作者附录的 SimpleQA Verified 中，Small 得 6.8，两个对照为 9.1 与 18.1。",
+    "未核实该准确型号的下载权重、许可、公开 API、价格及企业部署硬件配置。"
+  ],
+  "comparison": {
+    "capability": "厂商在 25 项测试上报告网页检索和基于材料回答的平均改善。没有与既有 Sakana Namazu API 做独立同条件对照。",
+    "access": "目前可读到公开技术公告。企业内网部署详情计划 12 月上半月公布，已有 Sakana Namazu API 是另一型号。",
+    "cost": "厂商未在发布页公布 Small 的 API 或本地部署价格。",
+    "evidence": "Sakana AI 官方公告与逐项评测附录、此前 Namazu API 公告及当前官方定价页。"
+  },
+  "sources": [
+    {
+      "title": "Sakana Namazu Small 发布公告与评测附录",
+      "url": "https://sakana.ai/namazu-small/",
+      "date": "2026-11-25 公告"
+    },
+    {
+      "title": "原 Sakana Namazu API 公告",
+      "url": "https://sakana.ai/namazu-api/",
+      "date": "2026-08-03 公告"
+    },
+    {
+      "title": "Sakana AI API 官方定价页",
+      "url": "https://console.sakana.ai/pricing",
+      "date": "2026-11-30 实读"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "alphagenome-2",
+  "kind": "model-release",
+  "model": "AlphaGenome 2",
+  "family": "AlphaGenome",
+  "vendor": "Google DeepMind",
+  "eventDate": "2026-11-11",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-12",
+  "eventType": "版本迭代",
+  "availability": "研究预览",
+  "modalities": [
+    "DNA 序列输入",
+    "细胞状态输入",
+    "分子活动预测输出"
+  ],
+  "summary": "AlphaGenome 2 将 DNA 序列与指定细胞类型或状态一起输入，预测相应的分子活动，帮助研究者比较同一变化在不同细胞里的影响。相较前代以组织平均信号为主的方式，新版把细胞条件放进预测过程。它通过 API 提供非商业研究访问，商业研究处于私有预览，具体预测仍需实验验证。",
+  "changes": [
+    "从并行输出多个组织结果改为按指定条件预测。",
+    "使用超过一亿条单细胞记录等数据训练，扩展细胞类型与状态覆盖。"
+  ],
+  "useCases": [
+    "帮助研究者排列待验证的遗传学问题和实验优先级。"
+  ],
+  "limits": [
+    "预测依赖训练数据、细胞条件和验证范围。",
+    "本文未核实可下载权重。"
+  ],
+  "previousModel": "AlphaGenome",
+  "comparison": {
+    "capability": "官方报告相对前代提升，本文未核实同条件独立复现数据。",
+    "access": "非商业研究可通过 AlphaGenome API，商业研究为私有预览。",
+    "cost": "本轮未核实具体 API 费用。",
+    "evidence": "依据 Google DeepMind 官方技术介绍。"
+  },
+  "sources": [
+    {
+      "title": "AlphaGenome 2 官方发布",
+      "url": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+      "date": "北京时间 2026-11-11 23:00"
+    }
+  ]
+}

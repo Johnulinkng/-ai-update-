@@ -1,0 +1,67 @@
+{
+  "id": "pan-2",
+  "kind": "model-release",
+  "model": "PAN 2",
+  "family": "PAN",
+  "vendor": "MBZUAI Institute of Foundation Models",
+  "eventDate": "2026-11-11",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-11-12",
+  "eventType": "新模型",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入",
+    "起始图像输入",
+    "视频输出"
+  ],
+  "summary": "PAN 2 根据场景与动作描述生成后续视频，也可以接一张起始图像。语言模型先描述下一步，29.2B 扩散主干再生成画面，公开配置支持最长 20 秒视频。团队测试中单步完成率与完整计划完成率差距明显，长程外观、提示词和物理一致性仍需检查，使用时也要核对各组件许可。",
+  "changes": [
+    "704×1248、24fps、最长 20 秒的视频输出。",
+    "自有代码和感知主干权重为 Apache 2.0，另需语言模型、Qwen 编码器与 Wan VAE。",
+    "大学于 11 月 11 日正式对外公告，真实权重文件记录更早。"
+  ],
+  "useCases": [
+    "研究动作描述如何影响视频中的后续变化。",
+    "在指定环境评估短视频模拟的一致性。"
+  ],
+  "limits": [
+    "团队开环任务单步完成率 75.1%，完整计划完成率 34.0%。",
+    "对本应失败计划的模拟忠实度尚未测量。",
+    "公开训练代码覆盖预训练与 SFT，最终权重的 reward learning 和 model soup 流程未包含。",
+    "第三方组件沿用各自许可。"
+  ],
+  "previousModel": "官方本次未提供明确前代对照",
+  "comparison": {
+    "capability": "未提供可直接比较的明确前代数据。",
+    "access": "感知主干权重与自有代码可下载。",
+    "cost": "未核实公开托管 API 价格。",
+    "evidence": "依据大学公告、技术页、模型卡及权重文件记录。"
+  },
+  "sources": [
+    {
+      "title": "MBZUAI 正式公告",
+      "url": "https://mbzuai.ac.ae/news-events/news/the-institute-foundation-models-unveils-pan-2-open-world-model-physical",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "技术评测与限制",
+      "url": "https://ifm.ai/blog/pan2/",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "模型卡与权重",
+      "url": "https://huggingface.co/IFM/PAN2",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "代码和公开范围",
+      "url": "https://github.com/ifm-ai/PAN2",
+      "date": "2026-11-11"
+    },
+    {
+      "title": "权重提交历史",
+      "url": "https://huggingface.co/api/models/IFM/PAN2/commits/main",
+      "date": "首批权重文件提交北京时间 2026-11-06 04:19"
+    }
+  ]
+}
