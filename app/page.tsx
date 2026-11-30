@@ -16,6 +16,19 @@ type Route={view:View;report?:string;dimension?:string;date?:string;tab?:Researc
 const navItems:{id:View;label:string;icon:typeof Compass}[]=[{id:'overview',label:'概览',icon:Compass},{id:'research',label:'方向研究',icon:Radar},{id:'daily',label:'每日记录',icon:Newspaper},{id:'monthly',label:'月度复盘',icon:CalendarDays},{id:'models',label:'模型更新',icon:Cpu}];
 const kindName:Record<string,string>={paper:'论文',conference:'会议',official:'官方技术材料',viewpoint:'研究者观点'};
 const dimensionIcons=[Workflow,Cpu,Globe,FlaskConical,ShieldCheck,Layers];
+const authorHomepage = 'https://johnulinkng.github.io/hans/';
+
+function AuthorLink() {
+ return (
+  <a className="observatory-author" href={authorHomepage} aria-label="作者 Hans 的个人主页">
+   <span className="observatory-author-avatar">
+    <img src={homePath() + 'authors/hans.jpg'} alt="" width={32} height={32} />
+   </span>
+   <span className="observatory-author-label">作者 <strong>Hans</strong></span>
+   <ArrowUpRight size={14} aria-hidden="true" />
+  </a>
+ );
+}
 function readRoute():Route{const p=new URLSearchParams(window.location.search);const v=p.get('view');const view=navItems.some(i=>i.id===v)?v as View:p.has('date')?'daily':'overview';return {view,report:p.get('report')||undefined,dimension:p.get('dimension')||undefined,date:p.get('date')||undefined,tab:(['map','papers','events'].includes(p.get('tab')||'')?p.get('tab'):'map') as ResearchTab,section:p.get('section')||undefined};}
 function routeURL(r:Route){const p=new URLSearchParams();if(r.view!=='overview')p.set('view',r.view);for(const k of ['report','dimension','date','tab','section'] as const){if(r[k]&&(k!=='tab'||r[k]!=='map'))p.set(k,r[k]!);}return homePath()+(p.size?'?'+p.toString():'');}
 function prettyDate(date:string){return date.replaceAll('-','.');}
@@ -96,7 +109,7 @@ export default function Home(){
  <div className="workspace-topline"><span><span className="tiny-mark"/>个人 AI 技术研究档案{latestMeta&&<time>内容更新 {prettyDate(latestMeta.date)}</time>}</span><div className="catalog-status">{catalogCheckedAt&&<span>目录已于 {localTime(catalogCheckedAt)} 核对</span>}<button onClick={retry} className="refresh-button" aria-label="刷新全部资料"><RefreshCw size={13}/>刷新资料</button></div></div>
  {catalogError&&<div className="catalog-warning" role="status">{catalogError}<button onClick={retry}>重试</button></div>}
  {route.view==='overview'?<>
-  <section className="overview-heading"><div><span className="page-kicker">每日速读 · 长期研究 · 月度复盘</span><h1>AI 技术研究工作台</h1><p>把论文、会议与新进展连起来，先看结论，再读证据。</p></div><div className="overview-stamp"><span>持续积累</span><div><b>{dailies.length}</b><span>每日记录</span><b>{researchReports.length+monthlyReports.length}</b><span>深度研究</span></div><small>原始来源可追溯 · 用小白能懂的话解释</small></div></section>
+  <section className="overview-heading"><div><span className="page-kicker">每日速读 · 长期研究 · 月度复盘</span><h1>AI 技术研究工作台</h1><p>把论文、会议与新进展连起来，先看结论，再读证据。</p><AuthorLink/></div><div className="overview-stamp"><span>持续积累</span><div><b>{dailies.length}</b><span>每日记录</span><b>{researchReports.length+monthlyReports.length}</b><span>深度研究</span></div><small>原始来源可追溯 · 用小白能懂的话解释</small></div></section>
   {lastReading&&<div className="reading-resume"><span><History size={15}/><strong>继续上次阅读</strong><span>{lastReading.title}</span></span><button onClick={resumeReading}>回到阅读位置 <ArrowRight size={13}/></button></div>}
   <div className="overview-grid"><div className="overview-main"><section className="focus-panel latest-focus"><div className="panel-heading"><span><Newspaper size={15}/>最新技术速读{latestUnread&&<b className="unread-label">未读</b>}</span>{latestMeta&&<time>{prettyDate(latestMeta.date)}</time>}</div>{catalogLoading||latestLoading?<Loading label="正在翻开最新记录"/>:latestDaily?<><div className="latest-title-row"><h2>{latestDaily.title}</h2><span className="latest-illustration"><DirectionIllustration index={themeIndex(latestDaily.title+' '+latestDaily.tags.join(' '))} compact/></span></div><ol className="conclusion-list">{latestDaily.summary.slice(0,3).map((s,i)=><li key={s}><span>{i+1}</span><p>{s}</p></li>)}</ol><div className="latest-actions"><button className="button primary" onClick={()=>go({view:'daily',date:latestDaily.date})}>阅读最新记录 <ArrowRight size={15}/></button><span><Clock size={13}/>全文约 {readMinutes(latestDaily)} 分钟 <small>按字数估算</small></span></div></>:<div className="pending-research"><h2>{latestError?'最新记录暂时无法读取':'下一份技术记录，正在路上。'}</h2><p>{latestError||'已有记录都保留在归档里，你也可以先从研究地图开始。'}</p><button className="button primary" onClick={()=>latestError?retry():go({view:'daily'})}>{latestError?'重新读取':'打开每日归档'} <ArrowRight size={14}/></button></div>}</section>
    <section className="map-overview"><div className="section-heading"><div><span className="section-kicker">长期观察</span><h2>六个方向，一张研究地图</h2></div><button className="text-button" onClick={()=>go({view:'research',report:report?.id,tab:'map'})}>展开研究 <ArrowUpRight size={14}/></button></div><div className="map-description"><p className="section-description">每个方向都有核心问题、代表论文和下一步的观察点。</p><span><Bell size={12}/>{followed.length?`已关注 ${followed.length} 个方向`:'选择你想持续关注的方向'}</span></div>{report?DimensionMatrix({compact:true}):<div className="quiet-placeholder">{reportLoading?'研究地图加载中…':'研究地图将在资料核实后展示'}</div>}</section>
@@ -116,7 +129,7 @@ export default function Home(){
   {catalogLoading?<Loading/>:ReportReader()}
  </>}
  {route.view!=='overview'&&<div className="reader-guide">{guidePet}</div>}
- <footer><a href={homePath()} onClick={e=>{e.preventDefault();go({view:'overview'});}}><Layers size={15}/>AI 观察室</a><p>记录每天的新证据，也保留每个月的旧判断。</p><a className="footer-source" href="https://github.com/Johnulinkng/-ai-update-" target="_blank" rel="noopener noreferrer">查看源码 <ArrowUpRight size={12}/></a></footer>
+ <footer><a href={homePath()} onClick={e=>{e.preventDefault();go({view:'overview'});}}><Layers size={15}/>AI 观察室</a><p>记录每天的新证据，也保留每个月的旧判断。</p><a className="footer-source" href="https://github.com/Johnulinkng/-ai-update-" target="_blank" rel="noopener noreferrer">查看源码 <ArrowUpRight size={12}/></a><a className="footer-author" href={authorHomepage}>Hans 的个人主页 <ArrowUpRight size={12} aria-hidden="true"/></a></footer>
  </main></div>;
 }
 function ActivityIcon(){return <span className="activity-icon"><span/><span/><span/></span>;}

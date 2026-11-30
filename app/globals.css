@@ -72,3 +72,59 @@ body{background-image:radial-gradient(ellipse at 100% 0,#edf2f944,transparent 45
 /* Source summaries stay readable in full, including long paper and conference notes. */
 .paper-item>.source-digest,.event-content>.source-digest,.evidence-body>p{display:block;max-height:none;overflow:visible;-webkit-line-clamp:unset;white-space:normal;overflow-wrap:anywhere;line-height:1.95}.paper-item>.source-digest{max-width:86ch}.event-content>.source-digest{max-width:90ch}.paper-item{padding-bottom:24px}.paper-item .save-button{margin-top:17px}.event-row{align-items:start}.event-content h3 a{line-height:1.65}.events-intro>p{max-width:750px;line-height:1.9}.evidence-body>p{font-size:14px;color:#526780}.results-caption>span{line-height:1.7}
 @media(max-width:680px){.paper-item>.source-digest,.event-content>.source-digest,.evidence-body>p{font-size:14px;line-height:1.95}.paper-item{padding:20px 18px 22px}.results-caption{display:block}.results-caption>span{display:block;text-align:left;margin-top:5px}.events-intro>p{font-size:12px;line-height:1.9}.event-timeline{padding-left:18px;padding-right:18px}.event-date{margin-bottom:11px}}
+
+.observatory-author {
+ display: inline-flex;
+ align-items: center;
+ min-height: 44px;
+ gap: 9px;
+ margin-top: 11px;
+ padding: 5px 12px 5px 5px;
+ background: linear-gradient(115deg, #fff, #edf3fb);
+ border: 1px solid #d9e2ee;
+ border-radius: 99px;
+ color: var(--navy);
+ line-height: 1;
+ transition: border-color .2s, box-shadow .2s;
+}
+.observatory-author-avatar {
+ width: 32px;
+ height: 32px;
+ flex: 0 0 32px;
+ overflow: hidden;
+ border: 1px solid #bacedd;
+ border-radius: 50%;
+ background: #163445;
+}
+.observatory-author-avatar img {
+ display: block;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ object-position: center 28%;
+ transform: scale(1.22);
+ transform-origin: center 36%;
+}
+.observatory-author-label {
+ display: inline-flex;
+ align-items: baseline;
+ gap: 5px;
+ color: #536983;
+ font-size: 12px;
+ white-space: nowrap;
+}
+.observatory-author-label strong {
+ color: var(--navy);
+ font-size: 14px;
+ font-weight: 650;
+}
+.observatory-author > svg { color: var(--blue-dark); }
+.observatory-author:hover {
+ border-color: #96b3d6;
+ box-shadow: 0 4px 13px #24498719;
+}
+.footer-author {
+ color: #536d8b;
+ white-space: nowrap;
+}
+.footer-author:hover { color: var(--blue-dark); }
