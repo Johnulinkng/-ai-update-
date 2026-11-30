@@ -22,7 +22,7 @@ function AuthorLink() {
  return (
   <a className="observatory-author" href={authorHomepage} aria-label="作者 Hans 的个人主页">
    <span className="observatory-author-avatar">
-    <img src={homePath() + 'authors/hans.jpg'} alt="" width={32} height={32} />
+    <img src={homePath() + 'authors/hans-v2.jpg'} alt="" width={32} height={32} />
    </span>
    <span className="observatory-author-label">作者 <strong>Hans</strong></span>
    <ArrowUpRight size={14} aria-hidden="true" />
