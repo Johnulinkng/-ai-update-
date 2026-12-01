@@ -1,0 +1,64 @@
+{
+  "id": "mistral-multimodal-embed-1b-weights",
+  "kind": "model-release",
+  "model": "Mistral Multimodal Embed 1B（Clipstral）",
+  "family": "Mistral Embeddings",
+  "vendor": "Mistral AI",
+  "eventDate": "2026-11-30",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-01",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "多语言文字、图片或视频输入",
+    "1024 维向量输出"
+  ],
+  "summary": "Mistral 公开了 12.4 亿参数的 Clipstral，把文字、图片或视频分别变成可以一起比较的数字坐标。给一句描述就能找相似照片或片段，厂商零样本评测的图像及视频检索 R@1 均值为 80.2 和 64.0。原始权重和推理代码采用 Apache 2.0。",
+  "previousModel": "Mistral Embed 等文字嵌入模型是相邻产品，官方未给出 Clipstral 的同口径前代。",
+  "changes": [
+    "文本塔与视觉塔独立计算向量，视频另用轻量时空编码器汇合不同帧的图像特征。",
+    "每个输入输出一个归一化的 1024 维向量，可以用余弦相似度找最接近的项目。",
+    "先用图文对比学习，再加入视频文字样本。模型卡采用 16 帧评测短视频。"
+  ],
+  "useCases": [
+    "用中文或其他语言描述检索相册、视频素材和场景片段。",
+    "做媒体库的相似图搜索、零样本分类和重复素材清理。"
+  ],
+  "limits": [
+    "80.2 和 64.0 来自厂商 37 项任务协议中的检索部分，每项保留四个分辨率和三种输入变换中的最佳结果。独立同条件复测未核实。",
+    "每次只编码一项输入，图和文字需分别编码。短视频训练片段约一分钟内，长视频宜先分段；不面向 OCR 文档或代码。"
+  ],
+  "comparison": {
+    "capability": "与同期厂商选取的任务对照，不外推到通用视觉问答。模型训练目标是检索、分类与数据整理。",
+    "access": "公开权重和自部署代码。实际探测 model.safetensors 返回 206，许可正文为 Apache 2.0。官方模型页可查，未核实此型号的托管端点。",
+    "cost": "下载权重可自部署，硬件与索引成本自负。未核实该型号的托管计费。",
+    "evidence": "官方发布、模型卡、作者技术报告、权重抽查与许可证。"
+  },
+  "sources": [
+    {
+      "title": "Mistral 发布公告",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+      "date": "2026-11-30 发布"
+    },
+    {
+      "title": "作者技术报告",
+      "url": "https://www.alphaxiv.org/abs/2611.clipstral-mistral-multimodal-embed-1b",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "官方模型卡及权重",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "date": "2026-12-01 实读"
+    },
+    {
+      "title": "权重许可全文",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/raw/main/LICENSE",
+      "date": "2026-12-01 实读"
+    },
+    {
+      "title": "厂商模型规格",
+      "url": "https://docs.mistral.ai/models/mistral-multimodal-embed",
+      "date": "2026-12-01 实读"
+    }
+  ]
+}

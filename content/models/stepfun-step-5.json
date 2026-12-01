@@ -1,0 +1,74 @@
+{
+  "id": "stepfun-step-5",
+  "kind": "model-release",
+  "model": "Step 5 正式版",
+  "family": "Step 5",
+  "vendor": "阶跃星辰 StepFun",
+  "eventDate": "2026-11-30",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-01",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文字、图片、视频输入",
+    "文字输出"
+  ],
+  "summary": "阶跃星辰的 Step 5 正式版可以把代码、图表和视频放到同一次任务里，通过你接入的工具读资料、写代码、跑测试。它保留预览版的 100 万 token 上下文和 6.4 万 token 输出上限，把推理档位从三档增到五档。厂商报告相同任务会用更少输出 token，独立评测已收录正式版，但未披露具体推理档位。",
+  "previousModel": "Step 5 Preview（2026 年 9 月发布，另有公开权重及量化版本）。",
+  "changes": [
+    "正式版型号为 step-5，增加 xhigh 和 max 两档，支持函数调用、JSON Schema 约束、流式返回及提示缓存。",
+    "官方提供 Chat Completions、Messages、Responses 三套接口。长文档与多模态任务可以共享一个上下文。",
+    "OpenRouter 的 11 月 30 日公开目录对应阶跃星辰提供的 step-5-20261130 端点。12 月 1 日北京时间的官方社交公告单独确认接入 Command Code。"
+  ],
+  "useCases": [
+    "跨文件检查代码、草拟变更并通过已授权的本地测试工具验证。",
+    "把文档、截图和视频合在一起做资料检索、图表解读与摘要。"
+  ],
+  "limits": [
+    "模型能调用哪些工具和访问哪些资料取决于宿主应用的配置。官方单个 MP4 URL 入口上限为 128 MB，推荐五分钟以内。",
+    "Artificial Analysis 的 Intelligence Index v5.0.2 获 40 分，评测页面未披露具体推理档位。本轮未核实与 Preview 的同档位对照，未核实本正式型号的开放权重。"
+  ],
+  "comparison": {
+    "capability": "厂商报告更强的编码和长流程表现，以及更少的输出 token。独立榜已测这个正式型号，公开配置缺具体推理档位。",
+    "access": "阶跃星辰开放平台的大模型 API 和 OpenRouter 均列出正式型号。日期采用带时间戳的正式服务上架日，12 月 1 日北京时间的公告是 Command Code 渠道集成。正式版自部署未核实。",
+    "cost": "官方国际价格每百万 token 输入 1 美元、缓存命中 0.10 美元、输出 2.70 美元，与 Preview 费率一致。推理 token 也计入输出，实际任务支出随消耗量变化。",
+    "evidence": "阶跃星辰的正式版和前代规格、费率与社交公告，OpenRouter 的具体服务端点，以及有配置缺口的独立评测。"
+  },
+  "sources": [
+    {
+      "title": "阶跃星辰正式版开发文档",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+      "date": "2026-12-01 实读"
+    },
+    {
+      "title": "阶跃星辰预览版开发文档",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5-preview",
+      "date": "2026-12-01 实读"
+    },
+    {
+      "title": "阶跃星辰官方国际价格",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "date": "2026-12-01 实读"
+    },
+    {
+      "title": "OpenRouter 正式型号服务页",
+      "url": "https://openrouter.ai/stepfun/step-5",
+      "date": "2026-11-30 公开上架"
+    },
+    {
+      "title": "OpenRouter 端点与上架时间戳",
+      "url": "https://openrouter.ai/api/v1/models/stepfun/step-5/endpoints",
+      "date": "2026-11-30 14:15 北京时间"
+    },
+    {
+      "title": "阶跃星辰关于 Command Code 的公告",
+      "url": "https://x.com/StepFun_ai/status/2127448226731311268",
+      "date": "2026-12-01 01:02 北京时间，公开嵌入接口实读"
+    },
+    {
+      "title": "Artificial Analysis 独立评测",
+      "url": "https://artificialanalysis.ai/models/step-5",
+      "date": "v5.0.2，2026-12-01 实读"
+    }
+  ]
+}

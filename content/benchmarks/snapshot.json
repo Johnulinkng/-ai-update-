@@ -10,7 +10,7 @@
       "fetchedAt": "2026-11-30T02:03:48.317Z",
       "dataDate": "2026-11-06",
       "message": "免密钥读取官方 LiveBench 2.0 CSV 与 categories.json；数据版本 2026-11-06，文件修改时间 Tue, 24 Nov 2026 00:11:21 GMT。Overall 按该版本官方权重还原。 当前展示已核对缓存。",
-      "license": "公开读取的官方榜单数据；保留原始来源归因，不将其标为无条件开放许可。"
+      "license": "LiveBench 2.0 官网标注评测结果采用 CC BY 4.0，引用或转用保留来源归因。https://creativecommons.org/licenses/by/4.0/"
     },
     {
       "id": "swebench",
