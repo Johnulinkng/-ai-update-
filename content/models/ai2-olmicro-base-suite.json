@@ -1,0 +1,57 @@
+{
+  "id": "ai2-olmicro-base-suite",
+  "kind": "model-release",
+  "model": "Olmicro（五档基础模型）",
+  "family": "Olmicro",
+  "vendor": "Ai2",
+  "eventDate": "2026-11-30",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-02",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本"
+  ],
+  "summary": "Ai2 用相同的训练方案训练了五种大小的基础语言模型，并公开 1,707 个中途保存的训练状态。研究者可以从同一个起点出发，让两个副本练不同的题，比较哪种后训练带来了提升。五种模型都提供可下载的权重；自行训练和保存这些中间状态仍需计算及存储资源。",
+  "changes": [
+    "从 2.75 亿到 27 亿参数，每种规模都支持最长 64K 词元；公开权重、训练代码、日志以及中途检查点。",
+    "作者在自己的数学强化学习实验中报告，2.7B 模型训练 400 步后，MATH-500 准确率由 37.4% 升至 77.3%。"
+  ],
+  "useCases": [
+    "比较后训练方法或定位能力在何时出现",
+    "用小规格模型先检验实验假设"
+  ],
+  "limits": [
+    "这些是基础模型。MATH-500 分数来自单独的后训练实验，不能当成原始权重的默认水平。",
+    "论文中的提升限于其模型、算力、题集和训练流程；没有独立验证在通用对话或长程任务上也获得相同增益。"
+  ],
+  "previousModel": "本系列首次发布；沿用了 Pythia 等开放训练轨迹的研究思路。",
+  "comparison": {
+    "capability": "同底座训练前后可对照。跨尺寸实验还可检验同一方法在小模型和较大模型上是否都有用。",
+    "access": "五档分别为 275M、450M、810M、1.4B、2.7B。均在 Ai2 的 Hugging Face 目录核到实际 Safetensors 和 Apache-2.0 标记，代码与训练状态由官方项目链接。",
+    "cost": "权重可下载，自行承担计算与存储。团队没有为这批基础模型列统一托管 API 单价。",
+    "evidence": "日期采用 Ai2 自己的发布公告。训练检查点数量及数学成绩来自团队博客和原始技术报告。"
+  },
+  "sources": [
+    {
+      "title": "Ai2 发布公告",
+      "url": "https://allenai.org/blog/olmicro",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "原始技术报告及后训练表格",
+      "url": "https://allenai.org/papers/olmicro",
+      "date": "2026-12-02 核实"
+    },
+    {
+      "title": "官方代码与五档权重入口",
+      "url": "https://github.com/allenai/olmicro",
+      "date": "2026-12-02 核实"
+    },
+    {
+      "title": "2.7B 权重与许可",
+      "url": "https://huggingface.co/allenai/olmicro-2.7b-base",
+      "date": "2026-12-02 核实"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "gemini-2-5-pro-flash-api-routing-2026-12",
+  "kind": "model-release",
+  "model": "Gemini 2.5 Pro / Flash（API 自动迁移）",
+  "family": "Gemini",
+  "vendor": "Google",
+  "eventDate": "2026-12-01",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-02",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本",
+    "多模态输入"
+  ],
+  "summary": "从 12 月 1 日起，旧的 Gemini 2.5 Pro 接口转到 3.8 Flash，2.5 Flash 转到 3.5 Flash-Lite，并各自按实际接单的型号收费。即使代码里的名字没改，运行结果和账单也可能变化。仍使用旧名字的团队可以用一批历史请求对照迁移前后的输出与成本。",
+  "changes": [
+    "2.5 Pro 请求转到 Gemini 3.8 Flash，2.5 Flash 请求转到 Gemini 3.5 Flash-Lite。",
+    "2.5 Flash-Lite 此次仍可调用。Google 的迁移说明同时提醒检查工具调用和思考参数的兼容性。"
+  ],
+  "useCases": [
+    "定位升级前后的成本或行为变化",
+    "重新测试旧应用的工具调用和响应格式"
+  ],
+  "limits": [
+    "影响范围是 Gemini API 的指定旧模型 ID。发布日志未给出两条迁移路径的同条件效果提升。"
+  ],
+  "previousModel": "原接口 gemini-2.5-pro、gemini-2.5-flash。",
+  "comparison": {
+    "capability": "实际后端改变，需以应用原有测试复核功能；公告未提供同条件能力对照。",
+    "access": "旧 ID 自动转发，开发者也可手动切到官方列出的新 ID。",
+    "cost": "分别按 3.8 Flash 与 3.5 Flash-Lite 的对应服务档收费。用户自己的输入输出比例、缓存和服务档决定总费用。",
+    "evidence": "Google 在 11 月 2 日曾预告迁移，12 月 1 日版本日志确认开始执行。"
+  },
+  "sources": [
+    {
+      "title": "Gemini 模型迁移实际生效记录",
+      "url": "https://aistudio.google.com/docs/changelog#12-01-2026",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Google 现行 API 价格表",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "date": "2026-12-02 核实"
+    }
+  ]
+}

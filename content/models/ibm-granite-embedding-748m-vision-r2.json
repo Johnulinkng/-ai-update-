@@ -1,0 +1,47 @@
+{
+  "id": "ibm-granite-embedding-748m-vision-r2",
+  "kind": "model-release",
+  "model": "Granite Embedding 748M Vision R2",
+  "family": "Granite Embedding Vision",
+  "vendor": "IBM",
+  "eventDate": "2026-11-30",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-02",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "页面图像与文本输入",
+    "检索向量输出"
+  ],
+  "summary": "在企业文档里找一页带图表的报告，可以先让模型直接读整页图片并建立索引。IBM 的 7.48 亿参数模型一次生成两种表示，一种用来快速找候选，另一种用来对少量候选作更细的排序。",
+  "changes": [
+    "索引可以从页面图像建立，省掉先把文字识别出来、再切段的前置环节。",
+    "IBM 在八套视觉文档检索基准上公布平均 nDCG 为 0.721，这个分数衡量相关页面排在结果前列的程度。"
+  ],
+  "useCases": [
+    "跨文字、表格和图像找到相关页",
+    "在初次搜索的候选页里精排"
+  ],
+  "limits": [
+    "索引速度受显卡、页面大小与批量影响。找到一页相关文档也不能保证自动生成的答案有据可依。"
+  ],
+  "previousModel": "Granite Embedding Vision 系列；本轮材料未给出前代同条件的统一涨幅。",
+  "comparison": {
+    "capability": "本次提供单向量和多向量检索。0.721 是 IBM 在指定八套题上的作者测试，缺少同条件的独立前代数据。",
+    "access": "IBM 官方仓库列出可匿名访问的 Safetensors 权重，采用 Apache-2.0。",
+    "cost": "官方发布稿未列统一托管价格，自托管还需计入索引构建与存储。",
+    "evidence": "事件日期取自 IBM 同批发布公告，分数和适用任务由模型卡与研究团队说明。"
+  },
+  "sources": [
+    {
+      "title": "IBM 研究团队 11 月 30 日发布公告",
+      "url": "https://research.ibm.com/blog/new-granite-models-help-agents-put-enterprise-documents-to-work",
+      "date": "2026-11-30"
+    },
+    {
+      "title": "748M R2 模型卡、权重与许可",
+      "url": "https://huggingface.co/ibm-granite/granite-embedding-748m-vision-r2",
+      "date": "2026-12-02 核实"
+    }
+  ]
+}

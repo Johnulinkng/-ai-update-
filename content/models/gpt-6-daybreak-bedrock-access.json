@@ -1,0 +1,48 @@
+{
+  "id": "gpt-6-daybreak-bedrock-access",
+  "kind": "model-release",
+  "model": "GPT-6 Cyber / Sol / Luna（Bedrock 受限渠道）",
+  "family": "GPT-6",
+  "vendor": "OpenAI",
+  "eventDate": "2026-12-01",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-02",
+  "eventType": "版本迭代",
+  "availability": "受限访问",
+  "modalities": [
+    "文本",
+    "代码"
+  ],
+  "summary": "OpenAI 与 AWS 确认，符合条件的企业客户可在 Bedrock 的 Daybreak Red 使用 GPT-6 Cyber，在 Daybreak Blue 使用 GPT-6 Sol 与 Luna。本次改变的是这些既有型号的企业访问范围；两家公司把 GPT-6.2 Cyber 在 Bedrock 的状态写为即将推出。",
+  "changes": [
+    "12 月 1 日的合作公告列出已能使用的三款型号，并另列尚未在该渠道开放的后继型号。",
+    "此前 AWS 公告已列出 GPT-5.6 系列的受限服务；本次增量是 GPT-6 系列在该计划的具体可用性。"
+  ],
+  "useCases": [
+    "企业安全团队复核内部代码修补建议",
+    "评估符合组织要求的托管服务渠道"
+  ],
+  "limits": [
+    "受限企业计划需要资格审核。上次收录的 GPT-6 Cyber 系统卡和本次渠道公告是两件事。",
+    "公告未提供可用于判断新旧模型任务通过率的同条件数据。"
+  ],
+  "previousModel": "Bedrock 上此前的 Daybreak Red GPT-5.6 Cyber、Daybreak Blue GPT-5.6 Sol。",
+  "comparison": {
+    "capability": "本次材料说明渠道，没有比较相同模型因换托管平台导致的能力变化。",
+    "access": "Red 和 Blue 适用于不同的审核范围；官方把未来支持 GPT-6.2 Cyber 单列为预告。",
+    "cost": "本次联合公告未按相同服务条件比较单位推理费用。符合条件的客户可能获得额度，额度有资格与时效条件。",
+    "evidence": "12 月 1 日为 Bedrock 渠道的公告日期；已有模型的全球首发日另计。"
+  },
+  "sources": [
+    {
+      "title": "OpenAI 合作公告",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026/",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "AWS 合作公告",
+      "url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
+      "date": "2026-12-01"
+    }
+  ]
+}

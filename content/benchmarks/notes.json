@@ -1,7 +1,7 @@
 {
   "id": "current",
   "kind": "model-comparison",
-  "checkedAt": "2026-11-30",
+  "checkedAt": "2026-12-02",
   "takeaways": [
     {
       "title": "AA 更新终端任务的验收规则",
@@ -9,7 +9,7 @@
     },
     {
       "title": "GPT-6.2 两款已有独立成绩",
-      "body": "11 月 18 日核实，LiveBench 在原 11 月 6 日目录内新增 GPT-6.2 Astra 与 Sol，均为 Max；AA 也已有同名 Max 成绩。本页 LiveBench 九个已核实型号中，Astra 的 LiveBench Coding 更高，Fable 的长程 Agentic 与 AA 仓库修改更高；运行预算不同，不能据此建立统一能力排名。"
+      "body": "11 月 18 日核实，LiveBench 在原 11 月 6 日目录内新增 GPT-6.2 Astra 与 Sol，均为 Max；AA 也已有同名 Max 成绩。当时核实的九个 LiveBench 型号中，Astra 的 LiveBench Coding 更高，Fable 的长程 Agentic 与 AA 仓库修改更高；运行预算不同，不能据此建立统一能力排名。"
     },
     {
       "title": "正式版已有同名成绩，Preview 继续独立",
@@ -254,6 +254,34 @@
           "url": "https://livebench.ai/static/js/main.099aad9b.js"
         }
       ]
+    },
+    {
+      "modelId": "amazon-ergo-1-0",
+      "verdict": "在 LiveBench Max 档，Ergo 的修代码、长程任务和推理分别是 84.4、43.9 和 87.7 分。AA 用另一组题测试，代码库修改 28.8%、终端操作 49.0%、高难知识推理 20.5%；精确记录没有披露思考档，两榜不能按同一预算换算。",
+      "official": "AWS 模型卡将 Ergo-1.0 定位为支持长程软件任务的文本模型，可以调用工具。官方列出 100 万 token 上下文、开放权重与 Amazon 自定义许可，实际工程能力仍需按自己的仓库和工具配置验证。",
+      "figures": [],
+      "sources": [
+        {
+          "title": "AWS 的 Ergo-1.0 模型卡",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+        },
+        {
+          "title": "LiveBench 官方同版成绩",
+          "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "title": "LiveBench 精确档位",
+          "url": "https://livebench.ai/static/js/main.539d14c6.js"
+        },
+        {
+          "title": "AA 的 Amazon Ergo 型号页",
+          "url": "https://artificialanalysis.ai/models/amazon-ergo"
+        },
+        {
+          "title": "AA 精确 Ergo 与 Carbon 比较",
+          "url": "https://artificialanalysis.ai/models/comparisons/amazon-ergo-vs-gemini-4-carbon"
+        }
+      ]
     }
   ],
   "livebenchConfigurations": [
@@ -264,7 +292,7 @@
       "coding": 91,
       "agentic": 71.8,
       "reasoning": 90.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
     },
     {
       "name": "claude-fable-5.2",
@@ -273,7 +301,7 @@
       "coding": 79.2,
       "agentic": 82.9,
       "reasoning": 88.8,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
     },
     {
       "name": "gemini-4-hydrogen",
@@ -282,7 +310,7 @@
       "coding": 78.5,
       "agentic": 61.8,
       "reasoning": 88.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
     },
     {
       "name": "qwen4-max",
@@ -291,7 +319,7 @@
       "coding": 69.8,
       "agentic": 46.6,
       "reasoning": 92.2,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
     },
     {
       "name": "gpt-6.2-astra",
@@ -300,7 +328,7 @@
       "coding": 91.9,
       "agentic": 70.8,
       "reasoning": 91.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
     },
     {
       "name": "gpt-6.2-sol",
@@ -309,7 +337,7 @@
       "coding": 83.7,
       "agentic": 63.6,
       "reasoning": 90.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
     },
     {
       "name": "gemini-4-neon",
@@ -318,7 +346,7 @@
       "coding": 89.7,
       "agentic": 82.6,
       "reasoning": 89.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
     },
     {
       "name": "inkling-2-mini",
@@ -327,7 +355,7 @@
       "coding": 59,
       "agentic": 18.9,
       "reasoning": 78.9,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
     },
     {
       "name": "inkling-2-small",
@@ -336,7 +364,16 @@
       "coding": 78.9,
       "agentic": 28.8,
       "reasoning": 87.1,
-      "sourceUrl": "https://livebench.ai/static/js/main.099aad9b.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+    },
+    {
+      "name": "ergo-1.0",
+      "version": "2026-11-06",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js",
+      "coding": 84.4,
+      "agentic": 43.9,
+      "reasoning": 87.7
     }
   ],
   "snapshots": [
@@ -344,7 +381,7 @@
       "id": "aa",
       "name": "Artificial Analysis",
       "version": "Intelligence Index v5.0.2",
-      "checkedAt": "2026-11-25",
+      "checkedAt": "2026-12-02",
       "metrics": [
         {
           "id": "coding",
@@ -460,9 +497,20 @@
             "automation": 41.8,
             "hard-reasoning": 17
           }
+        },
+        {
+          "modelId": "amazon-ergo-1-0",
+          "configuration": "AA 未披露思考档",
+          "scores": {
+            "coding": 28.8,
+            "agentic": 49,
+            "reasoning": 20.5,
+            "automation": 69,
+            "hard-reasoning": 38
+          }
         }
       ],
-      "limitation": "11 月 25 日核实八个精确型号与 40 项分类分。AA 于 11 月 24 日升级至 v5.0.2，Terminal-Bench 4.1 使用原有 66 项任务与更新后的验证器，FrontierCode-AA 2.0 用新版轨迹检查与模型评审重评既有尝试。六款的终端显示分有变动，Mini 档位仍未披露。当前为免密钥网页快照，逐项实验日与重评日未完整披露。跨版本变化须结合评分规则解读。",
+      "limitation": "12 月 2 日在 AA 的九条精确配置上核对了 45 个分项。Ergo 测评公开于 12 月 1 日，Ergo 与 Inkling 2 Mini 均未披露思考档，逐题运行日期也未完整披露。v5.0.2 自 11 月 24 日起更新了相同 66 道终端题的验证器，并重评代码修改轨迹；当时已有的八组配置中，六组的终端显示分随后发生变化。今天重读的八组既有配置与 11 月 25 日快照一致。",
       "sources": [
         {
           "title": "AA Fable / Carbon 原始对比",
@@ -481,8 +529,8 @@
           "url": "https://artificialanalysis.ai/models/comparisons/qwen4-max-vs-gemini-4-carbon"
         },
         {
-          "title": "AA 11 月 24 日评测变更日志",
-          "url": "https://artificialanalysis.ai/changelog"
+          "title": "AA 精确 Ergo 与 Carbon 比较",
+          "url": "https://artificialanalysis.ai/models/comparisons/amazon-ergo-vs-gemini-4-carbon"
         },
         {
           "title": "AA Astra / Carbon 原始对比",
@@ -575,6 +623,28 @@
         {
           "title": "KT Token Factory 官方型号页",
           "url": "https://tokenfactory.kt.com/models/kt/midm-k-3.0-pro"
+        }
+      ]
+    },
+    {
+      "title": "Ergo 首次出现在这两份评测中",
+      "body": "12 月 2 日核实时，LiveBench 11 月 6 日版新增一行 Ergo 1.0，其他 41 行逐项相同。Artificial Analysis 于 12 月 1 日公开 Amazon Ergo 的测评，v5.0.2 综合指数为 38；同名型号在 AA 的思考档位和实际测试日尚未披露。两种榜单衡量的问题不同，按用途阅读各项结果。",
+      "sources": [
+        {
+          "title": "LiveBench 官方同版成绩",
+          "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "title": "LiveBench 精确档位",
+          "url": "https://livebench.ai/static/js/main.539d14c6.js"
+        },
+        {
+          "title": "AA 的 Amazon Ergo 型号页",
+          "url": "https://artificialanalysis.ai/models/amazon-ergo"
+        },
+        {
+          "title": "AA 精确 Ergo 与 Carbon 比较",
+          "url": "https://artificialanalysis.ai/models/comparisons/amazon-ergo-vs-gemini-4-carbon"
         }
       ]
     }

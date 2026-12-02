@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-30T02:27:36.066Z",
+  "fetchedAt": "2026-12-02T02:12:34.390Z",
   "providers": [
     {
       "id": "livebench",
@@ -7,9 +7,9 @@
       "status": "cached",
       "url": "https://livebench.ai/",
       "dataUrl": "https://livebench.ai/data/20261106/table.csv",
-      "fetchedAt": "2026-11-30T02:03:48.317Z",
+      "fetchedAt": "2026-12-02T02:05:38.680Z",
       "dataDate": "2026-11-06",
-      "message": "免密钥读取官方 LiveBench 2.0 CSV 与 categories.json；数据版本 2026-11-06，文件修改时间 Tue, 24 Nov 2026 00:11:21 GMT。Overall 按该版本官方权重还原。 当前展示已核对缓存。",
+      "message": "免密钥读取官方 LiveBench 2.0 CSV 与 categories.json；数据版本 2026-11-06，文件修改时间 Wed, 02 Dec 2026 01:51:05 GMT。Overall 按该版本官方权重还原。 当前展示已核对缓存。",
       "license": "LiveBench 2.0 官网标注评测结果采用 CC BY 4.0，引用或转用保留来源归因。https://creativecommons.org/licenses/by/4.0/"
     },
     {
@@ -18,7 +18,7 @@
       "status": "cached",
       "url": "https://www.swebench.com/",
       "dataUrl": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
-      "fetchedAt": "2026-11-30T02:03:48.316Z",
+      "fetchedAt": "2026-12-02T02:05:38.675Z",
       "dataDate": "2026-02-26",
       "message": "免密钥读取 SWE-bench 官方仓库 JSON，保留每个 Agent 提交。最新收录提交日期 2026-02-26；该日期可能明显早于今天，缺少新模型不能解释成零分。 当前展示已核对缓存。",
       "license": "SWE-bench 网站仓库：CC BY-NC 4.0。保留来源归因，限非商业使用，详见官方仓库 LICENSE。"
@@ -551,6 +551,85 @@
           "sourceUrl": "https://livebench.ai/",
           "dataUrl": "https://livebench.ai/data/20261106/table.csv",
           "reportedModel": "deepseek-v4.1-flash-1017",
+          "configuration": "Long Agentic × 2；Reasoning × 1；Coding × 1.5；Browser × 1；Data Analysis × 1；Research × 1；Design × 1.5；总权重 9。",
+          "providerId": "livebench",
+          "note": "CSV没有直接存总分；本站按同目录 categories.json 的官方权重计算，保留两位小数。七类任一缺失时本站保守不计算。"
+        }
+      }
+    },
+    {
+      "id": "livebench:ergo-1.0",
+      "name": "ergo-1.0",
+      "kind": "model",
+      "scores": {
+        "coding": {
+          "value": 84.4,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Coding",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "ergo-1.0",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "agentic": {
+          "value": 43.9,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Long Agentic",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "ergo-1.0",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "reasoning": {
+          "value": 87.7,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Reasoning",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "ergo-1.0",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "research": {
+          "value": 81.7,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Research",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "ergo-1.0",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "data-analysis": {
+          "value": 79.1,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Data Analysis",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "ergo-1.0",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "overall": {
+          "value": 63.13,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Overall（官方权重还原）",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "ergo-1.0",
           "configuration": "Long Agentic × 2；Reasoning × 1；Coding × 1.5；Browser × 1；Data Analysis × 1；Research × 1；Design × 1.5；总权重 9。",
           "providerId": "livebench",
           "note": "CSV没有直接存总分；本站按同目录 categories.json 的官方权重计算，保留两位小数。七类任一缺失时本站保守不计算。"
