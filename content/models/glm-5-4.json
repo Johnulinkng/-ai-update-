@@ -6,18 +6,19 @@
   "vendor": "智谱 / Z.ai",
   "eventDate": "2026-11-23",
   "dateBasis": "发布日",
-  "checkedAt": "2026-11-24",
+  "checkedAt": "2026-12-03",
   "eventType": "版本迭代",
   "availability": "公开可用",
   "modalities": [
-    "文本输入与输出",
-    "图像理解"
+    "文本、图像、视频和文件输入",
+    "文本输出"
   ],
-  "summary": "智谱发布 GLM-5.4，把基础模型中同一组 28 层重复运算两遍，逐轮细化中间结果，增加有效计算深度。厂商用同参数量的 30B 实验观察到推理和长上下文收益，并演示以代码处理视频、游戏和三维设计。当前可从 Coding Plan、ZCode 与聊天入口使用，通用 API 和权重仍待发布。",
+  "summary": "GLM-5.4 在基础模型内重复处理同一组 28 层，让它多一次机会修正中间结果。继 11 月 23 日首发后，智谱 12 月 2 日开放通用 API，可以直接提交图像、视频和文件，最多容纳约 100 万词元；厂商公开的 30B 研究对照仍不足以给两代旗舰排出名次。",
   "changes": [
     "继续训练既有 GLM-5 基座来适配循环结构，在推理中重复处理同一组 28 层。分轮门控控制每轮写入多少中间状态。",
     "第二遍复用第一遍的稀疏注意力索引和部分缓存，并保留独立的局部滑动窗口缓存以控制体积。",
-    "厂商以代码生成或编辑视频、游戏和 CAD 作为应用演示。不同应用产物仍需独立验收。"
+    "厂商以代码生成或编辑视频、游戏和 CAD 作为应用演示。不同应用产物仍需独立验收。",
+    "12 月 2 日通用 API 上线，兼容 OpenAI Chat Completion / Response 和 Anthropic Message 协议，支持 1M 上下文和最多 128K 输出。"
   ],
   "useCases": [
     "长代码库分析与跨文件工程任务",
@@ -27,15 +28,16 @@
   "limits": [
     "厂商说明存在推理时间过长的情况，默认 Max 也可能消耗更多套餐额度。",
     "文章的同参数对照来自经长上下文监督微调、开启思考的 30B 消融模型，加入循环的训练算力约增加 10%。该试验与 750B 级旗舰的前代对照属于不同问题。",
-    "官方开放权重仍为计划。本次查询 zai-org 官方仓未发现该型号，现阶段自托管规格和许可未核实。",
-    "11 月 24 日核对，LiveBench 11 月 6 日目录尚无此型号，Artificial Analysis 精确型号页返回 404。"
+    "截至 12 月 3 日，zai-org 官方模型目录按该型号查找仍为空，未核实公开权重和许可。",
+    "11 月 24 日核对，LiveBench 11 月 6 日目录尚无此型号，Artificial Analysis 精确型号页返回 404。",
+    "截至 12 月 3 日，官方同名权重仍未核实，自托管规格和许可待公布。"
   ],
   "previousModel": "GLM-5.3",
   "comparison": {
     "capability": "GLM-5.3 延续既有基座并扩大后训练。GLM-5.4 发布说明加入循环层和分轮缓存管理，并在 30B 同参实验中观察到长推理收益。未提供两款旗舰可直接比较的同条件数据。",
-    "access": "官方列出的入口是 GLM Coding Plan、ZCode 和 Z.ai Chat，AutoClaw 已宣布接入 Coding Plan。通用模型 API 尚待上线，权重计划需以实际仓库与许可为准。",
-    "cost": "ZCode 文档表示当前 Coding Plan 与 Team 套餐同等额度可用的 GLM-5.4 token 数约为 GLM-5.3 的 1.5 倍，旧 V1 套餐例外。这是套餐额度口径，通用 API 价格和自托管成本尚未核实。",
-    "evidence": "实读发布说明的官方前端内容、ZCode 开放和额度文档，以及 AutoClaw 产品公告。架构信息、实验和演示来自厂商，本轮未核实独立同条件成绩。"
+    "access": "11 月 23 日先从 GLM Coding Plan、ZCode 和 Z.ai Chat 提供，AutoClaw 已宣布接入。智谱 12 月 2 日开放通用模型 API，千问平台也列出由智谱供给推理的接入渠道。",
+    "cost": "阿里云百炼华北 2（北京）公开原价为每百万词元输入 8 元、缓存命中输入 2 元、输出 28 元；这是该渠道的调用价格。ZCode 文档称 Coding Plan 和 Team 套餐同等额度可用的词元数约为前代的 1.5 倍，旧 V1 套餐例外。",
+    "evidence": "实读发布说明的官方前端内容、ZCode 开放和额度文档，以及 AutoClaw 产品公告。架构信息、实验和演示来自厂商，本轮未核实独立同条件成绩。 12 月 2 日通用 API 上线与规格已核对智谱更新日志，另对照百炼的公开接入价目。"
   },
   "sources": [
     {
@@ -62,6 +64,21 @@
       "title": "官方 Hugging Face 组织按 GLM-5.4 查找",
       "url": "https://huggingface.co/api/models?author=zai-org&search=GLM-5.4&limit=10&full=true",
       "date": "2026-11-24索引返回空；不是权重开放证据"
+    },
+    {
+      "title": "智谱更新日志：12 月 2 日开放通用 API",
+      "url": "https://docs.bigmodel.cn/cn/update/new-releases",
+      "date": "2026-12-02 更新"
+    },
+    {
+      "title": "智谱开放平台 GLM-5.4 型号规格",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/glm-5.4",
+      "date": "2026-12-03 核实"
+    },
+    {
+      "title": "百炼 GLM-5.4 原厂直供模型与华北 2 价格",
+      "url": "https://help.aliyun.com/zh/model-studio/glm-5-4-by-zhipu",
+      "date": "2026-12-02 更新"
     }
   ]
 }

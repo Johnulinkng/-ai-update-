@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T02:12:34.390Z",
+  "fetchedAt": "2026-12-03T06:15:34.942Z",
   "providers": [
     {
       "id": "livebench",
@@ -7,9 +7,9 @@
       "status": "cached",
       "url": "https://livebench.ai/",
       "dataUrl": "https://livebench.ai/data/20261106/table.csv",
-      "fetchedAt": "2026-12-02T02:05:38.680Z",
+      "fetchedAt": "2026-12-03T06:12:50.617Z",
       "dataDate": "2026-11-06",
-      "message": "免密钥读取官方 LiveBench 2.0 CSV 与 categories.json；数据版本 2026-11-06，文件修改时间 Wed, 02 Dec 2026 01:51:05 GMT。Overall 按该版本官方权重还原。 当前展示已核对缓存。",
+      "message": "免密钥读取官方 LiveBench 2.0 CSV 与 categories.json；数据版本 2026-11-06，文件修改时间 Thu, 03 Dec 2026 02:36:29 GMT。Overall 按该版本官方权重还原。 当前展示已核对缓存。",
       "license": "LiveBench 2.0 官网标注评测结果采用 CC BY 4.0，引用或转用保留来源归因。https://creativecommons.org/licenses/by/4.0/"
     },
     {
@@ -18,7 +18,7 @@
       "status": "cached",
       "url": "https://www.swebench.com/",
       "dataUrl": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/master/data/leaderboards.json",
-      "fetchedAt": "2026-12-02T02:05:38.675Z",
+      "fetchedAt": "2026-12-03T06:12:50.616Z",
       "dataDate": "2026-02-26",
       "message": "免密钥读取 SWE-bench 官方仓库 JSON，保留每个 Agent 提交。最新收录提交日期 2026-02-26；该日期可能明显早于今天，缺少新模型不能解释成零分。 当前展示已核对缓存。",
       "license": "SWE-bench 网站仓库：CC BY-NC 4.0。保留来源归因，限非商业使用，详见官方仓库 LICENSE。"
@@ -1183,6 +1183,85 @@
           "sourceUrl": "https://livebench.ai/",
           "dataUrl": "https://livebench.ai/data/20261106/table.csv",
           "reportedModel": "glm-5.3-flash",
+          "configuration": "Long Agentic × 2；Reasoning × 1；Coding × 1.5；Browser × 1；Data Analysis × 1；Research × 1；Design × 1.5；总权重 9。",
+          "providerId": "livebench",
+          "note": "CSV没有直接存总分；本站按同目录 categories.json 的官方权重计算，保留两位小数。七类任一缺失时本站保守不计算。"
+        }
+      }
+    },
+    {
+      "id": "livebench:glm-5.4",
+      "name": "glm-5.4",
+      "kind": "model",
+      "scores": {
+        "coding": {
+          "value": 74.5,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Coding",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "glm-5.4",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "agentic": {
+          "value": 41.3,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Long Agentic",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "glm-5.4",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "reasoning": {
+          "value": 85.2,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Reasoning",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "glm-5.4",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "research": {
+          "value": 86,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Research",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "glm-5.4",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "data-analysis": {
+          "value": 72.2,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Data Analysis",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "glm-5.4",
+          "configuration": "官方 CSV 中的该型号条目；具体运行设置请查原榜。未推定思考预算或额外工具配置。",
+          "providerId": "livebench",
+          "note": "分类成绩来自官方公开 CSV，本站未复测；数据版本日期不是该模型的发布日期。"
+        },
+        "overall": {
+          "value": 68.17,
+          "unit": "%",
+          "benchmark": "LiveBench 2.0 · Overall（官方权重还原）",
+          "version": "2026-11-06",
+          "sourceUrl": "https://livebench.ai/",
+          "dataUrl": "https://livebench.ai/data/20261106/table.csv",
+          "reportedModel": "glm-5.4",
           "configuration": "Long Agentic × 2；Reasoning × 1；Coding × 1.5；Browser × 1；Data Analysis × 1；Research × 1；Design × 1.5；总权重 9。",
           "providerId": "livebench",
           "note": "CSV没有直接存总分；本站按同目录 categories.json 的官方权重计算，保留两位小数。七类任一缺失时本站保守不计算。"

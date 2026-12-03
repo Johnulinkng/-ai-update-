@@ -1,0 +1,53 @@
+{
+  "id": "openai-dots-chatgpt-plus-system-card",
+  "kind": "model-release",
+  "model": "Dots（ChatGPT Plus 系统卡，主要由 GPT-6.2 Sol 驱动）",
+  "family": "GPT-6.2 / Dots",
+  "vendor": "OpenAI",
+  "eventDate": "2026-12-02",
+  "dateBasis": "材料更新日",
+  "checkedAt": "2026-12-03",
+  "eventType": "系统卡更新",
+  "availability": "公开可用",
+  "modalities": [
+    "日常任务委托",
+    "连接应用与浏览器操作"
+  ],
+  "summary": "OpenAI 将可以持续跟进事务的 Dots 助手扩展至 ChatGPT Plus，并公开它代人办事时如何判断授权范围。系统卡检查了购物、预约、消息等约 120 个消费应用场景；Plus 中的 Dots 主要由已有的 GPT-6.2 Sol 驱动。",
+  "changes": [
+    "新增消费应用场景的授权和确认测试，并在相同助手框架里评估了多个模型。",
+    "系统卡 PDF 题页标 12 月 1 日，安全资料目录与公众产品公告标 12 月 2 日；本条记公开更新日。"
+  ],
+  "useCases": [
+    "了解持续跟进账单、行程或工作任务时的确认机制",
+    "比较同一模型嵌入不同助手产品后如何处理授权"
+  ],
+  "limits": [
+    "评测中使用的模型组合与实际部署有差异，例如 GPT-5.6 Sol 作为测试对照。",
+    "这些测试由厂商运行，个别场景仍可能误解用户委托。"
+  ],
+  "previousModel": "沿用 GPT-6.2 Sol 及既有 Dots 系统",
+  "comparison": {
+    "capability": "系统卡补充的是部署后的授权、安全和确认评估，未发布通用模型能力的新分数。",
+    "access": "官方宣布 Dots 向全球 Plus、Pro、Business 等计划开放，Enterprise 默认启用。",
+    "cost": "Plus、Pro 和 Business 套餐包含 Dots，目前临时放宽使用额度；在 Codex 或 ChatGPT Work 中执行的工作计入各自套餐额度。",
+    "evidence": "12 月 2 日官方 Deployment Safety Hub 目录和产品公告；系统卡 PDF 封面另标 12 月 1 日。"
+  },
+  "sources": [
+    {
+      "title": "OpenAI Dots 扩展至 ChatGPT Plus 系统卡（PDF）",
+      "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus/expanding-dots-to-chatgpt-plus.pdf",
+      "date": "2026-12-01 文档题页"
+    },
+    {
+      "title": "OpenAI 部署安全资料目录",
+      "url": "https://deploymentsafety.openai.com/",
+      "date": "2026-12-02 目录更新"
+    },
+    {
+      "title": "OpenAI 产品上线范围与套餐说明",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "date": "2026-12-02 公告"
+    }
+  ]
+}

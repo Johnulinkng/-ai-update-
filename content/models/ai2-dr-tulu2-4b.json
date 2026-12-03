@@ -1,0 +1,58 @@
+{
+  "id": "ai2-dr-tulu2-4b",
+  "kind": "model-release",
+  "model": "DR Tulu 2 4B",
+  "family": "DR Tulu",
+  "vendor": "Allen Institute for AI（Ai2）",
+  "eventDate": "2026-12-01",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-03",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本与检索工具",
+    "文本答案或研究报告"
+  ],
+  "summary": "Ai2 让一个 40 亿参数的模型在本地模拟的资料库里学做研究：每次要自己决定下一步搜什么、打开哪篇文档，再整理答案。作者在十项深度研究评测中，有九项取得所比较的开放研究助手中的最高分；迁移到真实网络时，仍要配置搜索工具并核对答案引用。",
+  "changes": [
+    "以 Qwen3.5-4B 为底座直接做强化学习，涵盖通用、金融、科学检索。该训练没有使用监督微调或教师模型蒸馏。",
+    "训练时一次尝试最多调用 150 次工具，上下文 128K；真实推理需要另配本地语料检索或网络搜索。"
+  ],
+  "useCases": [
+    "需要追溯多篇来源的问题",
+    "研究深度检索和工具学习的后训练方法"
+  ],
+  "limits": [
+    "作者报告的结果来自特定深研基准和检索设置。",
+    "需要承担自托管计算，以及采用第三方检索服务时可能产生的搜索成本。"
+  ],
+  "previousModel": "DR Tulu 系列；本代权重基于 Qwen3.5-4B",
+  "comparison": {
+    "capability": "在作者设置下，与未进一步训练的 Qwen3.5-4B 相比，十项基准均有提升。不同产品配置或任务类型不可据此推导名次。",
+    "access": "官方仓库公开最终模型的两个 safetensors 权重分片，模型卡标 Apache-2.0。项目公开训练配方和评估工具。",
+    "cost": "权重可下载，费用取决于推理硬件和搜索服务。作者对单个会话、128K 上下文的 BF16 配置建议是 24 GB 显存。",
+    "evidence": "Ai2 的论文、模型卡与配套代码；性能数字是作者实验。"
+  },
+  "sources": [
+    {
+      "title": "Ai2 发布 DR Tulu 2 与配套研究数据工具",
+      "url": "https://allenai.org/blog/dr-tulu2",
+      "date": "2026-12-01"
+    },
+    {
+      "title": "Ai2 技术报告",
+      "url": "https://allenai.org/papers/dr-tulu2",
+      "date": "2026-12-03 核实"
+    },
+    {
+      "title": "DR-Tulu2-4B 官方模型卡",
+      "url": "https://huggingface.co/allenai/DR-Tulu2-4B",
+      "date": "2026-12-03 核实权重和许可"
+    },
+    {
+      "title": "Ai2 训练和评估代码",
+      "url": "https://github.com/allenai/dr-tulu2",
+      "date": "2026-12-03 核实"
+    }
+  ]
+}
