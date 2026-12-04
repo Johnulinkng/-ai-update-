@@ -1,0 +1,53 @@
+{
+  "id": "paddleocr-vl-1-8",
+  "kind": "model-release",
+  "model": "PaddleOCR-VL-1.8",
+  "family": "PaddleOCR-VL",
+  "vendor": "百度飞桨",
+  "eventDate": "2026-12-03",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-04",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文档图片输入",
+    "文字、表格和公式等结构化输出"
+  ],
+  "previousModel": "PaddleOCR-VL-1.6",
+  "summary": "这款约 9 亿参数的文档模型先判断页面中有哪些区域以及该按什么顺序读，再识别文字、表格和公式。飞桨的 OmniDocBench v1.6 总分为 97.44，面向拍歪、光照变化等场景的 Real5 测试则报告 94.67。",
+  "changes": [
+    "更新页面版面、阅读顺序与形变处理方法。技术报告指出，和 1.6 相比，较明显的变化来自表格与阅读顺序。",
+    "官方 Hugging Face 仓已列 model.safetensors，模型卡许可为 Apache 2.0。"
+  ],
+  "useCases": [
+    "将纸质报表和扫描件转换为可编辑的结构化文档",
+    "解析后按段落与表格建立检索索引"
+  ],
+  "limits": [
+    "分数来自开发者技术报告。特殊版式、手写字与实际扫描质量仍需按业务样本验证。",
+    "单模型约 9 亿参数，整条版面检测到输出的流水线有额外开销。"
+  ],
+  "comparison": {
+    "capability": "更新页面版面、阅读顺序与形变处理方法。技术报告指出，和 1.6 相比，较明显的变化来自表格与阅读顺序。",
+    "access": "可从 PaddlePaddle 官方模型仓下载权重并按飞桨文档本地运行。",
+    "cost": "权重可下载。自部署算力及存储另计，未核实统一托管单价。",
+    "evidence": "公告与报告来自飞桨团队，权重文件和许可已查看官方仓。"
+  },
+  "sources": [
+    {
+      "title": "百度飞桨发布公告",
+      "url": "https://cloud.baidu.com/support/news?action=detail&id=3293",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "模型文件和 Apache 2.0 许可",
+      "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/tree/main",
+      "date": "2026-12-04 核实"
+    },
+    {
+      "title": "技术报告及分项表",
+      "url": "https://arxiv.org/html/2612.04209v1",
+      "date": "2026-12-03 收录"
+    }
+  ]
+}
