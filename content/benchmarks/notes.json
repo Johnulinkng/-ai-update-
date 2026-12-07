@@ -1,7 +1,7 @@
 {
   "id": "current",
   "kind": "model-comparison",
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-07",
   "takeaways": [
     {
       "title": "AA 更新终端任务的验收规则",
@@ -282,6 +282,94 @@
           "url": "https://artificialanalysis.ai/models/comparisons/amazon-ergo-vs-gemini-4-carbon"
         }
       ]
+    },
+    {
+      "modelId": "minimax-m4",
+      "verdict": "在 AA 同一版的 Max 档，M4 的代码库修改和终端操作得分都高于 GLM-5.4，物理推理则低于后者。两款模型都叫 Max，实际计算量和费用仍可能不同。LiveBench 的 Max 档代码修复为 79.3%，长程任务为 50.9%，推理为 85.8%。",
+      "official": "MiniMax 报告 M4 支持多模态输入，最多处理 100 万个词元。其混合专家架构会让一部分参数参与每次计算，厂商列出的总参数量为 2.74 万亿，每个词元激活约 660 亿。",
+      "figures": [],
+      "sources": [
+        {
+          "title": "MiniMax M4 官方仓库与技术报告",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+        },
+        {
+          "title": "AA 同版对比 · MiniMax M4 与 GLM-5.4",
+          "url": "https://artificialanalysis.ai/models/comparisons/minimax-m4-vs-glm-5-4"
+        },
+        {
+          "title": "LiveBench 2.0 官方成绩",
+          "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "title": "LiveBench 官网运行档位",
+          "url": "https://livebench.ai/static/js/main.c4466d1c.js"
+        }
+      ]
+    },
+    {
+      "modelId": "glm-5-4",
+      "verdict": "AA 的 Max 档中，GLM-5.4 在物理推理题上领先 M4，换成终端操作题则落后。若主要用来改项目，优先看代码库修改与终端操作两项。LiveBench 的 Max 档代码修复为 74.5%，长程任务为 41.3%，推理为 85.2%。",
+      "official": "智谱让同一组 28 层在一次计算里运行两轮，以增加处理深度。官方文档还列出视觉理解和代码工具用途，架构本身无法说明相对前代提升多少。",
+      "figures": [],
+      "sources": [
+        {
+          "title": "智谱 GLM-5.4 架构与 API 说明",
+          "url": "https://docs.z.ai/guides/llm/glm-5.4"
+        },
+        {
+          "title": "AA 同版对比 · MiniMax M4 与 GLM-5.4",
+          "url": "https://artificialanalysis.ai/models/comparisons/minimax-m4-vs-glm-5-4"
+        },
+        {
+          "title": "LiveBench 2.0 官方成绩",
+          "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "title": "LiveBench 官网运行档位",
+          "url": "https://livebench.ai/static/js/main.c4466d1c.js"
+        }
+      ]
+    },
+    {
+      "modelId": "qwen4-35b-a3b-weights",
+      "verdict": "LiveBench 测试的是 Max 档，AA 采用 Xhigh 档。在 LiveBench，代码修复得分为 77.8%，需要连续操作多步的长程任务得分为 24.7%。本地部署的工具和运行参数会影响结果，不能把榜单成绩直接当作本机表现。",
+      "official": "官方模型卡提供后训练权重，采用 Apache 2.0 许可。托管 API 还提供内置工具，下载权重后自行部署时需要另行核对工具、推理框架和硬件设置。",
+      "figures": [],
+      "sources": [
+        {
+          "title": "Qwen4-35B-A3B 官方开放权重模型卡",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "title": "AA 同版对比 · Qwen4-35B-A3B 与腾讯 Hy4 flash",
+          "url": "https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-tencent-hy4-flash"
+        },
+        {
+          "title": "LiveBench 2.0 官方成绩",
+          "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "title": "LiveBench 官网运行档位",
+          "url": "https://livebench.ai/static/js/main.c4466d1c.js"
+        }
+      ]
+    },
+    {
+      "modelId": "hy4-flash",
+      "verdict": "AA 已列出 Hy4 flash 的 High 档，应用工作流与终端操作采用两套题。LiveBench 本版未收录这一型号，相关空白表示缺数据。",
+      "official": "腾讯将 Hy4 flash 定位为支持图片和文字输入的高效率模型。模型卡列出每个词元激活约 120 亿参数，支持最长 100 万词元，开放权重受腾讯自定义许可约束。",
+      "figures": [],
+      "sources": [
+        {
+          "title": "腾讯 Hy4 flash 官方模型卡",
+          "url": "https://huggingface.co/tencent/Hy4-flash"
+        },
+        {
+          "title": "AA 同版对比 · Qwen4-35B-A3B 与腾讯 Hy4 flash",
+          "url": "https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-tencent-hy4-flash"
+        }
+      ]
     }
   ],
   "livebenchConfigurations": [
@@ -289,91 +377,118 @@
       "name": "gemini-4-carbon",
       "version": "2026-11-06",
       "configuration": "High",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 91,
       "agentic": 71.8,
-      "reasoning": 90.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 90.6
     },
     {
       "name": "claude-fable-5.2",
       "version": "2026-11-06",
       "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 79.2,
       "agentic": 82.9,
-      "reasoning": 88.8,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 88.8
     },
     {
       "name": "gemini-4-hydrogen",
       "version": "2026-11-06",
       "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 78.5,
       "agentic": 61.8,
-      "reasoning": 88.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 88.6
     },
     {
       "name": "qwen4-max",
       "version": "2026-11-06",
       "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 69.8,
       "agentic": 46.6,
-      "reasoning": 92.2,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 92.2
     },
     {
       "name": "gpt-6.2-astra",
       "version": "2026-11-06",
       "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 91.9,
       "agentic": 70.8,
-      "reasoning": 91.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 91.6
     },
     {
       "name": "gpt-6.2-sol",
       "version": "2026-11-06",
       "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 83.7,
       "agentic": 63.6,
-      "reasoning": 90.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 90.6
     },
     {
       "name": "gemini-4-neon",
       "version": "2026-11-06",
       "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 89.7,
       "agentic": 82.6,
-      "reasoning": 89.6,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 89.6
     },
     {
       "name": "inkling-2-mini",
       "version": "2026-11-06",
       "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 59,
       "agentic": 18.9,
-      "reasoning": 78.9,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 78.9
     },
     {
       "name": "inkling-2-small",
       "version": "2026-11-06",
       "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 78.9,
       "agentic": 28.8,
-      "reasoning": 87.1,
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js"
+      "reasoning": 87.1
     },
     {
       "name": "ergo-1.0",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.539d14c6.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
       "coding": 84.4,
       "agentic": 43.9,
       "reasoning": 87.7
+    },
+    {
+      "name": "minimax-m4",
+      "version": "2026-11-06",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "coding": 79.3,
+      "agentic": 50.9,
+      "reasoning": 85.8
+    },
+    {
+      "name": "glm-5.4",
+      "version": "2026-11-06",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "coding": 74.5,
+      "agentic": 41.3,
+      "reasoning": 85.2
+    },
+    {
+      "name": "qwen4-35b-a3b",
+      "version": "2026-11-06",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "coding": 77.8,
+      "agentic": 24.7,
+      "reasoning": 75.8
     }
   ],
   "snapshots": [
@@ -381,7 +496,7 @@
       "id": "aa",
       "name": "Artificial Analysis",
       "version": "Intelligence Index v5.0.2",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-07",
       "metrics": [
         {
           "id": "coding",
@@ -508,9 +623,53 @@
             "automation": 69,
             "hard-reasoning": 38
           }
+        },
+        {
+          "modelId": "minimax-m4",
+          "configuration": "Max",
+          "scores": {
+            "coding": 32.9,
+            "agentic": 56.1,
+            "reasoning": 43.7,
+            "automation": 70.6,
+            "hard-reasoning": 49
+          }
+        },
+        {
+          "modelId": "glm-5-4",
+          "configuration": "Max",
+          "scores": {
+            "coding": 28.2,
+            "agentic": 46.5,
+            "reasoning": 36.9,
+            "automation": 69.4,
+            "hard-reasoning": 52
+          }
+        },
+        {
+          "modelId": "qwen4-35b-a3b-weights",
+          "configuration": "Xhigh",
+          "scores": {
+            "coding": 16.1,
+            "agentic": 21.2,
+            "reasoning": 11.1,
+            "automation": 57.9,
+            "hard-reasoning": 13.5
+          }
+        },
+        {
+          "modelId": "hy4-flash",
+          "configuration": "High",
+          "scores": {
+            "coding": 20,
+            "agentic": 17.2,
+            "reasoning": 17.9,
+            "automation": 61,
+            "hard-reasoning": 31
+          }
         }
       ],
-      "limitation": "12 月 2 日在 AA 的九条精确配置上核对了 45 个分项。Ergo 测评公开于 12 月 1 日，Ergo 与 Inkling 2 Mini 均未披露思考档，逐题运行日期也未完整披露。v5.0.2 自 11 月 24 日起更新了相同 66 道终端题的验证器，并重评代码修改轨迹；当时已有的八组配置中，六组的终端显示分随后发生变化。今天重读的八组既有配置与 11 月 25 日快照一致。",
+      "limitation": "12 月 7 日在 AA 的 13 条精确记录上核对了 65 个分项，原有 9 行分数与 12 月 2 日快照一致。本次增加 MiniMax M4、GLM-5.4、Qwen4-35B-A3B 和 Hy4 flash，保留各自的思考档位。Ergo 和 Inkling 2 Mini 的思考档仍未披露，逐题运行日期也未完整公布。核实日期只表示读到这组网页数据的时间。",
       "sources": [
         {
           "title": "AA Fable / Carbon 原始对比",
@@ -537,16 +696,16 @@
           "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-astra-vs-gemini-4-carbon"
         },
         {
-          "title": "AA Sol / Carbon 原始对比",
-          "url": "https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gemini-4-carbon"
+          "title": "AA 同版对比 · Qwen4-35B-A3B 与腾讯 Hy4 flash",
+          "url": "https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-tencent-hy4-flash"
         },
         {
           "title": "AA Neon / Carbon 原始对比",
           "url": "https://artificialanalysis.ai/models/comparisons/gemini-4-neon-vs-gemini-4-carbon"
         },
         {
-          "title": "AA Neon 型号页",
-          "url": "https://artificialanalysis.ai/models/gemini-4-neon"
+          "title": "AA 同版对比 · MiniMax M4 与 GLM-5.4",
+          "url": "https://artificialanalysis.ai/models/comparisons/minimax-m4-vs-glm-5-4"
         },
         {
           "title": "AA 精确 Inkling 2 Mini / Small 原始比较",
@@ -559,7 +718,7 @@
     "LiveBench 官网为 Fable 选择 Xhigh 展示，备注说明 Max 的部分分类更高。此处比较榜上配置，不将这一行当作模型能力上限。",
     "LiveBench 的 notes.json 末尾写等权，categories.json 则给出分类权重。本页 Overall 按同目录 categories.json 的明确权重计算，重点比较分类成绩。",
     "同名的 Coding、Agentic 或 Reasoning，在不同机构中对应不同题集。接近的分数也需要考虑运行次数、思考预算和费用。",
-    "LiveBench 最新目录仍为 20261106。11 月 18 日核实新增 Astra／Sol；11 月 20 日实读新增 Neon 后共 39 行，并有六个旧型号的长程 Agentic 修订，其中 Carbon 72.7→71.8、Qwen4-Max 47.5→46.6；其余分类不变，官方 notes 未解释原因。目录版本、抓取日、模型发布日与评测日分开，不能把数值修订解释为模型退步。 11 月 24 日加入 Inkling 2 Mini 与 Small 后共 41 行，原有 39 行的分类分数保持一致。",
+    "LiveBench 最新目录仍为 20261106。11 月 18 日核实新增 Astra／Sol；11 月 20 日实读新增 Neon 后共 39 行，并有六个旧型号的长程 Agentic 修订，其中 Carbon 72.7→71.8、Qwen4-Max 47.5→46.6；其余分类不变，官方 notes 未解释原因。目录版本、抓取日、模型发布日与评测日分开，不能把数值修订解释为模型退步。 11 月 24 日加入 Inkling 2 Mini 与 Small 后共 41 行，原有 39 行的分类分数保持一致。 12 月 7 日复核，同一目录已有 45 行。与 12 月 4 日留存的 43 行相比，新增 MiniMax M4 和 Qwen4-35B-A3B，其余行的分类分数未变。",
     "AA 的正式 Qwen4 Max 页显示 Intelligence Index 43（v5.0.1），它是综合指标，不作为 Coding 分数；表中五项分数从同名 Xhigh 评分记录读取。",
     "GPT-6.2 两款本页均采用榜上 Max 配置。AA 另有其他思考档位，部分单项可能更高，不混入 Max 行。",
     "Neon 的 AA Xhigh 与 Carbon High 使用不同思考档位；Neon 的 Intelligence Index 约 61 为综合指标，不当作代码分数。11 月 20 日已核实 LiveBench 的 Neon Xhigh 同名行；即使两站档位都叫 Xhigh，题集、框架与计算预算也不等同，不能直接合分。",
@@ -645,6 +804,20 @@
         {
           "title": "AA 精确 Ergo 与 Carbon 比较",
           "url": "https://artificialanalysis.ai/models/comparisons/amazon-ergo-vs-gemini-4-carbon"
+        }
+      ]
+    },
+    {
+      "title": "M4 与 GLM-5.4，写代码和做物理题的结果不同",
+      "body": "12 月 7 日核对 AA v5.0.2 的 Max 档，MiniMax M4 和 GLM-5.4 在终端操作题上分别拿到 56.1% 和 46.5%。换成高难物理推理题，GLM-5.4 得到 52%，M4 得到 49%。两家的 Max 代表各自的思考设置，实际耗时与费用未对齐。",
+      "sources": [
+        {
+          "title": "AA 同版对比 · MiniMax M4 与 GLM-5.4",
+          "url": "https://artificialanalysis.ai/models/comparisons/minimax-m4-vs-glm-5-4"
+        },
+        {
+          "title": "AA 评分方法",
+          "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
         }
       ]
     }

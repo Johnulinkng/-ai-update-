@@ -1,0 +1,67 @@
+{
+  "id": "tencent-wemm-decision",
+  "kind": "model-release",
+  "model": "WeMM-Decision 4B / 9B / 27B / 35B-A3B",
+  "family": "WeMM-Decision",
+  "vendor": "腾讯 / Tencent",
+  "eventDate": "2026-12-07",
+  "dateBasis": "首次核实日",
+  "checkedAt": "2026-12-07",
+  "eventType": "新模型",
+  "availability": "受限访问",
+  "modalities": [
+    "文字与结构化数据输入",
+    "图片和视频输入",
+    "选项、概率与评分输出"
+  ],
+  "previousModel": "未注明直接前代。4B、9B、27B 基于同档 Qwen3.5，35B-A3B 基于 Qwen3.6-35B-A3B。",
+  "summary": "给腾讯 WeMM-Decision 一张订单截图和一组处理选项，它会一次算出各选项的概率，也能按给定标准打分。程序可以直接拿结果分派工单，将拿不准的情况留给人复核，省去从长回答里找结论的步骤。四档模型的权重目录均可查，下载需申请，12 月 7 日为本站首次核实日，首发日期待确认。",
+  "changes": [
+    "模型一次读完文字、图片或视频并直接算分。多选一模式最多接受 255 个选项，另有是非判断和按 2 至 10 档标准打分两种模式。",
+    "4B、9B、27B 为稠密模型，35B-A3B 每次仅启用约 30 亿参数。腾讯为四档分别建议至少 16、24、60 和 80 GB 显存。",
+    "四个仓库按上述顺序各有 2、4、11 和 14 个主体权重分片，另列文字识别和决策输出模块。"
+  ],
+  "useCases": [
+    "依据工单文字与截图选择处理队列，低置信度交人工复核",
+    "对照界面截图，检查自动化操作有没有到达目标页面",
+    "按统一评分标准初筛多个候选答案"
+  ],
+  "limits": [
+    "四份官方元数据均标注 Apache-2.0 和人工审批。模型页要求登录并同意共享账户信息，35B 许可文件匿名读取返回 401，尚未核实完整访问条款。",
+    "仓库创建于 11 月 20 日，最近可见修改在北京时间 12 月 7 日零点附近。两者都无法确定公开首发时间。",
+    "模型给出的置信度未必等于实际正确率。选项遗漏或评分标准含糊时仍可能选错，使用前应拿真实样本验证。"
+  ],
+  "comparison": {
+    "capability": "四档共同目标是从图文和视频中做结构化判断。模型卡没有指明直接前代，关于准确率和端到端耗时，未提供可直接比较的数据。",
+    "access": "腾讯在 Hugging Face 展示模型卡与文件目录。获批后可按官方样例在本地用 Python、命令行或 HTTP 服务推理。",
+    "cost": "未核实托管 API 单价。4B 和 35B-A3B 权重大小分别约 9.1 和 69.3 GB，仍需承担显存和计算成本。省掉逐字生成的环节也会产生输入处理开销。",
+    "evidence": "输入范围、输出方式与建议显存来自腾讯模型卡。已核对四个仓库的分片目录和访问限制，没有下载受限文件或独立复测吞吐。"
+  },
+  "sources": [
+    {
+      "title": "腾讯 WeMM-Decision 35B-A3B 模型卡与系列对照",
+      "url": "https://huggingface.co/tencent/WeMM-Decision-35B-A3B",
+      "date": "2026-12-07 核实"
+    },
+    {
+      "title": "腾讯 WeMM-Decision 4B 模型卡",
+      "url": "https://huggingface.co/tencent/WeMM-Decision-4B",
+      "date": "2026-12-07 核实"
+    },
+    {
+      "title": "腾讯 WeMM-Decision 9B 模型卡",
+      "url": "https://huggingface.co/tencent/WeMM-Decision-9B",
+      "date": "2026-12-07 核实"
+    },
+    {
+      "title": "腾讯 WeMM-Decision 27B 模型卡",
+      "url": "https://huggingface.co/tencent/WeMM-Decision-27B",
+      "date": "2026-12-07 核实"
+    },
+    {
+      "title": "官方仓库 35B-A3B 的权重目录与访问状态",
+      "url": "https://huggingface.co/api/models/tencent/WeMM-Decision-35B-A3B",
+      "date": "2026-12-07 核实"
+    }
+  ]
+}
