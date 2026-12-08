@@ -6,7 +6,7 @@
   "vendor": "MiniMax",
   "eventDate": "2026-12-03",
   "dateBasis": "发布日",
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-08",
   "eventType": "版本迭代",
   "availability": "公开可用",
   "modalities": [
@@ -14,7 +14,7 @@
     "原生多模态架构（以各入口支持为准）"
   ],
   "previousModel": "MiniMax M3 / M3.1 Flash",
-  "summary": "M4 是 MiniMax 的新一代旗舰，可在托管 API 调节思考深度，并在多轮任务里调用工具。厂商公布总参数 2.74 万亿，每个词元激活 660 亿，上下文为 100 万词元。官方仓写明权重将随后发布，本轮核验到的是服务入口。",
+  "summary": "MiniMax M4 可通过 API 调整思考深度并多轮调用工具，适合跨文件修改代码、追踪长任务。厂商公布它共有 2.74 万亿参数，每个词元激活 660 亿，可读入约 100 万词元。到 12 月 8 日，官方仍预告将在之后发布权重，暂未核实公开下载与许可，榜单上有分数也不能说明能在本地运行。",
   "changes": [
     "相较 M3 系列，技术报告强调长任务与推理部署。新设计让部分推理缓存可以放到 SSD，以减轻显存容量压力。",
     "报告将总参数与每次用到的参数分列。官方标准 API 的输入输出价格高于 M3.1 Flash。"
@@ -25,13 +25,13 @@
   ],
   "limits": [
     "厂商的系统效率结果依赖硬件和配置，不能直接换算成云 API 的时延。",
-    "本轮未读到公开可下载的同名权重与正式许可，暂时无法核实自托管要求。"
+    "截至 12 月 8 日，技术报告虽用开放权重描述模型，官方仓库的发布状态与 API 指南仍写明稍后提供。尚未核实 M4 公开分片和适用许可，不能套用 M3.1 Flash 的社区许可。"
   ],
   "comparison": {
     "capability": "相较 M3 系列，技术报告强调长任务与推理部署。新设计让部分推理缓存可以放到 SSD，以减轻显存容量压力。",
     "access": "官方文档列 MiniMax API、M Plan 和 MiniMax Code，Vercel AI Gateway 也已公告接入。",
     "cost": "官方表标准费率每百万输入词元 0.80 美元、输出 3.10 美元，缓存读取 0.05 美元。M3.1 Flash 同表输入 0.15、输出 0.60 美元。",
-    "evidence": "模型规格来自厂商报告。核对的 LiveBench 和 SWE-bench 官方表未见同型号，Artificial Analysis 直接型号页返回 404。"
+    "evidence": "12 月 4 日初查未见同名成绩，12 月 8 日复核时 LiveBench 2.0 的 2026-11-06 版已收录 M4 和 M3.1 Flash，长任务一项 M4 得分较高。版本号不等于测试日。Artificial Analysis 已有 M4 对照页，SWE-bench Verified 官方表仍未见同名行。"
   },
   "sources": [
     {
@@ -53,6 +53,31 @@
       "title": "Vercel AI Gateway 接入公告",
       "url": "https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway",
       "date": "2026-12-03"
+    },
+    {
+      "title": "LiveBench 2.0 官方数据表",
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "LiveBench 单轮测评与任务说明",
+      "url": "https://livebench.ai/data/20261106/notes.json",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "Artificial Analysis · M4 与 GLM-5.4 的独立测试",
+      "url": "https://artificialanalysis.ai/models/comparisons/minimax-m4-vs-glm-5-4",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "SWE-bench 官方榜单",
+      "url": "https://www.swebench.com/",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "MiniMax M3.1 Flash 社区许可，仅适用于该版本",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash/blob/main/LICENSE",
+      "date": "2026-12-08 核实"
     }
   ]
 }

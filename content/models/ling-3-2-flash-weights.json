@@ -1,0 +1,64 @@
+{
+  "id": "ling-3-2-flash-weights",
+  "kind": "model-release",
+  "model": "Ling-3.2-flash",
+  "family": "Ling 3.2",
+  "vendor": "蚂蚁集团 / inclusionAI",
+  "eventDate": "2026-12-08",
+  "dateBasis": "首次核实日",
+  "checkedAt": "2026-12-08",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文字、图片与视频输入",
+    "文字输出"
+  ],
+  "previousModel": "Ling-3.1-flash-1019（能力参照），同型号 11 月 5 日已上线 API",
+  "summary": "蚂蚁百灵的 Ling-3.2-flash 在 11 月已开放在线调用，12 月 8 日本站首次核实到可以下载的 54 片权重，模型卡标注 MIT 许可。它能结合录像、截图和文字排查问题，每步只用到约 250 亿参数，但整套权重仍约 575 GB，适合有多卡服务器的团队。",
+  "changes": [
+    "此次新增的是自行部署的选择。模型仍有 5600 亿总参数，支持最长 100 万词元的上下文。",
+    "模型卡给出 SGLang 和 vLLM 的部署方式。以 SGLang 的百万词元配置为例，作者列举了 8 张 141 GB 级显卡或 4 张 B300 等方案。"
+  ],
+  "useCases": [
+    "在自有服务器运行代码库修改和测试任务",
+    "把操作录像、界面截图与故障报告放在一起分析"
+  ],
+  "limits": [
+    "12 月 7 日可查到仓库上传记录，未核实当时仓库是否已对外可见。12 月 8 日是本站首次确认权重公开的日期。",
+    "模型卡标注 MIT，核实范围包括权重清单与部署说明，未确认完整训练数据和训练流程公开。",
+    "激活参数反映每一步的计算量。实际部署还需考虑全部权重、长对话缓存和并发请求。"
+  ],
+  "comparison": {
+    "capability": "作者在 DeepSWE 上报告，多步软件任务通过率从 Ling-3.1-flash-1019 的 59.7% 提升到 72.1%。这项比较反映两代模型的表现，权重开放本身不改变模型能力。",
+    "access": "除已上线的托管 API 外，可以从 inclusionAI 的官方仓库下载 54 个权重分片。当前模型卡标注 MIT 许可。",
+    "cost": "权重分片合计约 574.68 GB。自托管需自行承担多卡设备和运行开销。百灵平台每百万词元输入 2 元、输出 6 元、缓存读取 0.40 元。",
+    "evidence": "许可、参数和软件任务对照来自模型卡，分片和上传日期来自官方仓库。未核实独立机构按相同设置复测的结果。"
+  },
+  "sources": [
+    {
+      "title": "官方模型卡、许可与部署示例",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "官方权重文件目录",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/tree/main",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "官方提交历史，上传不等于公开",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/commits/main",
+      "date": "2026-12-07 上传记录"
+    },
+    {
+      "title": "百灵平台首次上线记录",
+      "url": "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/",
+      "date": "2026-11-05"
+    },
+    {
+      "title": "百灵平台定价",
+      "url": "https://developer.ant-ling.com/zh-CN/docs/models/price/",
+      "date": "2026-12-08 核实"
+    }
+  ]
+}

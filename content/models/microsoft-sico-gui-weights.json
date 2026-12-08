@@ -1,0 +1,78 @@
+{
+  "id": "microsoft-sico-gui-weights",
+  "kind": "model-release",
+  "model": "Sico-GUI 0.8B / 2B / 4B / 9B",
+  "family": "Sico-GUI",
+  "vendor": "Microsoft",
+  "eventDate": "2026-12-04",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-08",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文字任务、操作历史摘要与安卓界面截图输入",
+    "文字与结构化操作指令输出"
+  ],
+  "previousModel": "Qwen3.5 同尺寸底座（0.8B、2B、4B、9B）",
+  "summary": "微软发布了四个尺寸的安卓操作模型，最小的只有 8 亿参数。它根据截图和前几步的操作记录，逐步决定点击、输入或滑动，开发团队再用失败经历设计下一轮练习。在团队的安卓模拟测试中，9B 版的成功率从 45.4% 升到 61.5%，但模型有时会错报完成，涉及真实账号的操作仍需要人确认。",
+  "changes": [
+    "以同尺寸 Qwen3.5 为基础，每轮记录操作路径，再把应用中可以到达的页面和操作连成一张图，据此给模型补充纠错练习。",
+    "经过七轮训练，模型每次结合任务、当前截图和之前的操作摘要，输出一条带参数的动作指令。"
+  ],
+  "useCases": [
+    "在安卓模拟器中测试应用操作流程",
+    "研究小模型能否从失败轨迹中学习纠错"
+  ],
+  "limits": [
+    "仅验证了 AndroidWorld，无法据此推断其他应用、网页或桌面环境的表现。",
+    "多步操作可能累积错误，也可能受到画面文字误导。建议用不含敏感账号的测试设备，单独检查最终状态。"
+  ],
+  "comparison": {
+    "capability": "在 AndroidWorld 的 116 个任务中，9B 的平均成功率由同尺寸底座的 45.4% 提升到 61.5%，4B 由 37.4% 提升到 54.3%。这些数字仅衡量指定模拟环境中的操作。",
+    "access": "已核实 0.8B、2B、4B 和 9B 四套 MIT 许可权重，使用时还需遵守各自底座的许可。模型负责提出动作，实际点击和输入还需外部执行程序。",
+    "cost": "四档原始权重分别约 1.71、4.43、9.08 和 18.82 GB。作者评测采用 vLLM 0.24.0 和 Transformers 5.12.1，未提供通用的实机成本或手机端速度。",
+    "evidence": "微软模型卡明示 12 月 4 日发布。底座和最终模型的成功率均为作者三次测试的均值，未核实独立复现。"
+  },
+  "sources": [
+    {
+      "title": "9B 官方模型卡、训练与许可",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-9B",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "4B 官方模型卡、训练与许可",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-4B",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "2B 官方模型卡、训练与许可",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-2B",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "0.8B 官方模型卡、训练与许可",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B",
+      "date": "2026-12-04"
+    },
+    {
+      "title": "9B 官方权重目录",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-9B/tree/main",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "4B 官方权重目录",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-4B/tree/main",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "2B 官方权重目录",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-2B/tree/main",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "0.8B 官方权重目录",
+      "url": "https://huggingface.co/microsoft/Sico-GUI-0.8B/tree/main",
+      "date": "2026-12-08 核实"
+    }
+  ]
+}

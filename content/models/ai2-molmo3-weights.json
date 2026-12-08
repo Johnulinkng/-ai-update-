@@ -1,0 +1,69 @@
+{
+  "id": "ai2-molmo3-weights",
+  "kind": "model-release",
+  "model": "Molmo 3 4B / 8B",
+  "family": "Molmo",
+  "vendor": "Ai2",
+  "eventDate": "2026-12-03",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-08",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文字、单张或多张图片、视频输入",
+    "文字、位置点、分割区域和三维框输出"
+  ],
+  "previousModel": "Molmo 2（同尺寸对照采用 Molmo2-4B）",
+  "summary": "Ai2 公开了 Molmo 3 的 4B 和 8B 权重。给它几张不同角度的照片，它能指出同一物体的位置、估算距离，还能判断某个点换个角度后是否被遮住。作者测试中，4B 版在多图问答上从上一代的 57.8 分提高到 62.6 分，长视频问答却有所下降，适合先用在空间定位和多视角分析。",
+  "changes": [
+    "在前代图片和视频问答的基础上，加入跨视角定位、表面朝向估计和三维框预测。",
+    "两款模型分别使用 Qwen3-4B-Instruct-2507 与 Qwen3-8B 作为语言基础，搭配 SigLIP 2 视觉编码器。"
+  ],
+  "useCases": [
+    "在多个拍摄角度中找出同一个零件",
+    "研究机器人看图定位与抓取前的空间判断"
+  ],
+  "limits": [
+    "机器人实验用的是接入动作策略后的仿真结果，不能据此判断真机成功率。",
+    "两款模型均标注 Apache-2.0。官方同时提示部分第三方训练集仅限学术与非商业研究，复用相关数据前要逐项核查。",
+    "模型库提供推理代码，核验时训练仓库首页仍注明代码待发布。"
+  ],
+  "comparison": {
+    "capability": "作者同表中，4B 版在三项多图问答上的平均分由前代 57.8 提升到 62.6，长视频问答从 64.5 降到 62.0。作者认为长视频回落与省去长上下文训练有关。",
+    "access": "两款权重均可下载。模型卡提供 Transformers 示例和自定义处理代码，支持输入视频和多幅图像。",
+    "cost": "4B 版 4 片权重合计约 19.5 GB，8B 版 8 片合计约 34.8 GB。运行还需要额外的缓存和图像处理空间，未核实统一托管单价。",
+    "evidence": "数据来自 Ai2 发布文章与模型卡。作者把不同视觉骨干接入同一套动作策略，在 RoboTwin 2.0 困难集测得 Molmo 3 4B 成功率 28.7%，Qwen3.5-4B 为 16.3%。未核实独立复测。"
+  },
+  "sources": [
+    {
+      "title": "Ai2 发布说明、实验设置和限制",
+      "url": "https://allenai.org/blog/molmo3",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "4B 官方模型卡、许可与前代对照",
+      "url": "https://huggingface.co/allenai/Molmo3-4B",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "8B 官方模型卡与许可",
+      "url": "https://huggingface.co/allenai/Molmo3-8B",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "4B 权重目录",
+      "url": "https://huggingface.co/allenai/Molmo3-4B/tree/main",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "8B 权重目录",
+      "url": "https://huggingface.co/allenai/Molmo3-8B/tree/main",
+      "date": "2026-12-08 核实"
+    },
+    {
+      "title": "Ai2 训练代码仓库发布状态",
+      "url": "https://github.com/allenai/molmo3",
+      "date": "2026-12-08 核实"
+    }
+  ]
+}
