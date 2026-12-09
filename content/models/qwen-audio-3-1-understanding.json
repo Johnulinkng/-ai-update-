@@ -1,0 +1,59 @@
+{
+  "id": "qwen-audio-3-1-understanding",
+  "kind": "model-release",
+  "model": "Qwen-Audio-3.1-Understanding",
+  "family": "Qwen Audio",
+  "vendor": "阿里巴巴 / 千问",
+  "eventDate": "2026-12-08",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-09",
+  "eventType": "新模型",
+  "availability": "公开可用",
+  "modalities": [
+    "音频、文字输入",
+    "文字输出"
+  ],
+  "summary": "千问在北京和新加坡上线了 Qwen-Audio-3.1-Understanding，可以把多人录音转成按发言者区分的文字，也能根据提问描述一段录音里的环境声或音乐。它适合把访谈整理成分角色的记录，再回听重点片段核实细节。平台列出的总上下文为 64K 词元，实际能处理的录音时长还取决于音频编码与文本用量。",
+  "changes": [
+    "将语音识别、区分多位发言者和开放式声音理解放在同一个接口。输入可以同时包括音频和文字指令，结果以文字返回。",
+    "千问云在 12 月 8 日将这一具体型号列入北京和新加坡的更新日志，配套文档给出了同样的 64K 总窗口。"
+  ],
+  "useCases": [
+    "按发言者整理采访或会议录音",
+    "从一段现场录音里描述人声之外的听觉线索"
+  ],
+  "limits": [
+    "区分发言者并不等于确认对方的真实姓名，需要用录音和已知信息复核。",
+    "64K 为总上下文。发布日志和规格页未报告多人交叠、方言和嘈杂录音上的逐项错误率。",
+    "核实的是托管 API 上线日期。未核实同型号可下载权重、许可和本地部署条件。"
+  ],
+  "previousModel": "同系列 Qwen-Audio-3.1-Captioner、Qwen-Audio-3.1-Live（功能参照，官方未指定直接前代）",
+  "comparison": {
+    "capability": "Captioner 主要用于声音打标、描述和分离，Live 用于实时语音交互。Understanding 的入口允许提问并返回含发言者分组的文字，未提供可直接比较的数据。",
+    "access": "北京和新加坡区域可通过千问云服务使用。具体型号输入语音与文字，输出文字。",
+    "cost": "千问中文平台标价每百万输入词元 6 元、输出 2.7 元。平台列出 100 万词元限时免费额度，适用资格及起算点以计费规则为准。",
+    "evidence": "官方更新日志核实地区及日期，官方型号页和价格页核实接口规格与标价。未取得独立同条件识别效果对照。"
+  },
+  "sources": [
+    {
+      "title": "千问北京与新加坡模型更新日志",
+      "url": "https://docs.qwencloud.com/changelog/models",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "千问官方音频理解规格页",
+      "url": "https://docs.qwencloud.com/models/qwen-audio-3-1-understanding",
+      "date": "2026-12-09 核实"
+    },
+    {
+      "title": "千问中文平台音频理解价格",
+      "url": "https://platform.qianwenai.com/docs/developer-guides/getting-started/model-prices",
+      "date": "2026-12-09 核实"
+    },
+    {
+      "title": "同系列 Captioner 规格",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-3-1-captioner",
+      "date": "2026-12-09 核实"
+    }
+  ]
+}

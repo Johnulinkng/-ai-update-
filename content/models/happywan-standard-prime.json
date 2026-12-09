@@ -1,0 +1,64 @@
+{
+  "id": "happywan-standard-prime",
+  "kind": "model-release",
+  "model": "HappyWan 标准版 / 优速版",
+  "family": "HappyWan",
+  "vendor": "阿里巴巴 / 千问云",
+  "eventDate": "2026-12-07",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-09",
+  "eventType": "新模型",
+  "availability": "公开可用",
+  "modalities": [
+    "文字、图片、视频、音频输入",
+    "视频输出"
+  ],
+  "summary": "千问云上线了 HappyWan 的标准版和优速版，两者都能把文字、图片、视频和声音当作参考，生成最长 45 秒的短片。使用者可以固定开头与结尾两张图，也可以提交一段旧片并指定接下来的动作。两档提供相同的功能，官方将优速版定位为等待时间更短的选择，价格按输入与输出视频的秒数分别计算。",
+  "changes": [
+    "在一个视频接口中提供文生视频、首尾帧限定、参考素材生成、既有视频编辑和续写。标准版与优速版均支持 480P、720P、1080P。",
+    "官方文档将同平台 Wan3.0-Video 的单段上限列为 30 秒，HappyWan 为 45 秒。两款 HappyWan 的接口采用异步任务，生成长度与返回等待时间是两项不同指标。"
+  ],
+  "useCases": [
+    "把产品首尾两张照片连接成演示片段",
+    "为已有短片续写指定动作，或按提示重做某一段"
+  ],
+  "limits": [
+    "参考输入的素材数量和合计长度有各自限制；例如参考视频和参考音频最多各 10 段、各合计 45 秒。",
+    "优速版的加速幅度、跨片段角色一致性和运动真实性缺少独立同条件对照。",
+    "12 月 7 日是官方日志列出的这两档 API 上线日期。未核实两档有公开权重及自托管许可。"
+  ],
+  "previousModel": "Wan3.0-Video（同平台视频生成能力参照，官方未说明训练继承关系）",
+  "comparison": {
+    "capability": "两档最长 45 秒，较同平台 Wan3.0-Video 的 30 秒上限多 15 秒。关于同一镜头的生成质量，以及标准版、优速版之间的实测耗时，未提供可直接比较的数据。",
+    "access": "两档均可开通千问云的托管模型服务，异步提交素材后以任务编号获取结果。",
+    "cost": "以中文平台 720P 标价为例，标准版输入和生成均为每秒 0.60 元；优速版输入每秒 0.54 元、生成每秒 0.90 元。两档均无免费额度，单价随输出分辨率调整。",
+    "evidence": "日期、生成长度与价格依据官方平台文档，运行时间缩短为厂商表述。输出上限与支持的输入角色可在 API 文档逐项核对。"
+  },
+  "sources": [
+    {
+      "title": "千问平台上架与更新",
+      "url": "https://platform.qianwenai.com/docs/changelog/models",
+      "date": "2026-12-07"
+    },
+    {
+      "title": "HappyWan 标准版能力与国内价格",
+      "url": "https://platform.qianwenai.com/docs/models/happywan",
+      "date": "2026-12-09 核实"
+    },
+    {
+      "title": "HappyWan 优速版能力与国内价格",
+      "url": "https://platform.qianwenai.com/docs/models/happywan-prime",
+      "date": "2026-12-09 核实"
+    },
+    {
+      "title": "HappyWan 视频生成 API、素材限制与异步任务",
+      "url": "https://platform.qianwenai.com/docs/api-reference/video-generation/happywan-video/create-task",
+      "date": "2026-12-09 核实"
+    },
+    {
+      "title": "同平台 Wan3.0-Video 能力规格",
+      "url": "https://docs.qwencloud.com/models/wan3-0-video",
+      "date": "2026-12-09 核实"
+    }
+  ]
+}

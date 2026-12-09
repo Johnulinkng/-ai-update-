@@ -6,14 +6,14 @@
   "vendor": "Upstage",
   "eventDate": "2026-12-03",
   "dateBasis": "发布日",
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-09",
   "eventType": "版本迭代",
   "availability": "公开可用",
   "modalities": [
     "文本与代码输入输出"
   ],
   "previousModel": "Solar Mini 4.5 Preview",
-  "summary": "Solar Mini 4.5 从预览转为正式 API，支持工具调用和结构化输出，适合跨文档找证据或改代码。正式发布稿标明总参数 340 亿，每次激活约 30 亿。Upstage 在其 OfficeQA Pro 实验中报告 69.9 分。",
+  "summary": "Solar Mini 4.5 从预览转为正式 API，支持工具调用和结构化输出，适合从多份长文档中找证据或修改代码。模型共 340 亿参数，每步激活约 30 亿，Upstage 在 OfficeQA Pro 自测得到 69.9 分。12 月 8 日，AA 公布正式版的独立评测，工作流自动化得 63.7%，终端任务得 11.6%。",
   "changes": [
     "正式提供 solar-mini-4-5，并公告将旧预览型号的请求转到正式端点。",
     "API 最大输入为 524,288 词元。FP8 在单张 A100 80GB 上可以运行是发布方给出的部署条件。"
@@ -24,13 +24,13 @@
   ],
   "limits": [
     "部分厂商横比引用其他模型卡，评测程序并非全部一致。",
-    "预览版与正式版的分数分开看，正式型号的独立同口径成绩待补。"
+    "预览版与正式版分别评测。AA 后来公布了正式版的五项成绩，逐题执行日期和思考档位未披露。"
   ],
   "comparison": {
     "capability": "正式提供 solar-mini-4-5，并公告将旧预览型号的请求转到正式端点。",
     "access": "Upstage Console 与 OpenRouter 可调用。自托管需联系 Upstage，未核实可公开下载的正式权重。",
     "cost": "发布标准价每百万输入 0.10 美元、输出 0.40 美元。两平台优惠至 12 月 15 日（UTC），结算条件以平台页面为准。",
-    "evidence": "促销、规格和评测来自 Upstage 正式公告。Artificial Analysis 正式型号直接页本轮返回 404。"
+    "evidence": "促销、规格和 OfficeQA Pro 得分来自 Upstage 正式公告。12 月 8 日，Artificial Analysis 公布正式型号在 v5.0.2 的独立评测，五项中工作流自动化 63.7%、终端任务 11.6%、复杂代码库修改 16.8%。没有两代在同档位下可直接比较的数据。"
   },
   "sources": [
     {
@@ -42,6 +42,16 @@
       "title": "Upstage 预览端点迁移说明",
       "url": "https://console.upstage.ai/ko/docs/models/solar-mini-4-5-preview",
       "date": "2026-12-03 生效"
+    },
+    {
+      "title": "AA 正式型号与原始分项",
+      "url": "https://artificialanalysis.ai/models/comparisons/muse-ember-1-1-vs-solar-mini-4-5",
+      "date": "2026-12-09 核实"
+    },
+    {
+      "title": "AA 正式版评测公布日期",
+      "url": "https://artificialanalysis.ai/changelog",
+      "date": "2026-12-08"
     }
   ]
 }

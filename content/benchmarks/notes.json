@@ -1,7 +1,7 @@
 {
   "id": "current",
   "kind": "model-comparison",
-  "checkedAt": "2026-12-07",
+  "checkedAt": "2026-12-09",
   "takeaways": [
     {
       "title": "AA 更新终端任务的验收规则",
@@ -370,6 +370,46 @@
           "url": "https://artificialanalysis.ai/models/comparisons/qwen4-35b-a3b-vs-tencent-hy4-flash"
         }
       ]
+    },
+    {
+      "modelId": "muse-ember-1-1",
+      "verdict": "AA 在最高思考档下复测，1.1 相对初代的平均任务成本下降约 43%。知识题答对率上升，尝试回答的题目也更多，AA 记录的幻觉率由 17.4% 升至 24.2%。",
+      "official": "Meta 于 12 月 8 日发布 Muse Ember 1.1，支持文字、图像、音频和视频输入。厂商将代码修改、工具调用和长文档提取列为主要场景。",
+      "figures": [],
+      "sources": [
+        {
+          "title": "Meta 发布说明与厂商评估条件",
+          "url": "https://research.meta.ai/blog/muse-ember-1-1"
+        },
+        {
+          "title": "AA 实测任务成本、编程 Agent 与知识题",
+          "url": "https://artificialanalysis.ai/articles/muse-ember-1-1"
+        },
+        {
+          "title": "AA 两款精确型号的同版分项和配置",
+          "url": "https://artificialanalysis.ai/models/comparisons/muse-ember-1-1-vs-solar-mini-4-5"
+        }
+      ]
+    },
+    {
+      "modelId": "upstage-solar-mini-4-5",
+      "verdict": "AA 于 12 月 8 日公布正式版，五项指标均可回读。其中工作流自动化为 63.7%，终端任务为 11.6%。两套题考查的操作不同，思考档位未披露。",
+      "official": "Upstage 的 12 月 3 日正式版支持代码编辑和多文档问答。厂商在 OfficeQA Pro 报告 69.9 分，题目要求从多个文件中找出证据。",
+      "figures": [],
+      "sources": [
+        {
+          "title": "Upstage 正式发布与 OfficeQA Pro 实验",
+          "url": "https://www.upstage.ai/blog/en/solar-mini-4-5"
+        },
+        {
+          "title": "AA 两款精确型号的同版分项和配置",
+          "url": "https://artificialanalysis.ai/models/comparisons/muse-ember-1-1-vs-solar-mini-4-5"
+        },
+        {
+          "title": "AA 核实型号及公布日期",
+          "url": "https://artificialanalysis.ai/changelog"
+        }
+      ]
     }
   ],
   "livebenchConfigurations": [
@@ -377,7 +417,7 @@
       "name": "gemini-4-carbon",
       "version": "2026-11-06",
       "configuration": "High",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 91,
       "agentic": 71.8,
       "reasoning": 90.6
@@ -386,7 +426,7 @@
       "name": "claude-fable-5.2",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 79.2,
       "agentic": 82.9,
       "reasoning": 88.8
@@ -395,7 +435,7 @@
       "name": "gemini-4-hydrogen",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 78.5,
       "agentic": 61.8,
       "reasoning": 88.6
@@ -404,7 +444,7 @@
       "name": "qwen4-max",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 69.8,
       "agentic": 46.6,
       "reasoning": 92.2
@@ -413,7 +453,7 @@
       "name": "gpt-6.2-astra",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 91.9,
       "agentic": 70.8,
       "reasoning": 91.6
@@ -422,7 +462,7 @@
       "name": "gpt-6.2-sol",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 83.7,
       "agentic": 63.6,
       "reasoning": 90.6
@@ -431,7 +471,7 @@
       "name": "gemini-4-neon",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 89.7,
       "agentic": 82.6,
       "reasoning": 89.6
@@ -440,7 +480,7 @@
       "name": "inkling-2-mini",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 59,
       "agentic": 18.9,
       "reasoning": 78.9
@@ -449,7 +489,7 @@
       "name": "inkling-2-small",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 78.9,
       "agentic": 28.8,
       "reasoning": 87.1
@@ -458,7 +498,7 @@
       "name": "ergo-1.0",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 84.4,
       "agentic": 43.9,
       "reasoning": 87.7
@@ -467,7 +507,7 @@
       "name": "minimax-m4",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 79.3,
       "agentic": 50.9,
       "reasoning": 85.8
@@ -476,7 +516,7 @@
       "name": "glm-5.4",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 74.5,
       "agentic": 41.3,
       "reasoning": 85.2
@@ -485,10 +525,19 @@
       "name": "qwen4-35b-a3b",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.c4466d1c.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js",
       "coding": 77.8,
       "agentic": 24.7,
       "reasoning": 75.8
+    },
+    {
+      "name": "muse-ember-1.1",
+      "version": "2026-11-06",
+      "configuration": "Max",
+      "coding": 78.2,
+      "reasoning": 90.6,
+      "agentic": 40.1,
+      "sourceUrl": "https://livebench.ai/static/js/main.e53534c2.js"
     }
   ],
   "snapshots": [
@@ -496,7 +545,7 @@
       "id": "aa",
       "name": "Artificial Analysis",
       "version": "Intelligence Index v5.0.2",
-      "checkedAt": "2026-12-07",
+      "checkedAt": "2026-12-09",
       "metrics": [
         {
           "id": "coding",
@@ -667,9 +716,31 @@
             "automation": 61,
             "hard-reasoning": 31
           }
+        },
+        {
+          "modelId": "muse-ember-1-1",
+          "configuration": "Max",
+          "scores": {
+            "coding": 29.7,
+            "agentic": 54,
+            "reasoning": 29,
+            "automation": 71.6,
+            "hard-reasoning": 46.5
+          }
+        },
+        {
+          "modelId": "upstage-solar-mini-4-5",
+          "configuration": "思考档位未披露",
+          "scores": {
+            "coding": 16.8,
+            "agentic": 11.6,
+            "reasoning": 16.4,
+            "automation": 63.7,
+            "hard-reasoning": 25.5
+          }
         }
       ],
-      "limitation": "12 月 7 日在 AA 的 13 条精确记录上核对了 65 个分项，原有 9 行分数与 12 月 2 日快照一致。本次增加 MiniMax M4、GLM-5.4、Qwen4-35B-A3B 和 Hy4 flash，保留各自的思考档位。Ergo 和 Inkling 2 Mini 的思考档仍未披露，逐题运行日期也未完整公布。核实日期只表示读到这组网页数据的时间。",
+      "limitation": "12 月 9 日核实 AA Intelligence Index v5.0.2 的 15 款精确型号和五项指标。新增 Muse Ember 1.1 Max 和正式版 Solar Mini 4.5。AA 公布新评测的日期为 12 月 8 日。Solar Mini 4.5、Ergo 和 Inkling 2 Mini 的思考档位未披露。逐题运行日期未完整公开。",
       "sources": [
         {
           "title": "AA Fable / Carbon 原始对比",
