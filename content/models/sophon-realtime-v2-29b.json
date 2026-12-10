@@ -1,0 +1,73 @@
+{
+  "id": "sophon-realtime-v2-29b",
+  "kind": "model-release",
+  "model": "Sophon-Realtime v2 29B",
+  "family": "Sophon-Realtime",
+  "vendor": "Adventists AI",
+  "eventDate": "2026-12-08",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-10",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "语音输入",
+    "实时语音输出"
+  ],
+  "previousModel": "Sophon-Realtime v1（同家族），DuplexJev-27B（公开卡列作底座）",
+  "summary": "Adventists AI 发布了 Sophon-Realtime v2 的 29B 语音模型权重。系统能先开口回应，同时在另一条输出流继续推理，等有证据再说出数字或结论。论文中的同权重实验显示，启用这条规则后，语音答对率从 83.1% 升至 97.6%，首声多等 0.34 秒，公开打包版本在作者同项测试为 97.1%。",
+  "changes": [
+    "将判断用户何时说完、推理和分句发声协调在同一个语音系统。",
+    "发布包含推理、发声等组件的完整版本，并提供 4 位及 Apple 芯片版。"
+  ],
+  "useCases": [
+    "研究低延迟、可打断的语音对话",
+    "在本地复测首声延迟和最终语音答案"
+  ],
+  "limits": [
+    "97.6% 是 27B 对照实验的结果，97.1% 来自作者对公开 29B 版本的评测。",
+    "Apache-2.0 见公开模型卡及项目许可。4 位和 MLX 版需各自复测准确率。"
+  ],
+  "comparison": {
+    "capability": "模型卡在 Big Bench Audio 上列出 v1 的 81.8% 与公开 v2 的 97.1%。两者属于作者测试。论文另做了同权重的发言时机对照。",
+    "access": "权重目录可匿名访问，项目也提供网页演示。",
+    "cost": "验证的三个版本中，safetensors 合计约 60.21 GB、22.01 GB、20.45 GB，另有其他组件与运行内存。作者推荐全精度用 80 GB 显卡、4 位版用 32 GB 显卡，MLX 约需 23 GB。托管单价未核实。",
+    "evidence": "12 月 8 日来自作者更新日志。实际目录分片、模型卡和论文分别用于确认交付、配置与实验，尚无同条件独立复测。"
+  },
+  "sources": [
+    {
+      "title": "项目 12 月 8 日发布日志",
+      "url": "https://github.com/adventists-ai/sophon-realtime/blob/main/CHANGELOG.md",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "论文与分项消融",
+      "url": "https://arxiv.org/abs/2612.12517",
+      "date": "2026-12-08"
+    },
+    {
+      "title": "29B 模型卡与作者成绩",
+      "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B",
+      "date": "2026-12-10 核实"
+    },
+    {
+      "title": "实际文件，包括语音与推理模块",
+      "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B/tree/main",
+      "date": "2026-12-10 核实"
+    },
+    {
+      "title": "4 位版目录",
+      "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-4bit/tree/main",
+      "date": "2026-12-10 核实"
+    },
+    {
+      "title": "Apple 芯片版目录",
+      "url": "https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-MLX/tree/main",
+      "date": "2026-12-10 核实"
+    },
+    {
+      "title": "项目 Apache 2.0 许可证",
+      "url": "https://github.com/adventists-ai/sophon-realtime/blob/main/LICENSE",
+      "date": "2026-12-10 核实"
+    }
+  ]
+}
