@@ -1,0 +1,58 @@
+{
+  "id": "mai-code-2-1",
+  "kind": "model-release",
+  "model": "MAI Code 2.1",
+  "family": "MAI Code",
+  "vendor": "Microsoft AI",
+  "eventDate": "2026-12-10",
+  "dateBasis": "材料更新日",
+  "checkedAt": "2026-12-11",
+  "eventType": "版本迭代",
+  "availability": "研究预览",
+  "modalities": [
+    "文字与代码仓库输入",
+    "文字、代码修改和工具调用输出"
+  ],
+  "previousModel": "MAI Code 2",
+  "summary": "微软预告把 MAI Code 2.1 带到 GitHub Copilot 和 Microsoft Foundry，编程评测已先公开。Artificial Analysis 使用 Copilot CLI 与 Max 档，综合编程助手指数约 53，任务平均推算成本 0.52 美元。评测同时记录了约 37 分钟的平均运行时间，当前仍未确认开发者可调用这款型号。",
+  "changes": [
+    "公开了 MAI Code 2.1 在 GitHub Copilot CLI 的 Max 档评估。",
+    "证据包含代码仓库问答、仓库修改与终端操作三个不同任务。"
+  ],
+  "useCases": [
+    "跟踪大型代码任务的成本、时间和通过率",
+    "根据子项表现设计企业的代码验收试题"
+  ],
+  "limits": [
+    "微软官方社交公告写明将陆续接入产品。公布结果的日期用于材料更新，尚不作为通用 API 上线日。",
+    "AA 的编程助手指数带运行框架。跨框架的同总分无法推出两款模型对同类工作一样可靠。"
+  ],
+  "comparison": {
+    "capability": "新版在 AA Copilot CLI Max 档的三项中，仓库问答得 67.7%，终端任务 53.5%，代码修改 39.2%。此处未查到两代同版同条件的独立明细可以直接比较。",
+    "access": "预告接入 GitHub Copilot 和 Microsoft Foundry。AA 当前将该配置标作不可用，未确认公开权重或开发者 API。",
+    "cost": "0.52 美元是 AA 对其评估任务的平均用量估算。模型的通用公开计费以正式上线说明为准。",
+    "evidence": "AA 原始 Copilot CLI 数据给出模型、思考档和三项评测。单模型通用 Intelligence Index 页的空白不填入编程助手指数。"
+  },
+  "sources": [
+    {
+      "title": "Microsoft AI 官方公告",
+      "url": "https://uk.linkedin.com/company/microsoft-ai",
+      "date": "2026-12-11 核实"
+    },
+    {
+      "title": "Artificial Analysis 发布记录",
+      "url": "https://artificialanalysis.ai/changelog",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "独立 Copilot CLI 评测与方法",
+      "url": "https://artificialanalysis.ai/agents/coding-agents/copilot-cli",
+      "date": "2026-12-11 核实"
+    },
+    {
+      "title": "MAI Code 2.1 公共 API 状态",
+      "url": "https://artificialanalysis.ai/models/mai-code-2-1",
+      "date": "2026-12-11 核实"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "current",
   "kind": "model-comparison",
-  "checkedAt": "2026-12-10",
+  "checkedAt": "2026-12-11",
   "takeaways": [
     {
       "title": "AA 更新终端任务的验收规则",
@@ -426,6 +426,22 @@
           "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
         }
       ]
+    },
+    {
+      "modelId": "mai-code-2-1",
+      "verdict": "AA Coding Agent Index v2.1 的 Copilot CLI Max 档约为 53，平均每题估算成本 0.52 美元，主动运行约 37 分钟。它由三个子测试合成，暂缺同一精确型号的通用 Intelligence Index 五项公开分数。",
+      "official": "Microsoft AI 公布了编程评测，GitHub Copilot 和 Microsoft Foundry 的正式使用入口仍待公布。",
+      "figures": [],
+      "sources": [
+        {
+          "title": "AA 原始 Copilot CLI 评测及方法",
+          "url": "https://artificialanalysis.ai/agents/coding-agents/copilot-cli"
+        },
+        {
+          "title": "Microsoft AI 公告",
+          "url": "https://uk.linkedin.com/company/microsoft-ai"
+        }
+      ]
     }
   ],
   "livebenchConfigurations": [
@@ -433,7 +449,7 @@
       "name": "gemini-4-carbon",
       "version": "2026-11-06",
       "configuration": "High",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 91,
       "agentic": 71.8,
       "reasoning": 90.6
@@ -442,7 +458,7 @@
       "name": "claude-fable-5.2",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 79.2,
       "agentic": 82.9,
       "reasoning": 88.8
@@ -451,7 +467,7 @@
       "name": "gemini-4-hydrogen",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 78.5,
       "agentic": 61.8,
       "reasoning": 88.6
@@ -460,7 +476,7 @@
       "name": "qwen4-max",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 69.8,
       "agentic": 46.6,
       "reasoning": 92.2
@@ -469,7 +485,7 @@
       "name": "gpt-6.2-astra",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 91.9,
       "agentic": 70.8,
       "reasoning": 91.6
@@ -478,7 +494,7 @@
       "name": "gpt-6.2-sol",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 83.7,
       "agentic": 63.6,
       "reasoning": 90.6
@@ -487,7 +503,7 @@
       "name": "gemini-4-neon",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 89.7,
       "agentic": 82.6,
       "reasoning": 89.6
@@ -496,7 +512,7 @@
       "name": "inkling-2-mini",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 59,
       "agentic": 18.9,
       "reasoning": 78.9
@@ -505,7 +521,7 @@
       "name": "inkling-2-small",
       "version": "2026-11-06",
       "configuration": "Xhigh",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 78.9,
       "agentic": 28.8,
       "reasoning": 87.1
@@ -514,7 +530,7 @@
       "name": "ergo-1.0",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 84.4,
       "agentic": 43.9,
       "reasoning": 87.7
@@ -523,7 +539,7 @@
       "name": "minimax-m4",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 79.3,
       "agentic": 50.9,
       "reasoning": 85.8
@@ -532,7 +548,7 @@
       "name": "glm-5.4",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 74.5,
       "agentic": 41.3,
       "reasoning": 85.2
@@ -541,7 +557,7 @@
       "name": "qwen4-35b-a3b",
       "version": "2026-11-06",
       "configuration": "Max",
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js",
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js",
       "coding": 77.8,
       "agentic": 24.7,
       "reasoning": 75.8
@@ -553,7 +569,7 @@
       "coding": 78.2,
       "reasoning": 90.6,
       "agentic": 40.1,
-      "sourceUrl": "https://livebench.ai/static/js/main.38e8e20d.js"
+      "sourceUrl": "https://livebench.ai/static/js/main.971fc673.js"
     }
   ],
   "snapshots": [
