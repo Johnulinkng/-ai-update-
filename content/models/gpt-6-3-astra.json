@@ -1,0 +1,70 @@
+{
+  "id": "gpt-6-3-astra",
+  "kind": "model-release",
+  "model": "GPT‑6.3 Astra",
+  "family": "GPT-6 Astra",
+  "vendor": "OpenAI",
+  "eventDate": "2026-12-11",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-12",
+  "eventType": "版本迭代",
+  "availability": "逐步开放",
+  "modalities": [
+    "文本、图像输入",
+    "Responses API 支持音频与视频理解",
+    "文本输出"
+  ],
+  "previousModel": "GPT‑6.2 Astra",
+  "summary": "GPT‑6.3 Astra 新增直接理解音频和按片段分析视频的能力，也可在 Responses API 里用测试中的持续推理功能反复检查复杂任务。LiveBench 同为 Max 档时，长任务从 70.8 升至 74.4，编程从 91.9 降至 89.1。新版已开放 API，在 ChatGPT 和 Codex 按套餐逐步推出。",
+  "changes": [
+    "Responses API 可直接给音频，视频理解工具可重看特定片段和听声音。",
+    "持续推理处于测试阶段，支持给一次任务最多 24 小时，用于调用工具和检查结果。",
+    "模型文档列 1,050,000 词元上下文、128,000 最大输出词元，入口各有约束。"
+  ],
+  "useCases": [
+    "核对视频里发生过什么并找回相关时间段",
+    "为复杂代码或分析任务提供工作目标，以及独立的验收条件"
+  ],
+  "limits": [
+    "LiveBench 各分项衡量不同任务。OpenAI 公告另列第三方成绩和内部实验，不能跨档拼成单项排名。",
+    "未核实开放权重。持续推理的运行时间上限不是完成保证。"
+  ],
+  "comparison": {
+    "capability": "在 LiveBench 2026-11-06 版的 Max 档，6.2→6.3 的 Long Agentic 为 70.8→74.4、Browser Use 93.0→96.6、Coding 91.9→89.1、Reasoning 91.6→90.1。AA 对 6.3 Max 的 v5.0.2 指数为 64。",
+    "access": "Responses 与 Chat Completions 有新型号，音视频能力以 Responses API 及相应文档为准。",
+    "cost": "短上下文标准文本每百万输入 8 美元、缓存读 0.40 美元、输出 40 美元。超过 272,000 输入词元时，标准价分别为 16、0.80、60 美元。按实际输入模态及 API 档位查表。",
+    "evidence": "两代 LiveBench 档位与分数来自同版官方数据和元数据。AA 为独立来源、不同题集。"
+  },
+  "sources": [
+    {
+      "title": "OpenAI 正式发布与上线范围",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "API 型号规格和分档费率",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "date": "2026-12-12 核实"
+    },
+    {
+      "title": "API 变更日志",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "date": "2026-12-11"
+    },
+    {
+      "title": "LiveBench 官方 CSV",
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "date": "2026-12-12 核实"
+    },
+    {
+      "title": "LiveBench 运行档位元数据",
+      "url": "https://livebench.ai/static/js/main.cc7b26fc.js",
+      "date": "2026-12-12 核实"
+    },
+    {
+      "title": "AA 精确型号与 Max 档指数",
+      "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+      "date": "2026-12-12 核实"
+    }
+  ]
+}
