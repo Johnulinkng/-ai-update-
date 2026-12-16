@@ -1,0 +1,70 @@
+{
+  "id": "deepseek-v4-1-flash-1214",
+  "kind": "model-release",
+  "model": "DeepSeek-V4.1-Flash-1214",
+  "family": "DeepSeek V4.1",
+  "vendor": "DeepSeek",
+  "eventDate": "2026-12-14",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-16",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文字与代码",
+    "图像输入",
+    "文本输出",
+    "工具调用"
+  ],
+  "summary": "1214 版能同时发起互不依赖的工具请求，查多个文件时可以少等几轮。LiveBench 同版题集里，Agent 分项从 38.8 升到 45.8，编程从 80.4 升到 81.1。原 API 名称和价格保留，官方也已提供 MIT 许可权重。",
+  "changes": [
+    "相对 1017 版，官方报告在总输出长度相近时减少工具往返，增强跨应用长任务。",
+    "厂商 OSWorld V2.1 离线 82 题从 74.9 到 83.3，不能外推到联网操作。"
+  ],
+  "useCases": [
+    "多文件代码检索",
+    "桌面操作与项目搭建"
+  ],
+  "limits": [
+    "并行调用仍需辨别任务依赖。官方仓库约 510 GB，磁盘大小不能直接换算成部署显存。",
+    "厂商代码测试为 1214 配置了 Claude Code，不能把整套系统的变化全归给模型。"
+  ],
+  "previousModel": "DeepSeek-V4.1-Flash-1017",
+  "comparison": {
+    "capability": "LiveBench 2.0 同版题集的官方加权总分从 70.26 到 72.56，推理从 89.1 到 91.1。",
+    "access": "网页、App 和 deepseek-flash API 已更新。权重仓库可见 48 个分片，代码及权重采用 MIT 许可，未据此认定训练数据开放。",
+    "cost": "单价不变。每百万未命中缓存的输入和每百万输出分别为低峰 0.15、0.60 美元，高峰 0.30、1.20 美元。",
+    "evidence": "LiveBench 题集版本为 2026-11-06，本站 12 月 16 日核对。两行未逐项披露运行预算，SWE 缺项不补零。"
+  },
+  "sources": [
+    {
+      "title": "DeepSeek 更新日志 · Flash 1214",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "DeepSeek · V4.1 Flash 1214 模型卡",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "date": "2026-12-16 核对"
+    },
+    {
+      "title": "DeepSeek · 权重文件与许可",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main",
+      "date": "2026-12-16 核对"
+    },
+    {
+      "title": "DeepSeek · 分时价格",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "date": "2026-12-16 查阅"
+    },
+    {
+      "title": "LiveBench 2.0 · 官方成绩表",
+      "url": "https://livebench.ai/data/20261106/table.csv",
+      "date": "2026-11-06 题集 · 12-16 查阅"
+    },
+    {
+      "title": "LiveBench 2.0 · 分类与权重",
+      "url": "https://livebench.ai/data/20261106/categories.json",
+      "date": "2026-11-06 题集"
+    }
+  ]
+}

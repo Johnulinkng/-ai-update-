@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-14",
+  "title": "AI 观察室日报｜让 AI 少等几轮，给 3D 模型单独换个零件",
+  "subtitle": "历史补刊 · 2026 年 12 月 16 日补录｜资料截至北京时间 12 月 14 日 23:59，按当时公开的公告整理。",
+  "tags": [
+    "DeepSeek",
+    "Agent",
+    "Seed3D",
+    "物理仿真"
+  ],
+  "summary": [
+    "DeepSeek V4.1 Flash 更新到 1214，独立的工具请求可以一起发，API 调用名和价格保持不变。",
+    "Seed3D 3.0 可以参考多张照片，再对某个部件单独精修。一个瓶盖能拆下来，才方便放进交互场景。",
+    "这两项更新都值得用自己的任务验收。一项看等待时间和正确率，另一项看部件拆装后还能否对齐。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "AI 助手的时间花在哪儿？",
+      "kicker": "01 / AGENTS",
+      "items": [
+        {
+          "title": "查三个文件，不必等上一个返回",
+          "label": "官方发布 · 12 月 14 日",
+          "body": "DeepSeek 将网页、App 和 API 的 V4.1 Flash 更新到 1214，仍使用 deepseek-flash，公告称价格不变。相对 1017 版，团队报告在总输出长度相近的情况下，同时调用互不依赖的工具，减少了等待结果的轮数。",
+          "meaning": "例如定位一个界面问题，读取页面代码、样式和测试文件可以一起做。若必须先查订单编号再找物流，就仍要按顺序做。",
+          "limit": "厂商没有承诺每项任务都能等比例提速。本站只采用当日公告，未把后续榜单写回首日。",
+          "sources": [
+            {
+              "title": "DeepSeek 更新日志 · Flash 1214",
+              "url": "https://api-docs.deepseek.com/updates/",
+              "date": "2026-12-14"
+            },
+            {
+              "title": "站内档案 · DeepSeek Flash 1214",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=deepseek-v4-1-flash-1214",
+              "date": "档案导航"
+            }
+          ]
+        },
+        {
+          "title": "电脑操作成绩先看测的是哪类任务",
+          "label": "厂商测试",
+          "body": "官方同时报告新版能在配套工具和用户授权下读取屏幕、连续操作。公告列出的 OSWorld V2.1 成绩为 83.3，评估范围是无需上网的 82 个任务。",
+          "meaning": "要试用时，可以先挑一个可撤回的任务，比如把下载目录里的副本按日期归类，检查完成时间、漏项和误操作。",
+          "limit": "这是厂商对离线子集的结果，不能据此预估登录网站、网络中断等场景的成功率。",
+          "sources": [
+            {
+              "title": "DeepSeek 更新日志 · Flash 1214",
+              "url": "https://api-docs.deepseek.com/updates/",
+              "date": "2026-12-14"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "一个三维模型，能不能拆开用？",
+      "kicker": "02 / 3D GENERATION",
+      "items": [
+        {
+          "title": "Seed3D 3.0 支持一到六张参考图",
+          "label": "官方发布 · 12 月 14 日",
+          "body": "字节 Seed 在 2.0 拆件和补全能力上增加了局部精修，零件保留原来的编号和相对位置。用户可以补充侧面或背面照片，再只修改一个部件，其他部分维持原来的几何形状。",
+          "meaning": "官方例子里，微波炉有独立的门和完整内腔，水瓶有可单独操作的盖子。做机器人模拟时，这比整件物体只有一个外壳更有用。",
+          "limit": "厂商的 120 人专业评审比较的是纹理和材质。做仿真还要验证尺寸、关节和碰撞，未核实公开权重和统一价格。",
+          "sources": [
+            {
+              "title": "字节 Seed · Seed3D 3.0",
+              "url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+              "date": "2026-12-14"
+            },
+            {
+              "title": "站内档案 · Seed3D 3.0",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=bytedance-seed3d-3-0",
+              "date": "档案导航"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "工具往返",
+      "explanation": "从模型发出请求到工具返回结果，算一次往返。"
+    },
+    {
+      "term": "几何与纹理",
+      "explanation": "几何决定东西是什么形状，纹理决定表面看起来像什么。"
+    }
+  ]
+}

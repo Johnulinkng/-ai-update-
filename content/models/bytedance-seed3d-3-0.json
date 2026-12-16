@@ -1,0 +1,42 @@
+{
+  "id": "bytedance-seed3d-3-0",
+  "kind": "model-release",
+  "model": "Seed3D 3.0",
+  "family": "Seed3D",
+  "vendor": "ByteDance Seed",
+  "eventDate": "2026-12-14",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-16",
+  "eventType": "版本迭代",
+  "availability": "受限访问",
+  "modalities": [
+    "图像输入",
+    "三维网格与材质输出"
+  ],
+  "summary": "给同一物体拍一到六张照片，Seed3D 3.0 可以利用侧面和背面补全形状。它能单独精修某个零件，保留原坐标再装回去。官方演示了能开门的微波炉，物理仿真仍需另验关节和碰撞。",
+  "changes": [
+    "从 2.0 已有的拆件和补全，进一步支持按参考图规划零件并局部精修。",
+    "提供五档几何细节，几何分辨率最高 4K，纹理最高 8K。"
+  ],
+  "useCases": [
+    "仿真资产建模",
+    "产品原型的局部修订"
+  ],
+  "limits": [
+    "厂商邀请 120 名专业评审比较材质和纹理，视觉偏好不能说明尺寸或物理参数准确。"
+  ],
+  "previousModel": "Seed3D 2.0",
+  "comparison": {
+    "capability": "重点是多视图和单个部件的可编辑性。",
+    "access": "官方已发布演示，未核实普遍自助访问、可下载权重及本地部署许可，保守标注受限。",
+    "cost": "未核实公开统一单价及同条件前代成本。",
+    "evidence": "仅有官方示例和厂商组织的评测，未取得独立同条件数据。"
+  },
+  "sources": [
+    {
+      "title": "字节 Seed · Seed3D 3.0",
+      "url": "https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "date": "2026-12-14"
+    }
+  ]
+}
