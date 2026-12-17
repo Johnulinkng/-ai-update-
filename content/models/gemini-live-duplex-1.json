@@ -1,0 +1,74 @@
+{
+  "id": "gemini-live-duplex-1",
+  "kind": "model-release",
+  "model": "Gemini Live Duplex 1",
+  "family": "Gemini Live",
+  "vendor": "Google DeepMind",
+  "eventDate": "2026-12-16",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-17",
+  "availability": "公开可用",
+  "sources": [
+    {
+      "title": "Google · 两款实时语音模型与测试说明",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Gemini API · 12 月 16 日变更记录",
+      "url": "https://aistudio.google.com/docs/changelog#12-16-2026",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Gemini Live Duplex 1 模型卡",
+      "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Gemini Live Duplex 1 开发文档",
+      "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1",
+      "date": "2026-12-17 查阅"
+    },
+    {
+      "title": "Google AI Studio · 计费说明",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "date": "2026-12-17 查阅"
+    },
+    {
+      "title": "Google · 全双工会话限制",
+      "url": "https://aistudio.google.com/docs/live-api/duplex#limitations",
+      "date": "2026-12-17 查阅"
+    },
+    {
+      "title": "Google · 并发与配额",
+      "url": "https://aistudio.google.com/docs/rate-limits#gemini-live-duplex-1",
+      "date": "2026-12-17 查阅"
+    }
+  ],
+  "eventType": "新模型",
+  "previousModel": "同源于 Gemini 4 Live，首款全双工分支，无同类直接前代",
+  "modalities": [
+    "连续音频输入与输出",
+    "摄像头或共享屏幕输入",
+    "文本与工具调用"
+  ],
+  "summary": "Gemini Live Duplex 1 可以在自己说话时继续听和看，区分用户在附和，还是要打断并纠正它。它适合共同看屏幕或边做边问，画面约每秒读取一帧。模型主要面向英语优化，中文应单独测试，且会话持续接收周围声音，不适合全天候常开。",
+  "changes": [
+    "在同一条连续时间线上接收语音与画面、思考和回应，不要求每次等对方完全说完。",
+    "仅支持 Live Interactions API 的 WebRTC 和 WebSocket，无法直接沿用旧的双向接口。"
+  ],
+  "useCases": [
+    "边看屏幕边讨论原型",
+    "有明确开始和结束的实时语音陪练"
+  ],
+  "limits": [
+    "画面采样较慢，可能漏掉快速变化或小字。使用时需让参与者知悉音视频采集。",
+    "免费层文档列出 1 路并发，实际以项目配额为准，断开前安静等待也可能计费。"
+  ],
+  "comparison": {
+    "capability": "Google 报告 Full-Duplex-Bench v1.5 四项平均 88.4%，包含插话、听者反馈、背景人声和旁人交谈。未提供与 Live 1 业务完成率可直接比较的数据。",
+    "access": "可通过 AI Studio 与 v1beta 接口使用，有免费及付费档。未核实可下载权重及自托管许可。",
+    "cost": "付费纯语音每分钟 0.09 美元，音视频每分钟 0.105 美元，按秒结算，推理和工具等另计。较低待机价仍为预告。",
+    "evidence": "Google 公告、模型卡及开发文档。该结果来自厂商，不能直接估计中文客服办事成功率。"
+  }
+}

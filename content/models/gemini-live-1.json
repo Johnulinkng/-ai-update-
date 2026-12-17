@@ -1,0 +1,64 @@
+{
+  "id": "gemini-live-1",
+  "kind": "model-release",
+  "model": "Gemini Live 1",
+  "family": "Gemini Live",
+  "vendor": "Google DeepMind",
+  "eventDate": "2026-12-16",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-17",
+  "availability": "公开可用",
+  "sources": [
+    {
+      "title": "Google · 两款实时语音模型与测试说明",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Gemini API · 12 月 16 日变更记录",
+      "url": "https://aistudio.google.com/docs/changelog#12-16-2026",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Gemini Live 1 模型卡",
+      "url": "https://deepmind.google/models/model-cards/gemini-live-1/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "Gemini Live 1 开发文档",
+      "url": "https://aistudio.google.com/docs/models/gemini-live-1",
+      "date": "2026-12-17 查阅"
+    },
+    {
+      "title": "Google AI Studio · 计费说明",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "date": "2026-12-17 查阅"
+    }
+  ],
+  "eventType": "版本迭代",
+  "previousModel": "Gemini 4 Live",
+  "modalities": [
+    "语音、文本、图像和视频输入",
+    "语音与文本输出",
+    "工具调用"
+  ],
+  "summary": "Gemini Live 1 面向多语言语音助手，可以边说边查询、按多个步骤办理业务。Google 报告语音任务完成率从前一代的 79.2% 升到 88.0%，这比单看说话是否自然更贴近客服需求。它仍以轮流说话为主，打断、方言和业务系统出错时的表现要另测。",
+  "changes": [
+    "提供 70 多种语言和 2,000 多种预设音色，可按任务调整后台思考强度。",
+    "支持浏览器直接通过 WebRTC 连接，原有双向 WebSocket 接口仍可用。"
+  ],
+  "useCases": [
+    "多语言语音客服",
+    "查询和修改订单前的交互确认"
+  ],
+  "limits": [
+    "厂商测试不能替代真实工单验收。工具结果错误仍可能影响最终回答。",
+    "实时交互接口要求关闭持久存储，断线后的恢复有时限。"
+  ],
+  "comparison": {
+    "capability": "Google 在 Tau-Bench 3.0 Voice 中报告较前代提高 8.8 个百分点。未查到相同条件的独立复测。",
+    "access": "稳定版 gemini-live-1 可在 AI Studio 和 API 使用，提供免费及付费档。Gemini 4 Live 暂未宣布停用日期，未核实可下载权重。",
+    "cost": "新旧语音输入和输出均按每百万音频 token 3 和 12 美元计。Live 1 每分钟音频输入约 0.005 美元，输出约 0.018 美元，文字、画面与其他服务另计。",
+    "evidence": "以 12 月 16 日正式发布公告和 API 日志定日，厂商报告的多步任务完成率不能和全双工听说得分横比。"
+  }
+}

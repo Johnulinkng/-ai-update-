@@ -1,23 +1,23 @@
 {
   "id": "current",
   "kind": "model-comparison",
-  "checkedAt": "2026-12-12",
+  "checkedAt": "2026-12-17",
   "takeaways": [
     {
       "title": "AA 更新终端任务的验收规则",
       "body": "11 月 24 日发布的 Intelligence Index v5.0.2 把同一批 66 道终端题切到新版验证器，并重评 FrontierCode-AA 2.0 的既有尝试。11 月 25 日实读八个精确型号，六款的终端显示分有变化。该更新涉及评测口径，模型版本和运行档位须另外核对。"
     },
     {
-      "title": "GPT-6.2 两款已有独立成绩",
-      "body": "11 月 18 日核实，LiveBench 在原 11 月 6 日目录内新增 GPT-6.2 Astra 与 Sol，均为 Max；AA 也已有同名 Max 成绩。当时核实的九个 LiveBench 型号中，Astra 的 LiveBench Coding 更高，Fable 的长程 Agentic 与 AA 仓库修改更高；运行预算不同，不能据此建立统一能力排名。"
+      "title": "12 月换题，旧分数留在旧版",
+      "body": "LiveBench 12 月 16 日版收录 31 行，编程题难度上调，设计评分也有变化。GPT-6.2 Sol 仍有成绩，GPT-6.2 Astra 只在此前的 11 月版有记录。跨版对照请勿把旧成绩当作新版实测。"
     },
     {
-      "title": "正式版已有同名成绩，Preview 继续独立",
-      "body": "11 月 17 日核实，正式 qwen4-max 已有 LiveBench Xhigh 与 AA Xhigh 成绩。LiveBench 的目录版本仍为 11 月 6 日，新增行不是新版本；Preview 仍缺可核实的独立成绩，不沿用正式版或前代分数。"
+      "title": "Qwen4-Max 和预览版分开看",
+      "body": "正式版在 12 月这套题里推理表现突出，修复代码和连续操作是另外两种考验。独立机构尚未在这里列出对应的预览版成绩，空白项继续保留。"
     },
     {
-      "title": "写代码要看任务类型",
-      "body": "LiveBench 的代码修复中，Astra 91.9% 略高于 Carbon 91.0%；AA 的复杂代码库修改中 Fable 48.8% 更高。先用自己的仓库和验收测试选择。"
+      "title": "修代码和做长任务，领先者不同",
+      "body": "同一版里，GPT-6.3 Astra 的代码修复得分较高，Claude Fable 5.2 和 Gemini 4 Neon 在长程任务上更突出。前者考能否修好指定问题，后者还要求多轮修改时守住已有功能。"
     },
     {
       "title": "长任务与终端操作有不同结果",
@@ -43,7 +43,7 @@
     },
     {
       "modelId": "gemini-4-carbon",
-      "verdict": "LiveBench Coding 高于 Fable、略低于 Astra；AA 终端任务高于本页其他已评分型号，AA 难推理与代码库修改低于 Fable。",
+      "verdict": "LiveBench 12 月 16 日版 · High 档，编程 83.3，长程任务 71.8，推理 90.6。同版修代码高于 Fable，长程任务低于 Fable。",
       "official": "官方资料沿用此前已核实记录；本轮未重核规格页。Google 将 Carbon 面向付费 API 和企业扩大开放。Anthropic 发布表也列出 Carbon 的代码成绩，但使用 Medium 档，与 Fable 的 Xhigh 档有差异。",
       "figures": [
         {
@@ -65,12 +65,20 @@
         {
           "title": "Anthropic 发布对照表",
           "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "claude-fable-5-2",
-      "verdict": "本轮长程 Agentic、AA 仓库修改和难推理更高，LiveBench Coding 与 AA 终端任务低于 Carbon。",
+      "verdict": "LiveBench 12 月 16 日版 · Xhigh 档，编程 79.2，长程任务 82.9，推理 88.8。长程任务表现突出，修代码低于 Carbon。",
       "official": "官方资料沿用此前已核实记录；本轮未重核规格页。Anthropic 报告同为 Xhigh 的 FrontierCode 2.0 从前代 32.4% 提升至 49.1%。这是发布方测试，测试名与 AA 的自有版本也需分别核对。",
       "figures": [
         {
@@ -88,12 +96,20 @@
         {
           "title": "Anthropic 发布与测试",
           "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "gemini-4-hydrogen",
-      "verdict": "新收录的执行型型号，LiveBench 使用 Xhigh，产品默认 High。比较费用与速度时要一并核对思考档位。",
+      "verdict": "LiveBench 12 月 16 日版 · Xhigh 档，编程 68.6，长程任务 61.8，推理 88.6。产品默认档和此处测试档位有差异。",
       "official": "官方资料沿用此前已核实记录；本轮未重核规格页。Google 将 Hydrogen 用于日常编程、工具执行和验证，并提供与 Carbon 协作的 Orchestrator。发布方终端测试使用 Terminal-Bench 4.1，与原 AA 快照的 4.0 需要按版本阅读。",
       "figures": [],
       "sources": [
@@ -104,12 +120,20 @@
         {
           "title": "Hydrogen 模型卡",
           "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "qwen4-max",
-      "verdict": "正式 qwen4-max 已核实 LiveBench 与 AA 同名成绩，均为 Xhigh。LiveBench Coding 69.8%、长程 Agentic 46.6%、Reasoning 92.2%；AA 的对应任务分数分别为 26.5%、47.5%、44.9%（v5.0.2），题集不同，应分别阅读。 11 月 20 日同目录源数据将长程项从 47.5% 修订为 46.6%，未披露修订原因，不解释为模型本身退步。",
+      "verdict": "LiveBench 12 月 16 日版 · Xhigh 档，编程 47.1，长程任务 46.6，推理 92.2。推理与修代码的差距较大，建议拿自己的仓库验证。 历史资料（旧版 LiveBench 与原日期的 AA 记录）如下。正式 qwen4-max 已核实 LiveBench 与 AA 同名成绩，均为 Xhigh。LiveBench Coding 69.8%、长程 Agentic 46.6%、Reasoning 92.2%；AA 的对应任务分数分别为 26.5%、47.5%、44.9%（v5.0.2），题集不同，应分别阅读。 11 月 20 日同目录源数据将长程项从 47.5% 修订为 46.6%，未披露修订原因，不解释为模型本身退步。",
       "official": "官方资料沿用此前已核实记录；本轮未重核规格页。正式版支持百万上下文、图像与视频输入和工具任务。新加坡标准输入与输出单价较 Qwen3.8-Max 均降 25%；这是厂商规格与定价。下方性能成绩来自独立榜单，网页核实日不代表评测运行日。",
       "figures": [],
       "sources": [
@@ -136,12 +160,20 @@
         {
           "title": "LiveBench 同名条目 CSV",
           "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "gpt-6-2-astra",
-      "verdict": "LiveBench Max 的 Coding 91.9%、长程 Agentic 70.8%、Reasoning 91.6%。AA Max 的代码库修改为 45.4%，Terminal-Bench 4.1 64.6%，高于 Sol；长程 Agentic 与 AA 仓库修改仍低于 Fable。",
+      "verdict": "12 月 16 日版没有 GPT-6.2 Astra 成绩。以下为 11 月 6 日版的历史对照。LiveBench Max 的 Coding 91.9%、长程 Agentic 70.8%、Reasoning 91.6%。AA Max 的代码库修改为 45.4%，Terminal-Bench 4.1 64.6%，高于 Sol；长程 Agentic 与 AA 仓库修改仍低于 Fable。",
       "official": "官方资料沿用此前已核实记录；本轮未重核规格页。OpenAI 将 Astra 面向专业编程、研究与文档任务，提供约 105 万上下文。标准输入与输出价格较 GPT-6 Astra 降低 20%；这是厂商规格与定价，独立成绩见下方。",
       "figures": [],
       "sources": [
@@ -160,12 +192,20 @@
         {
           "title": "LiveBench 同名条目 CSV",
           "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "gpt-6-2-sol",
-      "verdict": "LiveBench Max 的 Coding 83.7%、长程 Agentic 63.6%、Reasoning 90.6%。AA Max 的代码库修改 44.4%，Terminal-Bench 4.1 60.1%，HLE-Diamond 64.0%；这组题集结果低于 Astra，费用和延迟需另行比较。",
+      "verdict": "LiveBench 12 月 16 日版 · Max 档，编程 77.8，长程任务 63.6，推理 90.6。本次采用官方原始行，运行预算和其他模型未对齐。 历史资料（旧版 LiveBench 与原日期的 AA 记录）如下。LiveBench Max 的 Coding 83.7%、长程 Agentic 63.6%、Reasoning 90.6%。AA Max 的代码库修改 44.4%，Terminal-Bench 4.1 60.1%，HLE-Diamond 64.0%；这组题集结果低于 Astra，费用和延迟需另行比较。",
       "official": "官方资料沿用此前已核实记录；本轮未重核规格页。OpenAI 将 Sol 面向日常编程、生产工作流和多步任务，提供约 105 万上下文，标准价格沿用 GPT-6.1 Sol。多步效率改善为发布方说法，需结合实际任务验证。",
       "figures": [],
       "sources": [
@@ -184,12 +224,20 @@
         {
           "title": "LiveBench 同名条目 CSV",
           "url": "https://livebench.ai/data/20261106/table.csv"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "gemini-4-neon",
-      "verdict": "11 月 20 日 LiveBench 新增同名 Xhigh 行：Coding 89.7%、长程 Agentic 82.6%、Reasoning 89.6%。代码修复低于 Astra Max 与 Carbon High，长程任务接近 Fable Xhigh；各家档位与预算不同。AA Xhigh 的代码库修改 44.4%、Terminal-Bench 4.1 65.2%、HLE-Diamond 71.3%、应用工作流 79.3%、物理难推理 60.5%，11 月 25 日按 v5.0.2 复核；不同题集分别阅读。",
+      "verdict": "LiveBench 12 月 16 日版 · Xhigh 档，编程 79.0，长程任务 82.6，推理 89.6。长程任务与 Fable 得分接近，单次测试难以确定微小差距。",
       "official": "官方资料沿用此前已核实记录；本轮未重核规格页。Google 于 11 月 18 日发布，Gemini API 付费层正式可用，Gemini app 与 Antigravity 按 Pro／Ultra 资格逐步开放。提供 Low 至 Xhigh 思考档位和统一百万输入输出上下文；这些是厂商规格，不能代替同条件评测。",
       "figures": [],
       "sources": [
@@ -220,12 +268,20 @@
         {
           "title": "LiveBench 官网当前运行配置元数据",
           "url": "https://livebench.ai/static/js/main.393c7afc.js"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "inkling-2-mini",
-      "verdict": "11 月 24 日核实，LiveBench 11 月 6 日版已有 Mini 的精确 Xhigh 评分行，Coding 59.0%、长程 Agentic 18.9%、Reasoning 78.9%。AA 的v5.0.2 同款记录为代码库修改 15.1%、Terminal-Bench 4.1 5.6%、HLE-Diamond 15.2%、工作流 41.8%、物理推理 17.0%，effort 仍未披露。两个来源使用各自的题集与设置。",
+      "verdict": "LiveBench 12 月 16 日版 · Xhigh 档，编程 46.4，长程任务 18.9，推理 78.9。本次采用官方原始行，运行预算和其他模型未对齐。 历史资料（旧版 LiveBench 与原日期的 AA 记录）如下。11 月 24 日核实，LiveBench 11 月 6 日版已有 Mini 的精确 Xhigh 评分行，Coding 59.0%、长程 Agentic 18.9%、Reasoning 78.9%。AA 的v5.0.2 同款记录为代码库修改 15.1%、Terminal-Bench 4.1 5.6%、HLE-Diamond 15.2%、工作流 41.8%、物理推理 17.0%，effort 仍未披露。两个来源使用各自的题集与设置。",
       "official": "官方资料沿用此前已核实记录；本轮未重核规格页。11 月 20 日 Thinking Machines 发布新的 Mini 型号；本轮模型监测核实公开权重、图文输入和循环层结构。约 20GB checkpoint、百万上下文与至少 32GB 设备建议是厂商规格，长上下文运行开销另计；厂商评测与 AA 成绩分别阅读。",
       "figures": [],
       "sources": [
@@ -252,12 +308,20 @@
         {
           "title": "LiveBench 官网型号档位元数据",
           "url": "https://livebench.ai/static/js/main.099aad9b.js"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "amazon-ergo-1-0",
-      "verdict": "在 LiveBench Max 档，Ergo 的修代码、长程任务和推理分别是 84.4、43.9 和 87.7 分。AA 用另一组题测试，代码库修改 28.8%、终端操作 49.0%、高难知识推理 20.5%；精确记录没有披露思考档，两榜不能按同一预算换算。",
+      "verdict": "LiveBench 12 月 16 日版 · Max 档，编程 65.6，长程任务 43.9，推理 87.7。浏览器项为官方源表的零值，不能仅据此推断具体失败原因。 历史资料（旧版 LiveBench 与原日期的 AA 记录）如下。在 LiveBench Max 档，Ergo 的修代码、长程任务和推理分别是 84.4、43.9 和 87.7 分。AA 用另一组题测试，代码库修改 28.8%、终端操作 49.0%、高难知识推理 20.5%；精确记录没有披露思考档，两榜不能按同一预算换算。",
       "official": "AWS 模型卡将 Ergo-1.0 定位为支持长程软件任务的文本模型，可以调用工具。官方列出 100 万 token 上下文、开放权重与 Amazon 自定义许可，实际工程能力仍需按自己的仓库和工具配置验证。",
       "figures": [],
       "sources": [
@@ -280,12 +344,20 @@
         {
           "title": "AA 精确 Ergo 与 Carbon 比较",
           "url": "https://artificialanalysis.ai/models/comparisons/amazon-ergo-vs-gemini-4-carbon"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "minimax-m4",
-      "verdict": "在 AA 同一版的 Max 档，M4 的代码库修改和终端操作得分都高于 GLM-5.4，物理推理则低于后者。两款模型都叫 Max，实际计算量和费用仍可能不同。LiveBench 的 Max 档代码修复为 79.3%，长程任务为 50.9%，推理为 85.8%。",
+      "verdict": "LiveBench 12 月 16 日版 · Max 档，编程 60.2，长程任务 50.9，推理 85.8。同版长程任务高于 GLM-5.4，两者编程得分接近。 历史资料（旧版 LiveBench 与原日期的 AA 记录）如下。在 AA 同一版的 Max 档，M4 的代码库修改和终端操作得分都高于 GLM-5.4，物理推理则低于后者。两款模型都叫 Max，实际计算量和费用仍可能不同。LiveBench 的 Max 档代码修复为 79.3%，长程任务为 50.9%，推理为 85.8%。",
       "official": "MiniMax 报告 M4 支持多模态输入，最多处理 100 万个词元。其混合专家架构会让一部分参数参与每次计算，厂商列出的总参数量为 2.74 万亿，每个词元激活约 660 亿。",
       "figures": [],
       "sources": [
@@ -304,12 +376,20 @@
         {
           "title": "LiveBench 官网运行档位",
           "url": "https://livebench.ai/static/js/main.c4466d1c.js"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "glm-5-4",
-      "verdict": "AA 的 Max 档中，GLM-5.4 在物理推理题上领先 M4，换成终端操作题则落后。若主要用来改项目，优先看代码库修改与终端操作两项。LiveBench 的 Max 档代码修复为 74.5%，长程任务为 41.3%，推理为 85.2%。",
+      "verdict": "LiveBench 12 月 16 日版 · Max 档，编程 60.4，长程任务 41.3，推理 85.2。同版编程接近 M4，长程任务低于 M4。 历史资料（旧版 LiveBench 与原日期的 AA 记录）如下。AA 的 Max 档中，GLM-5.4 在物理推理题上领先 M4，换成终端操作题则落后。若主要用来改项目，优先看代码库修改与终端操作两项。LiveBench 的 Max 档代码修复为 74.5%，长程任务为 41.3%，推理为 85.2%。",
       "official": "智谱让同一组 28 层在一次计算里运行两轮，以增加处理深度。官方文档还列出视觉理解和代码工具用途，架构本身无法说明相对前代提升多少。",
       "figures": [],
       "sources": [
@@ -328,12 +408,20 @@
         {
           "title": "LiveBench 官网运行档位",
           "url": "https://livebench.ai/static/js/main.c4466d1c.js"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
     {
       "modelId": "qwen4-35b-a3b-weights",
-      "verdict": "LiveBench 测试的是 Max 档，AA 采用 Xhigh 档。在 LiveBench，代码修复得分为 77.8%，需要连续操作多步的长程任务得分为 24.7%。本地部署的工具和运行参数会影响结果，不能把榜单成绩直接当作本机表现。",
+      "verdict": "LiveBench 12 月 16 日版 · Max 档，编程 53.1，长程任务 24.7，推理 75.8。AA 的 Xhigh 与此处 Max 不能按同一成本换算。",
       "official": "官方模型卡提供后训练权重，采用 Apache 2.0 许可。托管 API 还提供内置工具，下载权重后自行部署时需要另行核对工具、推理框架和硬件设置。",
       "figures": [],
       "sources": [
@@ -352,6 +440,14 @@
         {
           "title": "LiveBench 官网运行档位",
           "url": "https://livebench.ai/static/js/main.c4466d1c.js"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
@@ -373,7 +469,7 @@
     },
     {
       "modelId": "muse-ember-1-1",
-      "verdict": "AA 在最高思考档下复测，1.1 相对初代的平均任务成本下降约 43%。知识题答对率上升，尝试回答的题目也更多，AA 记录的幻觉率由 17.4% 升至 24.2%。",
+      "verdict": "LiveBench 12 月 16 日版 · Max 档，编程 56.8，长程任务 40.1，推理 90.6。本次采用官方原始行，运行预算和其他模型未对齐。 历史资料（旧版 LiveBench 与原日期的 AA 记录）如下。AA 在最高思考档下复测，1.1 相对初代的平均任务成本下降约 43%。知识题答对率上升，尝试回答的题目也更多，AA 记录的幻觉率由 17.4% 升至 24.2%。",
       "official": "Meta 于 12 月 8 日发布 Muse Ember 1.1，支持文字、图像、音频和视频输入。厂商将代码修改、工具调用和长文档提取列为主要场景。",
       "figures": [],
       "sources": [
@@ -388,6 +484,14 @@
         {
           "title": "AA 两款精确型号的同版分项和配置",
           "url": "https://artificialanalysis.ai/models/comparisons/muse-ember-1-1-vs-solar-mini-4-5"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     },
@@ -445,7 +549,7 @@
     },
     {
       "modelId": "gpt-6-3-astra",
-      "verdict": "LiveBench Max 档长任务从 70.8 升至 74.4，浏览器操作从 93.0 升至 96.6。编程从 91.9 降至 89.1，推理从 91.6 降至 90.1。Artificial Analysis 另公布 Max 档通用指数 64。",
+      "verdict": "LiveBench 12 月 16 日版 · Max 档，编程 88.6，长程任务 74.4，推理 90.1。新版不含 GPT-6.2 Astra，不能据此计算代际提升。 历史资料（旧版 LiveBench 与原日期的 AA 记录）如下。LiveBench Max 档长任务从 70.8 升至 74.4，浏览器操作从 93.0 升至 96.6。编程从 91.9 降至 89.1，推理从 91.6 降至 90.1。Artificial Analysis 另公布 Max 档通用指数 64。",
       "official": "12 月 11 日正式发布。Responses API 支持直接输入音频与按片段处理视频，并开始测试可长时间执行任务的持续推理功能。",
       "figures": [],
       "sources": [
@@ -464,6 +568,14 @@
         {
           "title": "AA 各思考档的公布记录",
           "url": "https://artificialanalysis.ai/changelog"
+        },
+        {
+          "title": "LiveBench · 12 月 16 日版成绩",
+          "url": "https://livebench.ai/data/20261216/table.csv"
+        },
+        {
+          "title": "LiveBench · 题集与评分变动",
+          "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
     }
@@ -603,6 +715,285 @@
       "agentic": 74.4,
       "reasoning": 90.1,
       "sourceUrl": "https://livebench.ai/static/js/main.cc7b26fc.js"
+    },
+    {
+      "name": "claude-fable-5.2",
+      "version": "2026-12-16",
+      "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 79.2,
+      "agentic": 82.9,
+      "reasoning": 88.8
+    },
+    {
+      "name": "claude-haiku-5.5",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 68.8,
+      "agentic": 47.9,
+      "reasoning": 82.4
+    },
+    {
+      "name": "claude-opus-5.5",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 79.3,
+      "agentic": 72.8,
+      "reasoning": 92.2
+    },
+    {
+      "name": "claude-sonnet-5.5",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 68.7,
+      "agentic": 62.5,
+      "reasoning": 91.6
+    },
+    {
+      "name": "deepseek-v4.1-flash-1017",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 64.1,
+      "agentic": 38.8,
+      "reasoning": 89.1
+    },
+    {
+      "name": "deepseek-v4.1-flash-1214",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 67.3,
+      "agentic": 45.8,
+      "reasoning": 91.1
+    },
+    {
+      "name": "ergo-1.0",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 65.6,
+      "agentic": 43.9,
+      "reasoning": 87.7
+    },
+    {
+      "name": "gemini-4-carbon",
+      "version": "2026-12-16",
+      "configuration": "High",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 83.3,
+      "agentic": 71.8,
+      "reasoning": 90.6
+    },
+    {
+      "name": "gemini-4-hydrogen",
+      "version": "2026-12-16",
+      "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 68.6,
+      "agentic": 61.8,
+      "reasoning": 88.6
+    },
+    {
+      "name": "gemini-4-neon",
+      "version": "2026-12-16",
+      "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 79,
+      "agentic": 82.6,
+      "reasoning": 89.6
+    },
+    {
+      "name": "glm-5.3-flash",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 63.4,
+      "agentic": 20.7,
+      "reasoning": 77.6
+    },
+    {
+      "name": "glm-5.4",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 60.4,
+      "agentic": 41.3,
+      "reasoning": 85.2
+    },
+    {
+      "name": "gpt-6-luna",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 58.1,
+      "agentic": 24.7,
+      "reasoning": 81.8
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 77.7,
+      "agentic": 55.3,
+      "reasoning": 88.7
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 77.8,
+      "agentic": 63.6,
+      "reasoning": 90.6
+    },
+    {
+      "name": "gpt-6.3-astra",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 88.6,
+      "agentic": 74.4,
+      "reasoning": 90.1
+    },
+    {
+      "name": "grok-4.7",
+      "version": "2026-12-16",
+      "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 50.3,
+      "agentic": 45.3,
+      "reasoning": 82.7
+    },
+    {
+      "name": "inkling-2-mini",
+      "version": "2026-12-16",
+      "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 46.4,
+      "agentic": 18.9,
+      "reasoning": 78.9
+    },
+    {
+      "name": "inkling-2-small",
+      "version": "2026-12-16",
+      "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 69.8,
+      "agentic": 28.8,
+      "reasoning": 87.1
+    },
+    {
+      "name": "kimi-k3.1-pro",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 51,
+      "agentic": 38.7,
+      "reasoning": 91.1
+    },
+    {
+      "name": "mimo-v2.6-pro",
+      "version": "2026-12-16",
+      "configuration": "High",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 42,
+      "agentic": 36.4,
+      "reasoning": 79.6
+    },
+    {
+      "name": "minimax-m3.1-flash",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 53.7,
+      "agentic": 25.7,
+      "reasoning": 82.9
+    },
+    {
+      "name": "minimax-m4",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 60.2,
+      "agentic": 50.9,
+      "reasoning": 85.8
+    },
+    {
+      "name": "mistral-large-4-0",
+      "version": "2026-12-16",
+      "configuration": "High",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 56,
+      "agentic": 24.7,
+      "reasoning": 85.2
+    },
+    {
+      "name": "muse-ember-1.1",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 56.8,
+      "agentic": 40.1,
+      "reasoning": 90.6
+    },
+    {
+      "name": "muse-spark-1.3",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 64,
+      "agentic": 47.9,
+      "reasoning": 89.7
+    },
+    {
+      "name": "muse-wonder-1.0",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 56.9,
+      "agentic": 46.2,
+      "reasoning": 90.6
+    },
+    {
+      "name": "nemotron-super-vl-3.5-nvfp4",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 16.7,
+      "agentic": 11,
+      "reasoning": 71.7
+    },
+    {
+      "name": "nemotron-super-vl-3.5",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 33.7,
+      "agentic": 12,
+      "reasoning": 74.6
+    },
+    {
+      "name": "qwen4-35b-a3b",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 53.1,
+      "agentic": 24.7,
+      "reasoning": 75.8
+    },
+    {
+      "name": "qwen4-max",
+      "version": "2026-12-16",
+      "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.66801f8e.js",
+      "coding": 47.1,
+      "agentic": 46.6,
+      "reasoning": 92.2
     }
   ],
   "snapshots": [
@@ -862,12 +1253,12 @@
     }
   ],
   "caveats": [
-    "LiveBench 官网为 Fable 选择 Xhigh 展示，备注说明 Max 的部分分类更高。此处比较榜上配置，不将这一行当作模型能力上限。",
-    "LiveBench 的 notes.json 末尾写等权，categories.json 则给出分类权重。本页 Overall 按同目录 categories.json 的明确权重计算，重点比较分类成绩。",
+    "Fable 5.2 显示 Xhigh。官方用 11 月版的试跑解释选择该档位的原因，没有给出本版 Max 的等条件复测。各模型的思考档位和成本不同。",
+    "12 月 16 日版的分类说明与权重文件一致。长程任务权重 2，编程与设计各 1.5，其余四项各 1。空白或 n/a 跳过，官方在重试后仍无法测量的任务可能已在源表中计零。",
     "同名的 Coding、Agentic 或 Reasoning，在不同机构中对应不同题集。接近的分数也需要考虑运行次数、思考预算和费用。",
-    "LiveBench 最新目录仍为 20261106。11 月 18 日核实新增 Astra／Sol；11 月 20 日实读新增 Neon 后共 39 行，并有六个旧型号的长程 Agentic 修订，其中 Carbon 72.7→71.8、Qwen4-Max 47.5→46.6；其余分类不变，官方 notes 未解释原因。目录版本、抓取日、模型发布日与评测日分开，不能把数值修订解释为模型退步。 11 月 24 日加入 Inkling 2 Mini 与 Small 后共 41 行，原有 39 行的分类分数保持一致。 12 月 7 日复核，同一目录已有 45 行。与 12 月 4 日留存的 43 行相比，新增 MiniMax M4 和 Qwen4-35B-A3B，其余行的分类分数未变。",
+    "12 月 17 日核实新版 31 行。与 11 月版最后一次快照相比，17 个旧型号不在当前名单。编程题更难，设计评分更新，跨版总分不能用来推算能力变化。题集版本日和核实日均不代表逐条测试日。历史变更记录如下。11 月版目录为 20261106。11 月 18 日核实新增 Astra／Sol；11 月 20 日实读新增 Neon 后共 39 行，并有六个旧型号的长程 Agentic 修订，其中 Carbon 72.7→71.8、Qwen4-Max 47.5→46.6；其余分类不变，官方 notes 未解释原因。目录版本、抓取日、模型发布日与评测日分开，不能把数值修订解释为模型退步。 11 月 24 日加入 Inkling 2 Mini 与 Small 后共 41 行，原有 39 行的分类分数保持一致。 12 月 7 日复核，同一目录已有 45 行。与 12 月 4 日留存的 43 行相比，新增 MiniMax M4 和 Qwen4-35B-A3B，其余行的分类分数未变。",
     "AA 的正式 Qwen4 Max 页显示 Intelligence Index 43（v5.0.1），它是综合指标，不作为 Coding 分数；表中五项分数从同名 Xhigh 评分记录读取。",
-    "GPT-6.2 两款本页均采用榜上 Max 配置。AA 另有其他思考档位，部分单项可能更高，不混入 Max 行。",
+    "旧版 GPT-6.2 Astra 与 Sol 都用 Max 档。12 月版仅有 Sol，GPT-6.3 Astra 是独立型号。AA 的 GPT-6.2 Astra 对比页本次返回 404，保留带原日期的旧快照。",
     "Neon 的 AA Xhigh 与 Carbon High 使用不同思考档位；Neon 的 Intelligence Index 约 61 为综合指标，不当作代码分数。11 月 20 日已核实 LiveBench 的 Neon Xhigh 同名行；即使两站档位都叫 Xhigh，题集、框架与计算预算也不等同，不能直接合分。",
     "11 月 25 日实读 LiveBench 41 行、同目录权重、官网档位、SWE Verified 和 AA 八型号。LiveBench 与 SWE 源文件与昨日一致，AA 已更新为 v5.0.2；Mythos 和 GLM-5.4 的 AA 精确页与对比页均返回 404。厂商规格和 Preview 辅助线索沿用此前核实记录。",
     "Inkling 2 Mini 的 AA 精确评分记录 id 为 da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402，effort 字段为 null；显示未披露档位，不假设默认高低档。Intelligence Index 约 20 是综合指标，不作为 Coding 分数。Mini 与旧 Inkling、Inkling 2 Small 分开，不将模型或索引发布日期当逐项实验日。",
