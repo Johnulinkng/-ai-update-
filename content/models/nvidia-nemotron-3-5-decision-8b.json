@@ -1,0 +1,62 @@
+{
+  "id": "nvidia-nemotron-3-5-decision-8b",
+  "kind": "model-release",
+  "model": "Nemotron 3.5 Decision 8B",
+  "family": "Nemotron 3.5",
+  "vendor": "NVIDIA",
+  "eventDate": "2026-12-15",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-18",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本与 JSON 输入",
+    "选项、概率及评分输出"
+  ],
+  "summary": "给一张工单和几个候选部门，Decision 8B 能直接给出各选项概率，帮助系统分流。它可以逐题读材料，也可以让多道题共享一次读取。业务方能用自己的案例做后训练，但仍要测试遇到陌生问题时是否会自信地选错。",
+  "changes": [
+    "以 Nemotron Labs Diffusion 8B 为基础微调，双向读取材料，一次前向计算给候选项打分。",
+    "准确模式逐题处理，吞吐模式让多个问题复用材料。"
+  ],
+  "useCases": [
+    "工单分流",
+    "选择工具或交给人工处理"
+  ],
+  "limits": [
+    "候选选项需要事先定义。低置信度和选项之外的请求应保留人工复核。"
+  ],
+  "previousModel": "Nemotron Labs Diffusion 8B（基础检查点）",
+  "comparison": {
+    "capability": "从通用基础权重适配为结构化判断模型，未提供同条件的前代准确率对比。",
+    "access": "12 月 15 日发布两种精度的权重，仓库许可为 OpenMDW 1.1。可通过 Transformers 或推理服务部署。",
+    "cost": "BF16 权重约 16.98 GB，NVFP4 约 7.09 GB，实际显存另含推理开销。未核实统一 API 单价。",
+    "evidence": "日期按两张模型卡的 Release Date。量化版与原版的准确率和吞吐需在同一硬件上复测。"
+  },
+  "sources": [
+    {
+      "title": "NVIDIA · Decision 8B BF16 模型卡",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "date": "2026-12-18 核对"
+    },
+    {
+      "title": "NVIDIA · NVFP4 模型卡",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "date": "2026-12-18 核对"
+    },
+    {
+      "title": "BF16 文件",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/tree/main",
+      "date": "2026-12-18 核对"
+    },
+    {
+      "title": "NVFP4 文件",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/tree/main",
+      "date": "2026-12-18 核对"
+    },
+    {
+      "title": "OpenMDW 1.1 许可",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/blob/main/LICENSE",
+      "date": "2026-12-18 核对"
+    }
+  ]
+}

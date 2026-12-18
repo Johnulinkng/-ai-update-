@@ -1,0 +1,46 @@
+{
+  "id": "gemini-titanium",
+  "kind": "model-release",
+  "model": "Gemini Titanium",
+  "family": "Gemini",
+  "vendor": "Google DeepMind",
+  "eventDate": "2026-12-16",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-18",
+  "eventType": "新模型",
+  "availability": "受限访问",
+  "modalities": [
+    "代码及安全分析材料",
+    "其他输入输出规格未确认"
+  ],
+  "summary": "Google 发布面向网络防御的 Gemini Titanium，供获准的合作方检查代码、分析风险和评估修复建议。它通过 Fairwind Beacon 单独审核开放，普通 Gemini 账号不能据此认定已有使用权。现有结果主要来自厂商和合作方，尚不足以推算普通团队能节约多少审查时间。",
+  "changes": [
+    "专门面向防御团队的代码检查及修复评估。",
+    "Fairwind Beacon 对参与方设置额外审核与使用管控。"
+  ],
+  "useCases": [
+    "授权范围内的安全审查与修复复核"
+  ],
+  "limits": [
+    "没有可核实的通用能力同条件对照，系统卡直达页本轮不可读。"
+  ],
+  "previousModel": "Gemini 通用系列，未确认直接前代型号",
+  "comparison": {
+    "capability": "面向防御流程的专用分支，不参与通用编程榜比较。",
+    "access": "仅限获批合作方。未核实公开下载权重或通用自托管许可。",
+    "cost": "未核实统一公开价格或可比较的前代费用。",
+    "evidence": "按 Google 12 月 16 日公告入档，未将厂商演示作为独立复现。"
+  },
+  "sources": [
+    {
+      "title": "Google · Gemini Titanium 与 Fairwind Beacon",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "date": "2026-12-16"
+    },
+    {
+      "title": "DeepMind · Fairwind 计划",
+      "url": "https://deepmind.google/fairwind-program/",
+      "date": "2026-12-18 核对"
+    }
+  ]
+}

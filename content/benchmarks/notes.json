@@ -1,15 +1,15 @@
 {
   "id": "current",
   "kind": "model-comparison",
-  "checkedAt": "2026-12-17",
+  "checkedAt": "2026-12-18",
   "takeaways": [
     {
       "title": "AA 更新终端任务的验收规则",
       "body": "11 月 24 日发布的 Intelligence Index v5.0.2 把同一批 66 道终端题切到新版验证器，并重评 FrontierCode-AA 2.0 的既有尝试。11 月 25 日实读八个精确型号，六款的终端显示分有变化。该更新涉及评测口径，模型版本和运行档位须另外核对。"
     },
     {
-      "title": "12 月换题，旧分数留在旧版",
-      "body": "LiveBench 12 月 16 日版收录 31 行，编程题难度上调，设计评分也有变化。GPT-6.2 Sol 仍有成绩，GPT-6.2 Astra 只在此前的 11 月版有记录。跨版对照请勿把旧成绩当作新版实测。"
+      "title": "两款 Mistral 5 预览版加入同一套题",
+      "body": "12 月 18 日核对，12 月 16 日版从 31 行增至 33 行，之前 31 行分数未变。Nano 和 Flash 测试都用 Max，默认调用档位为 High。编程和设计的评分规则已变，不能直接与 11 月版比较。"
     },
     {
       "title": "Qwen4-Max 和预览版分开看",
@@ -994,6 +994,24 @@
       "coding": 47.1,
       "agentic": 46.6,
       "reasoning": 92.2
+    },
+    {
+      "name": "mistral-5-flash",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.384a6c5b.js",
+      "coding": 66.3,
+      "agentic": 46.3,
+      "reasoning": 91.6
+    },
+    {
+      "name": "mistral-5-nano",
+      "version": "2026-12-16",
+      "configuration": "Max",
+      "sourceUrl": "https://livebench.ai/static/js/main.384a6c5b.js",
+      "coding": 61.5,
+      "agentic": 39.5,
+      "reasoning": 90.1
     }
   ],
   "snapshots": [
@@ -1256,7 +1274,7 @@
     "Fable 5.2 显示 Xhigh。官方用 11 月版的试跑解释选择该档位的原因，没有给出本版 Max 的等条件复测。各模型的思考档位和成本不同。",
     "12 月 16 日版的分类说明与权重文件一致。长程任务权重 2，编程与设计各 1.5，其余四项各 1。空白或 n/a 跳过，官方在重试后仍无法测量的任务可能已在源表中计零。",
     "同名的 Coding、Agentic 或 Reasoning，在不同机构中对应不同题集。接近的分数也需要考虑运行次数、思考预算和费用。",
-    "12 月 17 日核实新版 31 行。与 11 月版最后一次快照相比，17 个旧型号不在当前名单。编程题更难，设计评分更新，跨版总分不能用来推算能力变化。题集版本日和核实日均不代表逐条测试日。历史变更记录如下。11 月版目录为 20261106。11 月 18 日核实新增 Astra／Sol；11 月 20 日实读新增 Neon 后共 39 行，并有六个旧型号的长程 Agentic 修订，其中 Carbon 72.7→71.8、Qwen4-Max 47.5→46.6；其余分类不变，官方 notes 未解释原因。目录版本、抓取日、模型发布日与评测日分开，不能把数值修订解释为模型退步。 11 月 24 日加入 Inkling 2 Mini 与 Small 后共 41 行，原有 39 行的分类分数保持一致。 12 月 7 日复核，同一目录已有 45 行。与 12 月 4 日留存的 43 行相比，新增 MiniMax M4 和 Qwen4-35B-A3B，其余行的分类分数未变。",
+    "12 月 18 日同版新增两款 Mistral 5 预览版，现有 33 行。以下为历史记录。12 月 17 日核实新版 31 行。与 11 月版最后一次快照相比，17 个旧型号不在当前名单。编程题更难，设计评分更新，跨版总分不能用来推算能力变化。题集版本日和核实日均不代表逐条测试日。历史变更记录如下。11 月版目录为 20261106。11 月 18 日核实新增 Astra／Sol；11 月 20 日实读新增 Neon 后共 39 行，并有六个旧型号的长程 Agentic 修订，其中 Carbon 72.7→71.8、Qwen4-Max 47.5→46.6；其余分类不变，官方 notes 未解释原因。目录版本、抓取日、模型发布日与评测日分开，不能把数值修订解释为模型退步。 11 月 24 日加入 Inkling 2 Mini 与 Small 后共 41 行，原有 39 行的分类分数保持一致。 12 月 7 日复核，同一目录已有 45 行。与 12 月 4 日留存的 43 行相比，新增 MiniMax M4 和 Qwen4-35B-A3B，其余行的分类分数未变。",
     "AA 的正式 Qwen4 Max 页显示 Intelligence Index 43（v5.0.1），它是综合指标，不作为 Coding 分数；表中五项分数从同名 Xhigh 评分记录读取。",
     "旧版 GPT-6.2 Astra 与 Sol 都用 Max 档。12 月版仅有 Sol，GPT-6.3 Astra 是独立型号。AA 的 GPT-6.2 Astra 对比页本次返回 404，保留带原日期的旧快照。",
     "Neon 的 AA Xhigh 与 Carbon High 使用不同思考档位；Neon 的 Intelligence Index 约 61 为综合指标，不当作代码分数。11 月 20 日已核实 LiveBench 的 Neon Xhigh 同名行；即使两站档位都叫 Xhigh，题集、框架与计算预算也不等同，不能直接合分。",
