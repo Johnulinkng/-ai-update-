@@ -1,15 +1,15 @@
 {
   "id": "current",
   "kind": "model-comparison",
-  "checkedAt": "2026-12-18",
+  "checkedAt": "2026-12-19",
   "takeaways": [
     {
       "title": "AA 更新终端任务的验收规则",
       "body": "11 月 24 日发布的 Intelligence Index v5.0.2 把同一批 66 道终端题切到新版验证器，并重评 FrontierCode-AA 2.0 的既有尝试。11 月 25 日实读八个精确型号，六款的终端显示分有变化。该更新涉及评测口径，模型版本和运行档位须另外核对。"
     },
     {
-      "title": "两款 Mistral 5 预览版加入同一套题",
-      "body": "12 月 18 日核对，12 月 16 日版从 31 行增至 33 行，之前 31 行分数未变。Nano 和 Flash 测试都用 Max，默认调用档位为 High。编程和设计的评分规则已变，不能直接与 11 月版比较。"
+      "title": "同为 Xhigh，Helium 做长任务进步更大",
+      "body": "12 月 19 日核对，12 月 16 日版已收录 34 行。从 Gemini 4 Hydrogen 到 Helium，长任务 61.8 → 72，编程 68.6 → 73.8，推理 88.6 → 90.2。数据分析和设计得分略降。"
     },
     {
       "title": "Qwen4-Max 和预览版分开看",
@@ -578,6 +578,52 @@
           "url": "https://livebench.ai/data/20261216/notes.json"
         }
       ]
+    },
+    {
+      "modelId": "gemini-helium",
+      "verdict": "两家第三方都测到终端或长程任务改善，工作流表现接近。AA 和 LiveBench 题目不同，只看各自的同档对照。",
+      "official": "Google 披露默认 High 档，内部编程测试中 Medium 档的估算成本较前代低 20% 至 30%。下列数据来自 AA 于 12 月 18 日公布的 v5.1，顺序为 Helium 对 Hydrogen，12 月 19 日核对，具体运行日未披露。",
+      "figures": [
+        {
+          "label": "Terminal-Bench 4.1",
+          "value": "61.6% 对 55.1%",
+          "configuration": "AA v5.1 · 两款均为 Xhigh"
+        },
+        {
+          "label": "FrontierCode-AA 2.0",
+          "value": "40.2% 对 39.0%",
+          "configuration": "AA v5.1 · 两款均为 Xhigh"
+        },
+        {
+          "label": "HLE-Diamond",
+          "value": "64.7% 对 58.8%",
+          "configuration": "AA v5.1 · 两款均为 Xhigh"
+        },
+        {
+          "label": "AutomationBench-AA",
+          "value": "85.2% 对 85.4%",
+          "configuration": "AA v5.1 · 两款均为 Xhigh"
+        },
+        {
+          "label": "FrontierPhysics",
+          "value": "20.1% 对 14.8%",
+          "configuration": "AA v5.1 · 两款均为 Xhigh"
+        }
+      ],
+      "sources": [
+        {
+          "title": "AA 同档对照",
+          "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen"
+        },
+        {
+          "title": "AA 版本变更",
+          "url": "https://artificialanalysis.ai/changelog"
+        },
+        {
+          "title": "Google 发布说明",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ]
     }
   ],
   "livebenchConfigurations": [
@@ -1012,6 +1058,15 @@
       "coding": 61.5,
       "agentic": 39.5,
       "reasoning": 90.1
+    },
+    {
+      "name": "gemini-helium",
+      "version": "2026-12-16",
+      "configuration": "Xhigh",
+      "sourceUrl": "https://livebench.ai/static/js/main.40fb2f5f.js",
+      "coding": 73.8,
+      "agentic": 72,
+      "reasoning": 90.2
     }
   ],
   "snapshots": [
@@ -1274,13 +1329,13 @@
     "Fable 5.2 显示 Xhigh。官方用 11 月版的试跑解释选择该档位的原因，没有给出本版 Max 的等条件复测。各模型的思考档位和成本不同。",
     "12 月 16 日版的分类说明与权重文件一致。长程任务权重 2，编程与设计各 1.5，其余四项各 1。空白或 n/a 跳过，官方在重试后仍无法测量的任务可能已在源表中计零。",
     "同名的 Coding、Agentic 或 Reasoning，在不同机构中对应不同题集。接近的分数也需要考虑运行次数、思考预算和费用。",
-    "12 月 18 日同版新增两款 Mistral 5 预览版，现有 33 行。以下为历史记录。12 月 17 日核实新版 31 行。与 11 月版最后一次快照相比，17 个旧型号不在当前名单。编程题更难，设计评分更新，跨版总分不能用来推算能力变化。题集版本日和核实日均不代表逐条测试日。历史变更记录如下。11 月版目录为 20261106。11 月 18 日核实新增 Astra／Sol；11 月 20 日实读新增 Neon 后共 39 行，并有六个旧型号的长程 Agentic 修订，其中 Carbon 72.7→71.8、Qwen4-Max 47.5→46.6；其余分类不变，官方 notes 未解释原因。目录版本、抓取日、模型发布日与评测日分开，不能把数值修订解释为模型退步。 11 月 24 日加入 Inkling 2 Mini 与 Small 后共 41 行，原有 39 行的分类分数保持一致。 12 月 7 日复核，同一目录已有 45 行。与 12 月 4 日留存的 43 行相比，新增 MiniMax M4 和 Qwen4-35B-A3B，其余行的分类分数未变。",
+    "12 月 19 日同版增至 34 行，原有 33 行分数保持不变。12 月 18 日核对，12 月 16 日版从 31 行增至 33 行，之前 31 行分数未变。Nano 和 Flash 测试都用 Max，默认调用档位为 High。编程和设计的评分规则已变，不能直接与 11 月版比较。 12 月 17 日核实新版 31 行。与 11 月版最后一次快照相比，17 个旧型号不在当前名单。编程题更难，设计评分更新，跨版总分不能用来推算能力变化。题集版本日和核实日均不代表逐条测试日。历史变更记录如下。11 月版目录为 20261106。11 月 18 日核实新增 Astra／Sol；11 月 20 日实读新增 Neon 后共 39 行，并有六个旧型号的长程 Agentic 修订，其中 Carbon 72.7→71.8、Qwen4-Max 47.5→46.6；其余分类不变，官方 notes 未解释原因。目录版本、抓取日、模型发布日与评测日分开，不能把数值修订解释为模型退步。 11 月 24 日加入 Inkling 2 Mini 与 Small 后共 41 行，原有 39 行的分类分数保持一致。 12 月 7 日复核，同一目录已有 45 行。与 12 月 4 日留存的 43 行相比，新增 MiniMax M4 和 Qwen4-35B-A3B，其余行的分类分数未变。",
     "AA 的正式 Qwen4 Max 页显示 Intelligence Index 43（v5.0.1），它是综合指标，不作为 Coding 分数；表中五项分数从同名 Xhigh 评分记录读取。",
     "旧版 GPT-6.2 Astra 与 Sol 都用 Max 档。12 月版仅有 Sol，GPT-6.3 Astra 是独立型号。AA 的 GPT-6.2 Astra 对比页本次返回 404，保留带原日期的旧快照。",
     "Neon 的 AA Xhigh 与 Carbon High 使用不同思考档位；Neon 的 Intelligence Index 约 61 为综合指标，不当作代码分数。11 月 20 日已核实 LiveBench 的 Neon Xhigh 同名行；即使两站档位都叫 Xhigh，题集、框架与计算预算也不等同，不能直接合分。",
     "11 月 25 日实读 LiveBench 41 行、同目录权重、官网档位、SWE Verified 和 AA 八型号。LiveBench 与 SWE 源文件与昨日一致，AA 已更新为 v5.0.2；Mythos 和 GLM-5.4 的 AA 精确页与对比页均返回 404。厂商规格和 Preview 辅助线索沿用此前核实记录。",
     "Inkling 2 Mini 的 AA 精确评分记录 id 为 da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402，effort 字段为 null；显示未披露档位，不假设默认高低档。Intelligence Index 约 20 是综合指标，不作为 Coding 分数。Mini 与旧 Inkling、Inkling 2 Small 分开，不将模型或索引发布日期当逐项实验日。",
-    "AA v5.0.2 的 Terminal-Bench 4.1 与 4.0 保留 66 道题的任务集，验证器版本已更新。FrontierCode-AA 2.0 名称沿用，评审工具也有更新。前后两版数字变动须结合判分变化理解。"
+    "12 月 18 日 AA 发布 v5.1，物理题改为 FrontierPhysics，工作流评测更新至 AutomationBench-AA 1.5，GDP.pdf 更新至 1.1。此处表格保留旧版快照，Helium 的新版对照单独列在模型解读中。AA v5.0.2 的 Terminal-Bench 4.1 与 4.0 保留 66 道题的任务集，验证器版本已更新。FrontierCode-AA 2.0 名称沿用，评审工具也有更新。前后两版数字变动须结合判分变化理解。"
   ],
   "additionalEvidence": [
     {

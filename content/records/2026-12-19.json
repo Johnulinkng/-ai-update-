@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-19",
+  "title": "AI 观察室日报｜Gemini Helium 长任务涨了 10.2 分，为什么账单未必更低？",
+  "subtitle": "两张独立考卷看新旧 Gemini，再看实时语音、本地模型和厨房机器人。选 AI 时，值得多问一句，人还要替它收多少尾？",
+  "tags": [
+    "Gemini Helium",
+    "实时多模态",
+    "开放权重",
+    "Agent",
+    "机器人",
+    "评测"
+  ],
+  "summary": [
+    "同样开到 Xhigh，LiveBench 上 Helium 的长任务从前代的 61.8 提升到 72.0，编程提高 5.2 分，推理提高 1.6 分。两代标准单价相同，省钱要靠少写、少重试。",
+    "GPT-Live-1.2 能一边说话一边观察手机画面，Free 和 Go 默认的 Quip 只听声音。本地部署则可关注 Meta 的多模态模型、NVIDIA 的编程模型和腾讯的生成加速组件。",
+    "厨房里的机器人就算完成了自己的动作，也可能让人多等几分钟。COOK-E 把人替它纠错和等待的代价一起算了进去。"
+  ],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "同样的单价，跑完一件事要花多少？",
+      "kicker": "01 / GEMINI HELIUM",
+      "items": [
+        {
+          "title": "先看同一张考卷，长任务涨幅比推理更大",
+          "label": "第三方评测",
+          "body": "Google 于 12 月 18 日发布 Gemini Helium，接替 Gemini 4 Hydrogen。12 月 19 日核对 LiveBench 2.0 的 12 月 16 日版，两款均用 Xhigh，长任务从 61.8 升到 72.0，编程从 68.6 升到 73.8，推理从 88.6 升到 90.2。按官方权重计算，总分从 75.43 升到 80.92，但数据分析从 83.2 降到 81.9，设计从 77.8 降到 76.0。",
+          "meaning": "如果工作是读需求、改代码、再跑测试，值得优先试新模型。如果最常做的是分析表格，可以先拿一份有标准答案的旧表复测。",
+          "limit": "同一版榜单从 33 行增到 34 行，新增一行不改变题集日期。两个 Xhigh 也不代表耗时、计算量相同。",
+          "sources": [
+            {
+              "title": "Google · Introducing Gemini Helium",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+              "date": "2026-12-18"
+            },
+            {
+              "title": "LiveBench 2.0 · 12 月 16 日版原始分项",
+              "url": "https://livebench.ai/data/20261216/table.csv",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "LiveBench · 同版分类和总分权重",
+              "url": "https://livebench.ai/data/20261216/categories.json",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "LiveBench · 当次运行档位元数据",
+              "url": "https://livebench.ai/static/js/main.40fb2f5f.js",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "站内档案 · Gemini Helium",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=gemini-helium",
+              "date": "档案导航"
+            },
+            {
+              "title": "站内档案 · Gemini 4 Hydrogen",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=gemini-4-hydrogen",
+              "date": "档案导航"
+            }
+          ]
+        },
+        {
+          "title": "为什么免费层能试，接到产品里还要算账？",
+          "label": "官方费率与厂商测试",
+          "body": "两代标准 API 每百万输入和输出 token 分别都收 1.50 和 7.50 美元，思考也计入输出。Google 在内部编程测试中估计，Helium 用 Medium 档可节约 20% 至 30% 的成本，默认档则是 High。用一份输入 10 万、输出 2 万 token 的任务来算，两代都要 0.30 美元，若输出减半，账单才会降至 0.225 美元。",
+          "meaning": "接入前给两代模型相同的任务，记录通过验收的次数、总账单、人工修正时间。用总账单除以成功次数，失败的尝试也计入成本。",
+          "limit": "算例仅考虑标准输入输出，未算缓存和外部工具。厂商的降幅不保证在自己的项目上重现。",
+          "sources": [
+            {
+              "title": "Google · 标准费率与免费层",
+              "url": "https://aistudio.google.com/docs/pricing#gemini-helium",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "Google · Introducing Gemini Helium",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+              "date": "2026-12-18"
+            },
+            {
+              "title": "Google AI Studio · Gemini API 更新",
+              "url": "https://aistudio.google.com/docs/changelog#12-18-2026",
+              "date": "2026-12-18"
+            }
+          ]
+        },
+        {
+          "title": "换一套评测，终端操作变强，应用工作流几乎持平",
+          "label": "第三方评测",
+          "body": "Artificial Analysis 在 12 月 18 日公布 v5.1。两代同开 Xhigh，Hydrogen 到 Helium 的 Terminal-Bench 4.1 从 55.1% 升到 61.6%，但 AutomationBench-AA 从 85.4% 到 85.2%，只差 0.2 个百分点。新版把物理题换成 FrontierPhysics，也更新了工作流和文档任务。",
+          "meaning": "会在终端操作工具，未必就能更顺利地跨应用走完整个流程。选型时先看题目是否接近自己的日常工作。",
+          "limit": "没有重复运行的误差范围，不能据此判定微小差异有意义。本站保留 v5.0.2 历史快照，新对照单列，不拼成跨版本排名。",
+          "sources": [
+            {
+              "title": "Artificial Analysis · Helium 与 Hydrogen 各思考档位",
+              "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "Artificial Analysis · v5.1 变更与新结果",
+              "url": "https://artificialanalysis.ai/changelog",
+              "date": "2026-12-18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breakthroughs",
+      "title": "能看着你操作的语音助手，和只听声音的版本",
+      "kicker": "02 / LIVE VIDEO",
+      "items": [
+        {
+          "title": "说话途中换一根线，它能跟上吗？",
+          "label": "产品发布与系统卡",
+          "body": "12 月 18 日，OpenAI 发布 GPT-Live-1.2，能在说话时继续处理麦克风和摄像头画面，例如你把镜头移到另一个接口时，它可以跟着调整提示。Plus、Pro、Business 和 Enterprise 在 iOS 与 Android 上可分享视频或屏幕，Free 和 Go 默认的 1.2 Quip 只支持音频。开发者使用标准版 API，活跃会话纯音频每分钟 0.05 美元，分享视频时 0.07 美元。",
+          "meaning": "让它先复述画面里具体看到了什么，再请它解释下一步。它没看清时，暂停并给它一个稳定的近景。",
+          "limit": "小字、快速动作和跳过的步骤都可能被误读。后端推理和工具另计费，Quip 未开放独立 API。",
+          "sources": [
+            {
+              "title": "OpenAI · GPT-Live-1.2 发布与局限",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+              "date": "2026-12-18"
+            },
+            {
+              "title": "OpenAI · 两款语音模型的系统卡",
+              "url": "https://deploymentsafety.openai.com/gpt-live-1-2/alignment",
+              "date": "2026-12-18"
+            },
+            {
+              "title": "OpenAI · GPT-Live-1.2 会话计费",
+              "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "站内档案 · GPT-Live-1.2",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=gpt-live-1-2",
+              "date": "档案导航"
+            },
+            {
+              "title": "站内档案 · GPT-Live-1.2 Quip",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=gpt-live-1-2-quip",
+              "date": "档案导航"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "想在本地跑，先分清三种不同用途",
+      "kicker": "03 / OPEN WEIGHTS",
+      "items": [
+        {
+          "title": "看图读视频，先确认运行软件也会看",
+          "label": "开放权重与预发布",
+          "body": "Meta 的 Muse Glimmer 1.5 30B 沿用稠密架构，支持长文档、图片和视频，BF16 权重约 59.55 GB，采用 Apache 2.0 许可。北京时间 12 月 19 日，llama.cpp 的 b13489 预发布版补上该模型的图像、视频处理与格式转换支持。",
+          "meaning": "先用一张有清楚标签的截图和一段短视频做测试。仅能加载文字权重，不能说明图像管道能用。",
+          "limit": "模型卡只标 12 月，19 日为本站首次核实权重的日期。预发布版仍要验证兼容性，官方前后代对照的思考档位也不同。",
+          "sources": [
+            {
+              "title": "Meta · Muse Glimmer 1.5 模型卡",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "llama.cpp · b13489 预发布说明",
+              "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13489",
+              "date": "2026-12-19"
+            },
+            {
+              "title": "站内档案 · Muse Glimmer 1.5",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=muse-glimmer-1-5",
+              "date": "档案导航"
+            }
+          ]
+        },
+        {
+          "title": "练编程，为什么还要搭近百万个任务和环境？",
+          "label": "厂商研究与后训练",
+          "body": "12 月 18 日，NVIDIA 公布 Cascade-3，沿用 Cascade 2 的底座，准备近百万个环境和任务，让模型真正执行操作再根据结果练习。它还让教师模型针对学生自己的尝试给出指导。按模型卡，运行时每步约用 30 亿参数，全部权重文件仍约 63.16 GB。",
+          "meaning": "可以把训练理解成在练习仓库里接单，再跑测试验收。选设备时还得把完整权重、上下文缓存一起考虑。",
+          "limit": "权重适用 OpenMDW 1.1。论文级训练细节待补，不能单独把提升归功于任务数量。",
+          "sources": [
+            {
+              "title": "NVIDIA Research · Nemotron-Labs Cascade-3",
+              "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+              "date": "2026-12-18"
+            },
+            {
+              "title": "NVIDIA · Cascade-3 训练方式、评测与部署",
+              "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "站内档案 · Cascade-3",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=nemotron-labs-cascade-3-30b-a3b",
+              "date": "档案导航"
+            }
+          ]
+        },
+        {
+          "title": "让小模型打草稿，一次验收 4 个片段意味着什么？",
+          "label": "厂商测试与开放权重",
+          "body": "12 月 19 日首次核实腾讯针对 Qwen4-35B-A3B 的 DSpine2 权重。小模型一次猜七个后续片段，再交给主模型检查。腾讯用八类共 3,000 条提示测试，平均每次验证接收 4.02 个 token，其中还含主模型额外给出的一个。",
+          "meaning": "对已经部署指定主模型的团队，值得实测长文生成能省下几秒。只想下载一个聊天模型的读者可以跳过。",
+          "limit": "起草和验证本身也花时间，4.02 不能直接当作加速倍数。草稿权重为 Apache 2.0，主模型许可另查，确切开放日未确认。",
+          "sources": [
+            {
+              "title": "腾讯 · DSpine2 草稿模型与验收长度",
+              "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "腾讯 · DSpine 推理代码与适配说明",
+              "url": "https://github.com/Tencent/DSpine",
+              "date": "2026-12-19 核对"
+            },
+            {
+              "title": "站内档案 · DSpine2",
+              "url": "https://johnulinkng.github.io/-ai-update-/?view=models&model=tencent-dspine2-qwen4-35b-a3b-b8",
+              "date": "档案导航"
+            }
+          ]
+        },
+        {
+          "title": "让助手知道工具该怎么用，Python 项目升级要看版本",
+          "label": "正式版发布",
+          "body": "北京时间 12 月 19 日，MCP Python SDK 2.4.0 正式发布，服务端可以把操作说明和工具一起提供，客户端可列出并读取这些说明。新版也允许在请求发出及接收时检查或拒绝请求，便于把操作边界写进应用。",
+          "meaning": "以生成报表为例，可以公开工具的使用步骤，同时在应用里检查操作是否符合约定。",
+          "limit": "新版停止支持 Python 3.10。读取操作说明并不能保证每步都会执行正确，升级后仍要做兼容性测试。",
+          "sources": [
+            {
+              "title": "MCP Python SDK · v2.4.0 发布说明",
+              "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+              "date": "2026-12-19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "真正的帮忙，要看人少做了什么",
+      "kicker": "04 / HUMAN–ROBOT TEAMS",
+      "items": [
+        {
+          "title": "厨房里多了一个帮手，怎么反而更慢？",
+          "label": "论文预印本 · 作者实验",
+          "body": "Jin Hyeon Kim 等人于 12 月 16 日提交 COOK-E，设计五项需要轮流用器具、并行操作或把握时机的厨房任务。作者发现，在所测仿真和实物环境里，人机团队平均不如单人，机械臂占住工作区、响应慢和拿错物品都会让人返工。论文还指出，即便机器人一直不动，人也可能独自做完，光看完成率就会误判。",
+          "meaning": "下次测编程助手，可以记录人等了多久、接手改了几次、最后一共省下几分钟。",
+          "limit": "仿真中的搭档包含状态引擎和视觉语言模型，不能代替真实用户。五项厨房任务的结果也不能直接外推到所有机器人。",
+          "sources": [
+            {
+              "title": "COOK-E · 原论文与表 3",
+              "url": "https://arxiv.org/html/2612.27404v1",
+              "date": "2026-12-16"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "思考档位",
+      "explanation": "模型回答前可用的推理力度。档位越高，可能花更多时间和输出额度。"
+    },
+    {
+      "term": "全双工",
+      "explanation": "双方可以同时收发信息。这里指助手说话时还能继续听，标准版还可以继续看。"
+    },
+    {
+      "term": "投机解码",
+      "explanation": "让小模型先猜几个后续片段，再由主模型一次检查多个候选。"
+    },
+    {
+      "term": "开放权重",
+      "explanation": "可以按许可取得训练好的参数。能否拿到训练数据和复现完整训练过程，还要分别核实。"
+    }
+  ]
+}

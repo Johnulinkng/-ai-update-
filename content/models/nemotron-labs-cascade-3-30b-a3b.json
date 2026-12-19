@@ -1,0 +1,57 @@
+{
+  "id": "nemotron-labs-cascade-3-30b-a3b",
+  "kind": "model-release",
+  "model": "Nemotron-Labs Cascade-3-30B-A3B",
+  "family": "Nemotron Cascade",
+  "vendor": "NVIDIA",
+  "eventDate": "2026-12-18",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-19",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入与输出",
+    "工具调用"
+  ],
+  "summary": "NVIDIA 保留 Cascade 2 的基础模型，给新版本准备了近百万个任务和环境，让它练习修改软件、使用终端和制作前端。每生成一步只动用约 30 亿参数，仍要存下完整模型。官方提供权重和 vLLM 部署示例，详细训练报告尚待发布，现有结果主要来自厂商测试。",
+  "changes": [
+    "以 Nemotron 3 Nano 30B-A3B Base 为底座，分阶段强化学习，并让模型针对自己的解题过程接受多领域教师指导。",
+    "厂商报告 DeepSWE v1.1 为 55.4，不能把该数字移入 SWE-bench Verified 榜单。"
+  ],
+  "useCases": [
+    "在隔离的开发环境里评估自动修复和命令行操作。"
+  ],
+  "limits": [
+    "公开模型卡展示了多组不同任务，不能在不同题集之间直接减分。",
+    "官方项目页表示完整技术报告待发布。"
+  ],
+  "previousModel": "Nemotron-Cascade 2",
+  "comparison": {
+    "capability": "相同底座上扩大了编程实践环境。模型卡未提供可直接比较的数据来量化相对 Cascade 2 的净提升。",
+    "access": "13 个权重分片可取，适用 OpenMDW 1.1。模型卡提供 vLLM 启动方式。",
+    "cost": "权重约 63.16 GB，推理还需缓存和运行空间，未核实统一托管费率。",
+    "evidence": "官方研究页和模型卡属于同一证据链，未取得独立同档复测。"
+  },
+  "sources": [
+    {
+      "title": "NVIDIA Research · Nemotron-Labs Cascade-3",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "NVIDIA · Cascade-3 训练方式、评测与部署",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "date": "2026-12-19 核对"
+    },
+    {
+      "title": "NVIDIA · 公开文件清单",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/main",
+      "date": "2026-12-19 核对"
+    },
+    {
+      "title": "OpenMDW 1.1 许可",
+      "url": "https://openmdw.ai/license/1-1/",
+      "date": "2026-12-19 核对"
+    }
+  ]
+}

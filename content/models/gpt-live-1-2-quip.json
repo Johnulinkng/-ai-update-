@@ -1,0 +1,44 @@
+{
+  "id": "gpt-live-1-2-quip",
+  "kind": "model-release",
+  "model": "GPT-Live-1.2 Quip",
+  "family": "GPT-Live",
+  "vendor": "OpenAI",
+  "eventDate": "2026-12-18",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-19",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "语音输入与输出"
+  ],
+  "summary": "GPT-Live-1.2 Quip 是 ChatGPT 免费版与 Go 的默认语音模型，可以一边听你说话一边回答。OpenAI 表示新版更能听懂多语言指令，适合练口语或随时打断补充条件。它只处理音频，不支持同日发布的标准版那样看实时画面，也没有可供开发者调用的独立 API。",
+  "changes": [
+    "延续双向音频，厂商报告改善多语言理解和指令遵循。"
+  ],
+  "useCases": [
+    "口语对练、语音问答和中途修正需求。"
+  ],
+  "limits": [
+    "不提供实时视觉输入，不能复用标准版的视频测试结果。"
+  ],
+  "previousModel": "GPT-Live-1.1 Quip",
+  "comparison": {
+    "capability": "厂商描述了多语言和指令遵循改进，系统卡称两代 Quip 的安全评测表现大致相当。",
+    "access": "通过 ChatGPT Free 和 Go 使用，未提供独立 API 或公开权重。",
+    "cost": "随相应套餐使用，没有可对照的独立 API 单价。",
+    "evidence": "官方发布与同日系统卡属于同一证据链。独立同条件评测未提供可直接比较的数据。"
+  },
+  "sources": [
+    {
+      "title": "OpenAI · GPT-Live-1.2 发布与局限",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "OpenAI · 两款语音模型的系统卡",
+      "url": "https://deploymentsafety.openai.com/gpt-live-1-2/alignment",
+      "date": "2026-12-18"
+    }
+  ]
+}

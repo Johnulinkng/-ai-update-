@@ -1,0 +1,83 @@
+{
+  "id": "gemini-helium",
+  "kind": "model-release",
+  "model": "Gemini Helium",
+  "family": "Gemini",
+  "vendor": "Google",
+  "eventDate": "2026-12-18",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-19",
+  "eventType": "版本迭代",
+  "availability": "公开可用",
+  "modalities": [
+    "文本、图片、音频、视频与文档输入",
+    "文本输出"
+  ],
+  "summary": "Google 推出接替 Gemini 4 Hydrogen 的 Helium，可调五档思考深度，适合把查资料、改代码和核验结果拆开并行执行。两代同用 Xhigh 时，LiveBench 长任务提高 10.2 分，数据分析略降。默认用 High，实际开销要看完成任务用了多少输入、输出和重试。",
+  "changes": [
+    "支持约 100 万 token 上下文，单次请求默认上限为 64K，可按需配置。",
+    "默认按片长选择视频处理方式。PDF 默认使用页面图像，另取文字层会计入相应费用。"
+  ],
+  "useCases": [
+    "把多个模块分给不同助手检查，再统一跑测试。",
+    "归纳长视频与文档中的关键内容。"
+  ],
+  "limits": [
+    "相同档位名称不保证相同耗时或用量。",
+    "Google 的成本降幅来自内部编程测试，不能套用于所有任务。"
+  ],
+  "previousModel": "Gemini 4 Hydrogen",
+  "comparison": {
+    "capability": "LiveBench 12 月 16 日版同为 Xhigh，长任务从 61.8 到 72.0，编程从 68.6 到 73.8，推理从 88.6 到 90.2。",
+    "access": "Google AI Studio 与 Gemini API 免费和付费层均可用，未见官方公开权重。",
+    "cost": "两代标准价均为每百万 token 输入 1.50 美元、输出 7.50 美元，思考计入输出。",
+    "evidence": "第三方 LiveBench 与 AA 分开比较。AA v5.1 同档终端任务从 55.1% 到 61.6%，工作流从 85.4% 到 85.2%。"
+  },
+  "sources": [
+    {
+      "title": "Google · Introducing Gemini Helium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Google AI Studio · Gemini API 更新",
+      "url": "https://aistudio.google.com/docs/changelog#12-18-2026",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Google · 标准费率与免费层",
+      "url": "https://aistudio.google.com/docs/pricing#gemini-helium",
+      "date": "2026-12-19 核对"
+    },
+    {
+      "title": "Google · 模态与规格",
+      "url": "https://aistudio.google.com/docs/models/gemini-helium",
+      "date": "2026-12-19 核对"
+    },
+    {
+      "title": "LiveBench 2.0 · 12 月 16 日版原始分项",
+      "url": "https://livebench.ai/data/20261216/table.csv",
+      "date": "2026-12-19 核对"
+    },
+    {
+      "title": "LiveBench · 同版分类和总分权重",
+      "url": "https://livebench.ai/data/20261216/categories.json",
+      "date": "2026-12-19 核对"
+    },
+    {
+      "title": "LiveBench · 当次运行档位元数据",
+      "url": "https://livebench.ai/static/js/main.40fb2f5f.js",
+      "date": "2026-12-19 核对"
+    },
+    {
+      "title": "Artificial Analysis · Helium 与 Hydrogen 各思考档位",
+      "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-gemini-4-hydrogen",
+      "date": "2026-12-19 核对"
+    },
+    {
+      "title": "Artificial Analysis · v5.1 变更与新结果",
+      "url": "https://artificialanalysis.ai/changelog",
+      "date": "2026-12-18"
+    }
+  ]
+}
