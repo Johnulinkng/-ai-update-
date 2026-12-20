@@ -1,0 +1,44 @@
+{
+  "id": "inkling-interaction",
+  "kind": "model-release",
+  "model": "Inkling Interaction",
+  "family": "Inkling 2",
+  "vendor": "Thinking Machines Lab",
+  "eventDate": "2026-12-17",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-20",
+  "eventType": "新模型",
+  "availability": "研究预览",
+  "modalities": [
+    "实时语音输入与输出",
+    "视频输入",
+    "工具调用"
+  ],
+  "summary": "Inkling Interaction 可以一边听你补充条件，一边调用工具，把费时的推理交给后台。相比 5 月的研究预览，新版将每秒音频片段数减半，在相同预算内能用更多语音训练。美国成年用户可限量免费试用，开发接口先向合作方开放，连续依赖很多步的任务仍容易出错。",
+  "changes": [
+    "按 200 毫秒一段协调说话、倾听和工具操作，音频编码频率从 20 Hz 降到 10 Hz。",
+    "属于 Inkling 2 家族，总参数约 4100 亿，每步激活约 116 亿。"
+  ],
+  "useCases": [
+    "对话中边说明边改图表。",
+    "在获得接口权限的环境中测试语音和工具同时工作。"
+  ],
+  "limits": [
+    "长链条调用有时会失败。即使已经听懂意图，也可能等人说完才开始检索。",
+    "体验页不开放 MCP 工具接入，部分功能在手机上不可用。"
+  ],
+  "previousModel": "2026 年 5 月的 Interaction Models 研究预览",
+  "comparison": {
+    "capability": "厂商称相同 token 预算下可用约 1.5 倍音频训练，不能换算成响应提速。独立同条件评测未提供可直接比较的数据。",
+    "access": "美国 18 岁及以上用户验证支付方式后可用 Playground，API 先给部分合作方，其他开发者可登记等候。未核实有公开权重。",
+    "cost": "发布时体验页每天最多免费使用 15 次，每次最长 6 分钟。未核实通用 API 价格。",
+    "evidence": "以官方发布中的架构、使用条件和已知限制为据。演示不能代表任意场景下的成功率。"
+  },
+  "sources": [
+    {
+      "title": "Thinking Machines Lab · Introducing Inkling Interaction",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "date": "2026-12-17"
+    }
+  ]
+}

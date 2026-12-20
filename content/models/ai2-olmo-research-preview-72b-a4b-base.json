@@ -1,0 +1,56 @@
+{
+  "id": "ai2-olmo-research-preview-72b-a4b-base",
+  "kind": "model-release",
+  "model": "Olmo Research Preview 72B-A4B Base",
+  "family": "Olmo",
+  "vendor": "Ai2",
+  "eventDate": "2026-12-20",
+  "dateBasis": "首次核实日",
+  "checkedAt": "2026-12-20",
+  "eventType": "新模型",
+  "availability": "研究预览",
+  "modalities": [
+    "英文文本输入与输出"
+  ],
+  "summary": "Ai2 提供下一代 Olmo 基础模型的受限研究预览。它用约 726 亿参数存储知识，每处理一个片段只调用其中约 41 亿参数，适合研究模型学到了什么。本站于 12 月 20 日首次核实申请入口与权重目录，首发日未确认，现阶段需人工审核，不能直接用于商业产品。",
+  "changes": [
+    "约 14 万亿 token 预训练，40 层里有 35 层线性注意力和 5 层完整注意力。",
+    "当前导出版本上下文上限为 8192 个 token，面向基础模型研究。"
+  ],
+  "useCases": [
+    "按预览条款开展非商业评测和可解释性研究。"
+  ],
+  "limits": [
+    "不能公开转发预览权重，使用和成果分享须符合预览条款。",
+    "官方尚未公布安全评测，基础模型也未必能按聊天指令回答。"
+  ],
+  "previousModel": "Olmo 3 系列，未指明与这一规模一一对应的前代",
+  "comparison": {
+    "capability": "当前档案说明了混合注意力和稀疏激活方式。与前代未提供可直接比较的数据。",
+    "access": "模型卡和目录可读，三个 BF16 分片受人工审批限制，未下载权重。官方预计 2027 年初开放，时间与最终条款仍待确认。",
+    "cost": "合格的非商业研究者可免费申请。权重约 145 GB，官方验证的服务配置使用 4 张 80 GB H100，设备与运行费用自理。",
+    "evidence": "根据 Ai2 公开预览条款和仓库元数据核对。仓库建立、文件改动与本站核实日都不能当作正式发布日期。"
+  },
+  "sources": [
+    {
+      "title": "Ai2 · Olmo 72B-A4B Base 模型卡与预览条款",
+      "url": "https://huggingface.co/allenai/Olmo-Research-Preview-72B-A4B-Base",
+      "date": "2026-12-20 核对"
+    },
+    {
+      "title": "Ai2 · 文件目录与访问状态",
+      "url": "https://huggingface.co/api/models/allenai/Olmo-Research-Preview-72B-A4B-Base/tree/main",
+      "date": "2026-12-20 核对"
+    },
+    {
+      "title": "Ai2 · Olmo 前代与训练背景",
+      "url": "https://allenai.org/blog/google-cloud-neurips",
+      "date": "2026-12-10"
+    },
+    {
+      "title": "Ai2 · 访问申请入口",
+      "url": "https://allenai.org/olmoresearchpreview",
+      "date": "2026-12-20 核对"
+    }
+  ]
+}
