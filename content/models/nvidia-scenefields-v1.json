@@ -1,0 +1,73 @@
+{
+  "id": "nvidia-scenefields-v1",
+  "kind": "model-release",
+  "model": "SceneFields v1",
+  "family": "SceneFields",
+  "vendor": "NVIDIA",
+  "eventDate": "2026-12-21",
+  "dateBasis": "首次核实日",
+  "checkedAt": "2026-12-21",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "同步校正的双目彩色图像",
+    "视差、深度、对象与机械臂分割"
+  ],
+  "summary": "SceneFields v1 把双目测距、物体识别和机械臂轮廓分割交给同一个约 1200 万参数的网络。配套程序把连续观测拼成一张三维地图，抓取时看物体细节，规划路线时估计离障碍物多远。本站在 12 月 21 日首次核实约 49 MB 的权重可下载，公开首日未确认。",
+  "changes": [
+    "共享一套视觉特征，避免每项任务都单独读一次图。",
+    "网络逐对处理左右相机的画面，跨时间保存场景的是配套建图程序。抓取所需的表面细节与避障距离场可以分别设置精度。"
+  ],
+  "useCases": [
+    "让机械臂为桌面物品生成候选抓取位置。",
+    "更新工作台地图，供路径规划程序查询周边障碍物。"
+  ],
+  "limits": [
+    "需要同步并校正的双目输入。论文只报告指定设备和任务的结果，不能据此保证在其他环境中的速度或避障可靠性。",
+    "12 月 12 日的文件提交与 12 月 20 日的说明更新按仓库 UTC 时间记录。两者都不能单独证明转为公开的日期。"
+  ],
+  "previousModel": "首版，未列出直接前代",
+  "comparison": {
+    "capability": "作者报告单个网络同时测距与分割，未提供可直接比较的数据来判断相对前代的提升。",
+    "access": "已核实 scenefields-model.pt 可公开下载，权重适用 NVIDIA Open Model License。另有建图代码，不能据此推定所有训练材料都公开。",
+    "cost": "单个权重文件约 49 MB，官方示例使用 Linux 和支持 CUDA 的设备，可选 TensorRT。未核实托管单价，实际成本还包括相机和推理设备。",
+    "evidence": "作者测试在 RTX 5090 上处理 848×480 输入时，网络推理中位数为 4.12 毫秒。实机从图像就绪到距离场更新平均 9.73 毫秒，使用 RTX 6000 Ada，不能相减估算各步骤耗时。"
+  },
+  "sources": [
+    {
+      "title": "SceneFields · 作者预印本",
+      "url": "https://arxiv.org/abs/2612.23382",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "NVIDIA · 两段测速使用的设备和输入",
+      "url": "https://research.nvidia.com/labs/lpr/scenefields/",
+      "date": "2026-12-21 核对"
+    },
+    {
+      "title": "NVIDIA · SceneFields v1 模型卡",
+      "url": "https://huggingface.co/nvidia/scenefields",
+      "date": "2026-12-21 核对"
+    },
+    {
+      "title": "权重文件与大小",
+      "url": "https://huggingface.co/nvidia/scenefields/tree/main",
+      "date": "2026-12-21 核对"
+    },
+    {
+      "title": "仓库提交记录 · 上传与说明更新",
+      "url": "https://huggingface.co/nvidia/scenefields/commits/main",
+      "date": "2026-12-21 核对"
+    },
+    {
+      "title": "NVIDIA Open Model License 原文",
+      "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/license-agreements/enterprise-software/nvidia-open-model-license-agreements-24-10-2025.pdf",
+      "date": "2026-12-21 核对"
+    },
+    {
+      "title": "NVlabs · 感知和建图代码",
+      "url": "https://github.com/NVlabs/scenefields",
+      "date": "2026-12-21 核对"
+    }
+  ]
+}
