@@ -1,0 +1,41 @@
+{
+  "id": "voxtral-3-1-preview",
+  "kind": "model-release",
+  "model": "Voxtral 3.1",
+  "family": "Voxtral",
+  "vendor": "Mistral AI",
+  "eventDate": "2026-12-21",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-22",
+  "eventType": "版本迭代",
+  "availability": "研究预览",
+  "modalities": [
+    "音频",
+    "文本"
+  ],
+  "summary": "Voxtral 3.1 把语音任务拆成四款预览模型，两款离线转写支持 54 种语言并区分说话人。实时版可检测一句话是否讲完，语音合成版提供 43 种预设声音。",
+  "changes": [
+    "Voxtral 3.1 把语音任务拆成四款预览模型，两款离线转写支持 54 种语言并区分说话人",
+    "实时版可检测一句话是否讲完，语音合成版提供 43 种预设声音"
+  ],
+  "useCases": [
+    "给会议录音分角色生成字幕"
+  ],
+  "limits": [
+    "厂商所称低于半秒指实时转写，网络和后续生成会增加等待时间。"
+  ],
+  "previousModel": "Voxtral 3",
+  "comparison": {
+    "capability": "Voxtral 3.1 把语音任务拆成四款预览模型，两款离线转写支持 54 种语言并区分说话人",
+    "access": "Mistral API 和 AI Studio 公开预览，未确认可下载权重。",
+    "cost": "每分钟美元价为 Mini 离线 0.0035、Small 离线 0.004、实时 0.008。合成每百万字符 13 美元，未核实前代同口径价格。",
+    "evidence": "厂商发布资料，未核实同条件独立复测。"
+  },
+  "sources": [
+    {
+      "title": "Mistral AI · Voxtral 3.1 发布说明",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "date": "2026-12-21"
+    }
+  ]
+}

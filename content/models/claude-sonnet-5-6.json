@@ -1,0 +1,42 @@
+{
+  "id": "claude-sonnet-5-6",
+  "kind": "model-release",
+  "model": "Claude Sonnet 5.6",
+  "family": "Claude Sonnet",
+  "vendor": "Anthropic",
+  "eventDate": "2026-12-21",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-22",
+  "eventType": "版本迭代",
+  "availability": "逐步开放",
+  "modalities": [
+    "文本",
+    "图像",
+    "代码"
+  ],
+  "summary": "Sonnet 在 Terminal-Bench 4.1 从 68.8% 降至 67.9%，在科学研究版 0.1 却从 59.9% 升至 74.9%。厂商也报告它在中等推理档的 FrontierCode 2.0 上从 15% 升至 47%。",
+  "changes": [
+    "Sonnet 在 Terminal-Bench 4.1 从 68.8% 降至 67.9%，在科学研究版 0.1 却从 59.9% 升至 74.9%",
+    "厂商也报告它在中等推理档的 FrontierCode 2.0 上从 15% 升至 47%"
+  ],
+  "useCases": [
+    "批量复核报告和修复缺陷"
+  ],
+  "limits": [
+    "不同任务涨跌方向不一，0.9 个百分点的差距未确认具有统计显著性。"
+  ],
+  "previousModel": "Claude Sonnet 5.5",
+  "comparison": {
+    "capability": "Sonnet 在 Terminal-Bench 4.1 从 68.8% 降至 67.9%，在科学研究版 0.1 却从 59.9% 升至 74.9%",
+    "access": "Claude API，Claude Duet 正逐步上线。未核实公开权重。",
+    "cost": "单位价格不变。FrontierCode 中档每次尝试由 0.37 升至 0.59 美元。",
+    "evidence": "厂商发布资料，未核实同条件独立复测。"
+  },
+  "sources": [
+    {
+      "title": "Anthropic · Claude Sonnet 5.6 发布说明",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "date": "2026-12-21"
+    }
+  ]
+}

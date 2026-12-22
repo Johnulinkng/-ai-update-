@@ -1,0 +1,40 @@
+{
+  "id": "gpt-ada-system-card",
+  "kind": "model-release",
+  "model": "GPT-Ada",
+  "family": "GPT",
+  "vendor": "OpenAI",
+  "eventDate": "2026-12-21",
+  "dateBasis": "材料更新日",
+  "checkedAt": "2026-12-22",
+  "eventType": "系统卡更新",
+  "availability": "受限访问",
+  "modalities": [
+    "对话文本"
+  ],
+  "summary": "OpenAI 在 Astra 系统卡附录里披露 GPT-Ada 的企业邀请预览和内部部署评估。受邀企业接触的用户群和使用场景有限，厂商预计其对话分布会与大众产品不同。",
+  "changes": [
+    "OpenAI 在 Astra 系统卡附录里披露 GPT-Ada 的企业邀请预览和内部部署评估",
+    "受邀企业接触的用户群和使用场景有限，厂商预计其对话分布会与大众产品不同"
+  ],
+  "useCases": [
+    "企业评估受邀预览范围"
+  ],
+  "limits": [
+    "没有同条件公开对照，不推断对普通用户的表现。"
+  ],
+  "previousModel": "GPT-6.3 Astra（系统卡主文）",
+  "comparison": {
+    "capability": "OpenAI 在 Astra 系统卡附录里披露 GPT-Ada 的企业邀请预览和内部部署评估",
+    "access": "OpenAI 及云合作伙伴邀请部分企业试用。",
+    "cost": "未核实公开价格或权重。",
+    "evidence": "日期对应系统卡文件，模型首发日未据此推定。"
+  },
+  "sources": [
+    {
+      "title": "OpenAI · GPT-Ada 系统卡",
+      "url": "https://deploymentsafety.openai.com/gpt-ada",
+      "date": "2026-12-21"
+    }
+  ]
+}

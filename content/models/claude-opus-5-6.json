@@ -1,0 +1,42 @@
+{
+  "id": "claude-opus-5-6",
+  "kind": "model-release",
+  "model": "Claude Opus 5.6",
+  "family": "Claude Opus",
+  "vendor": "Anthropic",
+  "eventDate": "2026-12-21",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-22",
+  "eventType": "版本迭代",
+  "availability": "逐步开放",
+  "modalities": [
+    "文本",
+    "图像",
+    "代码"
+  ],
+  "summary": "Anthropic 在 Terminal-Bench 4.1 的终端编程测试中报告，Opus 从 69.2% 提升至 73.0%。在 FrontierCode 2.0 的中等推理档，得分从 31% 升到 56%，每次尝试还更便宜。",
+  "changes": [
+    "Anthropic 在 Terminal-Bench 4.1 的终端编程测试中报告，Opus 从 69.2% 提升至 73.0%",
+    "在 FrontierCode 2.0 的中等推理档，得分从 31% 升到 56%，每次尝试还更便宜"
+  ],
+  "useCases": [
+    "审查跨文件代码改动并运行测试"
+  ],
+  "limits": [
+    "两套题的难度和计费方式不同，不能把分数相加。"
+  ],
+  "previousModel": "Claude Opus 5.5",
+  "comparison": {
+    "capability": "Anthropic 在 Terminal-Bench 4.1 的终端编程测试中报告，Opus 从 69.2% 提升至 73.0%",
+    "access": "Claude API，Claude Duet 正逐步上线。未核实公开权重。",
+    "cost": "每单位文本价格与前代相同，任务总价随用量变化。",
+    "evidence": "厂商发布资料，未核实同条件独立复测。"
+  },
+  "sources": [
+    {
+      "title": "Anthropic · Claude Opus 5.6 发布说明",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "date": "2026-12-21"
+    }
+  ]
+}
