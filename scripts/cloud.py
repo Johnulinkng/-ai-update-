@@ -66,8 +66,9 @@ def candidates(day, feeds, vendors, prior):
         if not stamp or not title or not url: return
         try: date=daystamp(stamp)
         except (ValueError, TypeError, OverflowError): return
-        if not 0 <= (day-date).days < 7 or key in prior or url in prior: return
+        if not 0 <= (day-date).days < 7 or key in prior or url.rstrip('/') in prior: return
         if key in pool or not url.startswith('https://'): return
+        if kind=='paper' and not re.fullmatch(r'\d{4}\.\d{4,5}',key):return
         title=text(title)[:170]
         if not title or re.search(r'cryptanaly|malware|exploit|jailbreak|offensive cyber|pathogen',title,re.I): return
         pool[key]=dict(title=title,url=url,date=str(date),kind=kind,body=text(body)[:4200],extra=extra)
@@ -85,6 +86,10 @@ def candidates(day, feeds, vendors, prior):
                 if re.search('model|research|introducing|gpt|gemini|learning|agent|benchmark',x['title'] or '',re.I):
                     offer(x['link'],x['title'],x['link'],x['pubDate'],'official',x['description'])
     if day==TODAY:
+        from headlines import announcements
+        for title,url,date,body in announcements(vendors,day,fetch):
+            if url.rstrip('/') not in prior:
+                offer(url,title,url,date+'T00:00:00+08:00','official',body,True)
         known={norm(read(p)['model']) for p in (CONTENT/'models').glob('*.json')}
         for vendor in vendors:
             for x in vendor.get('models',[]):
@@ -131,6 +136,7 @@ def original(x,day):
         x['date']=str(TODAY)
     elif x['kind']=='official':
         if day!=TODAY:raise ValueError('no historical page snapshot')
+        if x.get('extra') is True:return body
         raw=fetch(x['url'].rstrip('/')+'/')
         body=text(' '.join(re.findall(r'<p\b[^>]*>(.*?)</p>',raw,re.S|re.I)))
     elif day!=TODAY:raise ValueError('no historical release snapshot')
@@ -192,13 +198,21 @@ def daily(day,preview=False):
     if target.exists() and not preview:return
     old=sorted(p for p in target.parent.glob('*.json') if p.stem<str(day))
     prior=' '.join(p.read_text() for p in old[-30:])+' '+' '.join(p.read_text() for p in (CONTENT/'models').glob('*.json'))
-    pool=candidates(day,read('discovery.json.tmp'),read('models.json.tmp'),prior)
+    feeds=read('discovery.json.tmp')
+    if day<TODAY:
+        for offset in range(4):
+            name=str(day-dt.timedelta(days=offset))
+            if any(f['source']=='hf-'+name and f.get('items') for f in feeds):continue
+            try:
+                papers=json.loads(fetch('https://huggingface.co/api/daily_papers?date='+name))
+                feeds.append(dict(source='hf-'+name,items=[p['paper'] for p in papers]))
+            except Exception as exc:print(name,type(exc).__name__)
+    pool=candidates(day,feeds,read('models.json.tmp'),prior)
     items=[]
-    used=set()
     print('Candidates',len(pool),day,flush=True)
     for x in pool:
         kind=x['kind']
-        if kind in used and len(set(y['kind'] for y in pool)-used)>0 and len(items)>=2:continue
+        if sum(i['label']==LABELS[kind] for i in items)>=2:continue
         try:
             body=original(x,day)
             x['body']=body
@@ -212,7 +226,6 @@ def daily(day,preview=False):
                 except Exception as err:print('Model needs review',type(err).__name__)
             print('Selected',kind,x['url'],obj['title'][:55],flush=True)
             items.append(obj)
-            used.add(kind)
             if len(items)>=3:break
         except Exception as e:
             print('Skip',kind,type(e).__name__,str(e)[:70],flush=True)

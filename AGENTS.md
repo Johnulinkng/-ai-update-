@@ -1,5 +1,7 @@
 # 项目协作说明
 
+公开站启用 [GitHub Actions 日报与月报](automation/actions.md)。接手时先查看线上运行状态和最新 main，无需再为公开站注册本地调度。以下本地任务适用于人工补充和原站维护。
+
 ## 换电脑或让其他 AI 接手
 
 先读 [更新与迁移手册](automation/README.md)。安装 Node.js 22.18+ 或 24，运行 `npm ci`，再用 `npm run plan:daily` 或 `npm run plan:monthly` 查看当前任务。提示词、信息源与定时规则在 [automation](automation/)。默认支持只用 GitHub 更新公开站。
