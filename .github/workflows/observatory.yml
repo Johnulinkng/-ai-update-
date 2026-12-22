@@ -2,12 +2,18 @@ name: AI Observatory
 on:
   push:
     branches: [cloud-editor]
+    paths: ['scripts/cloud.py', 'scripts/start-editor.sh']
 permissions:
   contents: read
 jobs:
   preview:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [daily, monthly]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -17,7 +23,13 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run check:update
+      - if: matrix.edition == 'daily'
+        run: |
+          python3 scripts/discover.py &
+          pid=$!
+          python3 scripts/scan-models.py > scan.tmp
+          wait "$pid"
       - run: bash scripts/start-editor.sh
-      - run: |
-          curl -fsS http://127.0.0.1:11434/api/generate -d '{"model":"qwen3:4b-instruct","prompt":"用一句中文解释什么是模型评测","stream":false,"options":{"num_predict":80}}' | jq -e '[.response,.eval_count,.eval_duration]'
+      - run: python3 -u scripts/cloud.py ${{ matrix.edition }} --preview
+      - run: npm run check:update
+      - run: git diff --stat && git diff -- content | grep '^+' | head -30 || true
