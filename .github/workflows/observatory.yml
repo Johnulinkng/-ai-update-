@@ -1,0 +1,99 @@
+name: AI Observatory
+on:
+  push:
+    branches: [cloud-editor]
+  schedule:
+    # 10:00 Shanghai, including the first of each month. 13:17 repairs missed runs.
+    - cron: '0 2 * * *'
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        description: Run due editions or repair the public deployment
+        options: [due, publish, preview]
+        default: due
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: inputs.mode == 'preview' && github.ref == 'refs/heads/cloud-editor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        edition: [daily, monthly]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - if: matrix.edition == 'daily'
+        run: |
+          python3 scripts/discover.py &
+          pid=$!
+          python3 scripts/scan-models.py > scan.tmp
+          wait "$pid"
+      - run: bash scripts/start-editor.sh
+      - run: python3 -u scripts/cloud.py ${{ matrix.edition }} --preview
+      - run: npm run check:update
+      - run: git diff --stat && git diff -- content | grep '^+' | head -30 || true
+  test:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: python3 scripts/test-cloud.py
+      - run: node scripts/refresh-benchmarks.mjs
+      - run: npm run check:update
+  update:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'push' && inputs.mode != 'preview' && github.repository == 'Johnulinkng/-ai-update-' && github.event.repository.private == false
+    concurrency:
+      group: ai-observatory-writer
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Determine missing dates in Asia/Shanghai
+        id: plan
+        run: python3 scripts/cloud.py plan | tee -a "$GITHUB_OUTPUT"
+      - name: Generate missing editions and refresh public data
+        if: inputs.mode != 'publish'
+        env:
+          DAILY: ${{ steps.plan.outputs.daily }}
+          MONTHLY: ${{ steps.plan.outputs.monthly }}
+          RETRY: ${{ github.event.schedule == '17 5 * * *' }}
+        run: bash scripts/editions.sh
+      - name: Validate content and build
+        run: npm run check:update
+      - name: Publish reviewed file types and verify anonymous readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/ship.sh
+      - name: Flag incomplete editions for retry
+        run: |
+          if test -s retry.tmp; then cat retry.tmp >> "$GITHUB_STEP_SUMMARY"; exit 1; fi
