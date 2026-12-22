@@ -1,0 +1,23 @@
+name: AI Observatory
+on:
+  push:
+    branches: [cloud-editor]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check:update
+      - run: bash scripts/start-editor.sh
+      - run: |
+          curl -fsS http://127.0.0.1:11434/api/generate -d '{"model":"qwen3:4b-instruct","prompt":"用一句中文解释什么是模型评测","stream":false,"options":{"num_predict":80}}' | jq -e '[.response,.eval_count,.eval_duration]'
