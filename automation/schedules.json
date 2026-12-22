@@ -1,0 +1,16 @@
+{
+  "timezone": "Asia/Shanghai",
+  "firstDay": "2026-11-04",
+  "jobs": {
+    "daily": {
+      "name": "每日 AI 技术记录与网站同步",
+      "rrule": "RRULE:FREQ=WEEKLY;BYHOUR=10;BYMINUTE=0;BYDAY=SU,MO,TU,WE,TH,FR,SA",
+      "prompt": "请在 Johnulinkng/-ai-update- 最新 main 的独立工作树，按 AGENTS.md 和 automation/README.md 执行 npm run plan:daily 输出的全部任务。只用已授权的发布目标，分别报告验证结果。"
+    },
+    "monthly": {
+      "name": "每月 AI 技术方向复盘与网站同步",
+      "rrule": "RRULE:FREQ=MONTHLY;BYMONTHDAY=1;BYHOUR=10;BYMINUTE=0",
+      "prompt": "请在 Johnulinkng/-ai-update- 最新 main 的独立工作树，按 AGENTS.md 和 automation/README.md 执行 npm run plan:monthly 输出的全部任务。只用已授权的发布目标，分别报告验证结果。"
+    }
+  }
+}

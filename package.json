@@ -12,7 +12,12 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "validate:content": "node scripts/build-content.mjs --check",
-    "publish:pages": "node scripts/publish-pages.mjs"
+    "publish:pages": "node scripts/publish-pages.mjs",
+    "plan:daily": "node scripts/plan.mjs daily",
+    "plan:monthly": "node scripts/plan.mjs monthly",
+    "check:update": "npm run validate:content && npm run typecheck && npm run build",
+    "check:benchmarks": "node --experimental-strip-types scripts/benchmarks.mjs",
+    "verify:pages": "node scripts/verify-pages.mjs"
   },
   "dependencies": {
     "lucide-react": "1.31.0",

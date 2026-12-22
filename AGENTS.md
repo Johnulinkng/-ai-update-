@@ -1,5 +1,9 @@
 # 项目协作说明
 
+## 换电脑或让其他 AI 接手
+
+先读 [更新与迁移手册](automation/README.md)。安装 Node.js 22.18+ 或 24，运行 `npm ci`，再用 `npm run plan:daily` 或 `npm run plan:monthly` 查看当前任务。提示词、信息源与定时规则在 [automation](automation/)。默认支持只用 GitHub 更新公开站。
+
 这是 Vite 静态站。用 Node.js 22 和 `npm ci` 安装，`npm run dev` 启动本地测试，`npm run validate:content` 校验内容，`npm run typecheck` 检查类型，`npm run build` 输出 `dist/`。
 
 - 除非用户指定，部署类任务优先用 `dev` 测试。先检查 `.github/workflows/` 及已有托管流水线。生产站通过审核后的 `main` 构建，用 `npm run publish:pages` 推送静态产物到 `gh-pages`。

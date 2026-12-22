@@ -1,5 +1,9 @@
 # AI 观察室
 
+## 换电脑或让其他 AI 接手
+
+先读 [更新与迁移手册](automation/README.md)。安装 Node.js 22.18+ 或 24，运行 `npm ci`，再用 `npm run plan:daily` 或 `npm run plan:monthly` 查看当前任务。提示词、信息源与定时规则在 [automation](automation/)。默认支持只用 GitHub 更新公开站。
+
 AI 技术日报、模型迭代、研究方向和能力评测。公开版是静态网页，读者用浏览器打开即可阅读。GitHub 保存代码和公开内容，可由维护者、研究者和不同 AI 工具共同供稿。
 
 原 ChatGPT Sites 站点的日报等资料保存在云端 R2，站点的访问设置要求登录。新站从仓库里的 JSON 构建页面。维护者通过 GitHub 提交资料，访问网页的读者无需登录 ChatGPT 或获取 API 密钥。

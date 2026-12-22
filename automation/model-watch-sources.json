@@ -1,0 +1,194 @@
+{
+  "asOf": "2026-11-06",
+  "coverage": "截至北京时间2026年11月6日的一次核实，选取2026年10月7日至11月6日有重要发布或公开材料更新的6项，不代表全量榜单或实时状态。事件日采用官网标注日期，未披露时区的日期不自行换算。Kimi权重以本轮核实日入档，明确不当成当天首发；系统卡更新与新模型分开记录。对比主要来自厂商原始资料，跨模型榜单不能直接视为同条件结论。",
+  "watchSources": [
+    {
+      "vendor": "OpenAI",
+      "lastChecked": "2026-11-06",
+      "focus": "模型发布、API版本、系统卡与访问范围",
+      "sources": [
+        {
+          "title": "Research News",
+          "url": "https://openai.com/news/research/",
+          "status": "已打开核实"
+        },
+        {
+          "title": "API Changelog",
+          "url": "https://developers.openai.com/api/docs/changelog",
+          "status": "已检索核实"
+        },
+        {
+          "title": "Deployment Safety Hub",
+          "url": "https://deploymentsafety.openai.com/",
+          "status": "建议监测（本轮核实了具体系统卡，未打开首页）"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "lastChecked": "2026-11-06",
+      "focus": "Claude系列、系统卡、成本与渠道变动",
+      "sources": [
+        {
+          "title": "Models News",
+          "url": "https://www.anthropic.com/news/models",
+          "status": "已打开核实"
+        },
+        {
+          "title": "System Cards",
+          "url": "https://www.anthropic.com/system-cards",
+          "status": "建议监测（本轮未打开索引）"
+        }
+      ]
+    },
+    {
+      "vendor": "Google DeepMind",
+      "lastChecked": "2026-11-06",
+      "focus": "Gemini、Omni、Gemma及专用模型；区分GA、预览与分批开放",
+      "sources": [
+        {
+          "title": "DeepMind News",
+          "url": "https://deepmind.google/blog/",
+          "status": "已打开核实"
+        },
+        {
+          "title": "Model Cards",
+          "url": "https://deepmind.google/models/model-cards/",
+          "status": "建议监测（本轮核实了具体Omni卡，未打开总索引）"
+        }
+      ]
+    },
+    {
+      "vendor": "Meta",
+      "lastChecked": "2026-11-06",
+      "focus": "模型、开放权重、训练与推理技术",
+      "sources": [
+        {
+          "title": "AI at Meta Blog",
+          "url": "https://ai.meta.com/blog/",
+          "status": "已打开核实"
+        },
+        {
+          "title": "Meta Llama 官方HF",
+          "url": "https://huggingface.co/meta-llama",
+          "status": "建议监测（本轮未打开）"
+        }
+      ]
+    },
+    {
+      "vendor": "Mistral",
+      "lastChecked": "2026-11-06",
+      "focus": "通用与专用模型、许可、API弃用与变更",
+      "sources": [
+        {
+          "title": "Mistral News",
+          "url": "https://mistral.ai/news/",
+          "status": "已打开核实"
+        },
+        {
+          "title": "Documentation Changelog",
+          "url": "https://docs.mistral.ai/resources/changelogs",
+          "status": "建议监测（本轮未打开）"
+        }
+      ]
+    },
+    {
+      "vendor": "DeepSeek",
+      "lastChecked": "2026-11-06",
+      "focus": "官方版本、开放权重、技术报告与透明度材料",
+      "sources": [
+        {
+          "title": "Research & News",
+          "url": "https://www.deepseek.com/en/news/",
+          "status": "已打开核实"
+        },
+        {
+          "title": "DeepSeek 官方HF",
+          "url": "https://huggingface.co/deepseek-ai",
+          "status": "建议监测（本轮未打开）"
+        }
+      ]
+    },
+    {
+      "vendor": "Qwen（阿里通义）",
+      "lastChecked": "2026-11-06",
+      "focus": "文本、代码与多模态版本；模型卡、许可和实际权重文件",
+      "sources": [
+        {
+          "title": "Qwen 官方HF",
+          "url": "https://huggingface.co/Qwen",
+          "status": "已打开核实"
+        },
+        {
+          "title": "Qwen Research",
+          "url": "https://qwen.ai/research",
+          "status": "已打开但正文不可读，需其他官方渠道复核"
+        }
+      ]
+    },
+    {
+      "vendor": "Moonshot AI（月之暗面）",
+      "lastChecked": "2026-11-06",
+      "focus": "Kimi系列、长上下文、后训练与权重实际开放",
+      "sources": [
+        {
+          "title": "Kimi Research & Tech Blog",
+          "url": "https://www.kimi.ai/blog/",
+          "status": "已打开核实"
+        },
+        {
+          "title": "Moonshot 官方HF",
+          "url": "https://huggingface.co/moonshotai",
+          "status": "建议监测（本轮核实了具体K3.1 Pro仓库，未打开组织页）"
+        }
+      ]
+    },
+    {
+      "vendor": "智谱 / Z.ai",
+      "lastChecked": "2026-11-06",
+      "focus": "GLM模型、版本、模型卡与许可",
+      "sources": [
+        {
+          "title": "Z.ai 官方HF",
+          "url": "https://huggingface.co/zai-org",
+          "status": "已打开核实"
+        }
+      ],
+      "note": "本轮z.ai/blog返回404，未将其冒充可用官方更新源。"
+    },
+    {
+      "vendor": "MiniMax",
+      "lastChecked": "2026-11-06",
+      "focus": "M系列、视频与音频模型；发布预告和实际开权重分开",
+      "sources": [
+        {
+          "title": "MiniMax Research",
+          "url": "https://www.minimax.io/blog",
+          "status": "已打开核实"
+        },
+        {
+          "title": "MiniMax 官方HF",
+          "url": "https://huggingface.co/MiniMaxAI",
+          "status": "已检索核实；并打开核实M3.1 Flash具体仓库"
+        }
+      ]
+    },
+    {
+      "vendor": "字节跳动 Seed",
+      "lastChecked": "2026-11-06",
+      "focus": "Seed模型、机器人、多模态与官方开放仓库",
+      "sources": [
+        {
+          "title": "ByteDance Seed 官方HF",
+          "url": "https://huggingface.co/ByteDance-Seed",
+          "status": "已打开核实"
+        },
+        {
+          "title": "Seed Blog",
+          "url": "https://seed.bytedance.com/en/blog",
+          "status": "已打开但正文不可读，需其他官方渠道复核"
+        }
+      ]
+    }
+  ]
+}
