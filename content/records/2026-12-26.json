@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-26",
+  "title": "AI 观察室日报｜GPT-Ada 在芯片设计中实现突破性进展",
+  "subtitle": "自动整理，日期按北京时间。论文依据首版摘要，发布信息以所引官方资料为准，可能漏收。",
+  "tags": [
+    "官方发布",
+    "预印本",
+    "代码仓库"
+  ],
+  "summary": [
+    "一家芯片公司使用 GPT-Ada 设计出一个32位RISC-V处理器核心，原本需团队数周完成，现在由单人两天内完成并投入测试。",
+    "例如，用户最初要求一个角色能跳跃，后又要求增加攀爬功能，3DGameAgentBench会持续测试跳跃功能是否仍正常，同时验证新功能是否正确实现，确保修改不破坏原有功能。",
+    "例如，一家智能客服公司可使用 vLLM 0.36.0 在 Hopper GPU 上部署 Qwen4 模型，结合 FP8 KV 缓存，实现对用户语音输入的快速理解与响应，提升服务响应速度。"
+  ],
+  "glossary": [],
+  "sections": [
+    {
+      "id": "latest",
+      "title": "今天值得读的技术进展",
+      "kicker": "01 / RESEARCH",
+      "items": [
+        {
+          "title": "GPT-Ada 在芯片设计中实现突破性进展",
+          "body": "OpenAI 厂商报告称，其新模型 GPT-Ada 能够独立完成复杂芯片设计任务，尤其在高频率混合信号电路和电源受限场景下，展现出与资深工程师相当的布局与布线能力。该技术已用于优化定制芯片架构，使设计迭代速度大幅提升，适用于需要快速验证多方案的工程团队。",
+          "meaning": "一家芯片公司使用 GPT-Ada 设计出一个32位RISC-V处理器核心，原本需团队数周完成，现在由单人两天内完成并投入测试。",
+          "limit": "材料未披露该技术在不同芯片类型或实际生产环境中的稳定性、误差率或验证标准。",
+          "label": "官方发布 · 厂商说明",
+          "sources": [
+            {
+              "title": "Introducing OpenAI Voyager",
+              "url": "https://openai.com/index/voyager",
+              "date": "2026-12-21"
+            }
+          ]
+        },
+        {
+          "title": "3DGameAgentBench：基于历史需求的3D游戏代码代理测试方法",
+          "body": "3DGameAgentBench是作者提出的一种测试方法，通过追踪65个浏览器3D游戏在529个用户请求中的变化，为每个版本的构建保留完整需求历史，据此动态决定测试内容和预期结果。该方法在1525个构建版本中验证，发现即使最终请求全部通过，仍有25个版本在早期需求测试中失败，且在76次规则变更中，72次在规则生效后持续满足，表明代理对需求变更的持续响应能力。",
+          "meaning": "例如，用户最初要求一个角色能跳跃，后又要求增加攀爬功能，3DGameAgentBench会持续测试跳跃功能是否仍正常，同时验证新功能是否正确实现，确保修改不破坏原有功能。",
+          "limit": "材料未证明该方法在其他类型应用（如2D游戏或非游戏软件）中的适用性，也未披露其在不同网络环境或设备上的运行效率。",
+          "label": "预印本 · 作者摘要",
+          "sources": [
+            {
+              "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+              "url": "https://arxiv.org/abs/2612.41291v1",
+              "date": "2026-12-25"
+            }
+          ]
+        },
+        {
+          "title": "vLLM 0.36.0 支持 FP8 KV 缓存与多模态模型推理",
+          "body": "vLLM 0.36.0 版本新增对 FP8 精度的 KV 缓存支持，可在 NVIDIA Hopper 架构的 SM90 核心上通过 FlashAttention 4 实现高效注意力计算，同时兼容 AMD ROCm 和 Intel XPU 平台。该版本还集成多个多模态模型，如 Molmo3 和 SigLIP2 NaFlex，适用于需要高吞吐量和低延迟的实时语言与视觉任务。",
+          "meaning": "例如，一家智能客服公司可使用 vLLM 0.36.0 在 Hopper GPU 上部署 Qwen4 模型，结合 FP8 KV 缓存，实现对用户语音输入的快速理解与响应，提升服务响应速度。",
+          "limit": "材料未披露该技术在不同硬件配置下的实际性能衰减情况，也未提供在非标准负载或边缘设备上的验证结果。",
+          "label": "代码仓库 · 正式版",
+          "sources": [
+            {
+              "title": "vllm-project/vllm v0.36.0",
+              "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+              "date": "2026-12-25"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
