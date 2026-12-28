@@ -1,0 +1,51 @@
+{
+  "id": "kimi-k3-2-flash",
+  "kind": "model-release",
+  "model": "Kimi K3.2 Flash",
+  "family": "Kimi K3",
+  "vendor": "Moonshot AI（月之暗面）",
+  "eventDate": "2026-12-22",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-28",
+  "eventType": "新模型",
+  "availability": "逐步开放",
+  "modalities": [
+    "文本、图像与视频输入",
+    "文本输出"
+  ],
+  "previousModel": "Kimi K3.1 Pro（同系列旗舰对照）",
+  "summary": "月之暗面发布 Kimi K3 系列首款轻量高速型号 Kimi K3.2 Flash，主打速度与低成本，保留 100 万词元上下文及原生图像、视频输入能力。官方博客宣布已陆续上线 Kimi 网页、App、Kimi Work 与 Kimi Code，API 公布定价为每百万输入 0.30 美元、输出 1.20 美元，API 与开放权重计划在未来数周推出。",
+  "changes": [
+    "定位为日常高频与低延迟任务的 Flash 档模型，保留 1M 上下文窗口及图像、视频原生多模态输入。",
+    "已针对多种芯片完成适配与推理优化（官方点名华为昇腾 950DT 与平头哥真武 M890），在保持模型质量的前提下提升生成效率。",
+    "主打与旗舰 K3.1 Pro 分工协作：由 K3.1 Pro 负责整体规划与代码审查，多个 K3.2 Flash 作为子代理并行完成代码库探索、改动实现、测试验证与浏览器操作。"
+  ],
+  "useCases": [
+    "大批量文档处理、信息提取与分类等高吞吐日常任务",
+    "实时助手与浏览器自动化等对响应延迟敏感的场景",
+    "与 K3.1 Pro 组成主从多代理，承担并行子任务执行"
+  ],
+  "limits": [
+    "官方明确说明在更难的任务上 K3.1 Pro 仍然更强，且 K3.2 Flash 与其他前沿旗舰模型之间仍存在能力差距。",
+    "截至 12 月 28 日，API 尚未全面开放，moonshotai 的 Hugging Face 组织也尚未上架 K3.2 Flash 权重，参数量、架构细节与开源许可均未公布。",
+    "目前尚无独立第三方同条件评测成绩，官方博客的视觉编程样例属于厂商演示。"
+  ],
+  "comparison": {
+    "capability": "官方定位低于同系列旗舰 K3.1 Pro，强调速度、成本与并行执行效率；尚未提供与前代或竞品的独立第三方同条件对照数据。",
+    "access": "12 月 22 日起在 Kimi.ai、Kimi App、Kimi Work 和 Kimi Code 逐步推送；API 与开放权重为后续数周预告，截至 12 月 28 日未核实可下载权重。",
+    "cost": "官方公布 Kimi API 计划定价：输入 0.30 美元/百万词元，输出 1.20 美元/百万词元，缓存命中输入 0.006 美元/百万词元（比未缓存低 98%）。",
+    "evidence": "发布日期、产品上线范围、芯片适配与 API 计划定价核对自 Moonshot AI 官方技术博客；权重未上架状态核对自 Hugging Face 官方组织目录。"
+  },
+  "sources": [
+    {
+      "title": "Moonshot AI 官方技术博客：Meet Kimi K3.2 Flash",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "date": "2026-12-22 发布；2026-12-28 核实"
+    },
+    {
+      "title": "Hugging Face moonshotai 官方组织目录（尚未上架 K3.2 Flash 权重）",
+      "url": "https://huggingface.co/moonshotai",
+      "date": "2026-12-28 核实"
+    }
+  ]
+}

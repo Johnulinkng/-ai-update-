@@ -1,0 +1,62 @@
+{
+  "id": "ling-3-3-flash",
+  "kind": "model-release",
+  "model": "Ling-3.3-flash",
+  "family": "Ling 3.3",
+  "vendor": "蚂蚁集团 / inclusionAI",
+  "eventDate": "2026-12-24",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-28",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本、图像与视频输入",
+    "文本输出"
+  ],
+  "previousModel": "Ling-3.2-flash",
+  "summary": "蚂蚁集团 inclusionAI 发布并开源原生多模态混合专家模型 Ling-3.3-flash，保持 560B 总参数、25B 激活参数与 100 万词元上下文，采用 MIT 许可开放 53 片 FP8 权重（约 566.68 GB）。同参数规模下，它在科研推理、多步自动化与长文档准确率上明显高于前代，并同步提供投机解码草稿模型 Ling-3.3-flash-dspark。",
+  "changes": [
+    "采用混合线性注意力 MoE 架构（72 层，含 63 层 KDA 与 9 层 CSA，512 个路由专家，每步激活 8 个路由专家与 1 个共享专家），支持文本、图像与视频输入及 1M 上下文。",
+    "模型卡报告 Artificial Analysis Intelligence Index v5.1.1 由前代的 30 升至 41；Terminal-Bench-Science 0.1 由 19.1% 升至 39.0%，HLE Diamond 由 18.5 升至 37.1，AutomationBench-AA 由 64.4 升至 78.7。",
+    "文档理解与事实可靠性提升：GDP.pdf 全部达标率由 24.8% 升至 38.0%；AA-Omniscience 幻觉率由 34.7% 降至 20.8%（降幅 40%），准确率由 31.8% 升至 34.0%。",
+    "同步开放 53 片 FP8 权重及配套投机解码草稿模型 inclusionAI/Ling-3.3-flash-dspark，SGLang 官方已提供 Day-0 镜像与部署配方。"
+  ],
+  "useCases": [
+    "在自有集群部署高性价比长上下文编程与多步 Agent 任务",
+    "结合文档、截图与视频进行复杂排障和专业资料分析",
+    "配合 DSpark 草稿模型降低高并发场景的推理延迟"
+  ],
+  "limits": [
+    "权重分片合计约 566.68 GB，SGLang 标准 1M 上下文配置示例需要 8 张 141 GB 级显卡（如 H200/B200）或 4 张 GB300，普通单卡无法直接运行。",
+    "MIT 许可覆盖开放权重与推理配置，未确认完整训练数据与训练流程公开。",
+    "部分 Agent 评测（如 SkillsBench 与 Toolathlon）中作者对题目说明、环境或评分细则作了修订，跨来源直接横向对比时需注意口径差异。"
+  ],
+  "comparison": {
+    "capability": "与同规模前代 Ling-3.2-flash 相比，Artificial Analysis 综合指数提升 11 分（30→41），科研终端任务与长文档达标率均大幅上涨，幻觉率下降 40%。上述数据来自模型卡与 AA 评测口径。",
+    "access": "已在百灵开放平台上线，同时在 Hugging Face 与 ModelScope 开放 53 片 FP8 权重与 DSpark 草稿模型，标注 MIT 许可，无门禁申请限制。",
+    "cost": "开放权重免费下载，自托管需承担 566.68 GB 权重的多卡硬件与运维成本；本轮未核实与前代同口径的新版 API 单价变动。",
+    "evidence": "架构参数、评测对比、修订口径与 SGLang 部署要求核对自 Hugging Face 官方模型卡，分片数量、体积与提交时间核对自官方仓库文件树与提交历史。"
+  },
+  "sources": [
+    {
+      "title": "Hugging Face 官方模型卡：inclusionAI/Ling-3.3-flash",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "date": "2026-12-24 创建；2026-12-28 核实"
+    },
+    {
+      "title": "Hugging Face 官方权重目录（53 片，约 566.68 GB）",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/tree/main",
+      "date": "2026-12-28 核实"
+    },
+    {
+      "title": "配套投机解码草稿模型：inclusionAI/Ling-3.3-flash-dspark",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark",
+      "date": "2026-12-24 创建；2026-12-28 核实"
+    },
+    {
+      "title": "百灵开放平台更新日志",
+      "url": "https://developer.ant-ling.com/zh-CN/docs/getting-started/changelog/",
+      "date": "2026-12-28 核实"
+    }
+  ]
+}
