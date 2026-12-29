@@ -1,0 +1,63 @@
+{
+  "id": "nvidia-nemotron-labs-dory2-0-4b",
+  "kind": "model-release",
+  "model": "NVIDIA-Nemotron-Labs-Dory2.0-4B",
+  "family": "Nemotron Labs Dory",
+  "vendor": "NVIDIA",
+  "eventDate": "2026-12-22",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-29",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "文本输入",
+    "文本输出"
+  ],
+  "previousModel": "单次循环模式（K=1）及传统非循环小参数推理模型",
+  "summary": "NVIDIA 于 12 月 22 日发布 4B 参数循环语言模型 Dory2.0-4B，并于 12 月 28 日补充上线 NVFP4-GGUF 量化格式。它采用混合门控 DeltaProduct（GDP）与注意力架构，可在推理时按请求调节共享层的循环次数（1 至 4 次），用同一份权重在算力与准确率之间动态取舍，并支持 OpenMDW-1.1 商用许可。",
+  "changes": [
+    "采用 14 层输入块 + 24 层共享循环块（单次请求可选循环 k=1～4 次）+ 14 层输出块的混合架构，总参数 4B，支持最长 256K 词元上下文与英语推理。",
+    "厂商在 NeMo Evaluator SDK 单次运行评测中报告：循环数从 K=1 升至 K=4 时，AIME25 从 74.8 升至 94.6，AIME26 从 72.8 升至 93.4，SWE-bench Verified 从 47.1 升至 65.5，长上下文 AA-LCR 从 57.0 升至 73.0。",
+    "增加潜空间循环后输出反而更短：K=2、3、4 相对 K=1 平均减少 34%、42% 和 44% 的输出词元；K=2 在 13 项基准中的 10 项上降低了“每解决一题”的总成本。",
+    "支持仅缓存末轮 KV（将注意力 KV 显存维持在 K=1 水平）与自投机解码（用 K=1 起草、高循环数验证），并开放 BF16、NVFP4、GGUF 及 12 月 28 日新增的 NVFP4-GGUF 权重。"
+  ],
+  "useCases": [
+    "在单卡或边缘设备上按任务难度动态切换循环档位（如日常用 K=2、难题升 K=4）",
+    "研究弹性潜空间循环（Elastic Latent Recurrence）与自投机解码的推理效率",
+    "对输出长度敏感、希望减少长思维链词元消耗的数学与代码推理场景"
+  ],
+  "limits": [
+    "模型卡标注支持语言为英语，未验证中文及其他多语言场景的推理表现。",
+    "所有基准分数均来自 NVIDIA 内部评测框架的厂商单次运行结果，尚无独立第三方同条件复现。",
+    "vLLM 官方主干尚未合并支持（PR vllm-project/vllm#69214 仍在评审中），当前部署需使用临时分支。",
+    "更高循环数并非在所有任务上都更省钱：K=4 仅在 13 项基准中的 6 项上低于 K=1 的单题解决成本，简单任务调高循环反而增加计算开销。"
+  ],
+  "comparison": {
+    "capability": "厂商评测显示，K=4 档位在 AIME25、AIME26、IMO-AnswerBench、τ³-Banking 和 AA-LCR 上高于同表对比的 Qwen3.5 4B/9B、Gemma4 12B/26B-A4B 及 Qwen3.6 35B-A3B，但在 GPQA 与 SWE-bench Verified 上仍低于 Qwen3.6 35B-A3B。以上为厂商单次运行数据，非独立榜单。",
+    "access": "Hugging Face 公开无门禁提供 BF16（2 片 safetensors）、NVFP4、GGUF 及 12 月 28 日上传的 NVFP4-GGUF 权重，采用 OpenMDW-1.1 许可，允许商业与非商业使用。",
+    "cost": "开放权重免费下载，4B 体积适合消费级或单张数据中心显卡自托管；推理成本随循环次数 K 动态变化，K=2 在多数评测中综合单题成本最低。",
+    "evidence": "发布日期（2026-12-22）、架构、基准表格、输出词元降幅、末轮 KV 缓存与 vLLM PR 状态核对自 NVIDIA 官方 HF 模型卡；仓库分片及 NVFP4-GGUF 创建时间（2026-12-28）核对自 Hugging Face API。"
+  },
+  "sources": [
+    {
+      "title": "Hugging Face 官方模型卡：nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "date": "2026-12-22 发布；2026-12-29 核实"
+    },
+    {
+      "title": "Hugging Face 官方量化仓库：nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF",
+      "date": "2026-12-28 创建；2026-12-29 核实"
+    },
+    {
+      "title": "NVIDIA 研究博客：Dory2.0 4B",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "date": "2026-12-22"
+    },
+    {
+      "title": "arXiv 论文：One Model to Loop Them All (2610.12582)",
+      "url": "https://arxiv.org/abs/2610.12582",
+      "date": "2026-10"
+    }
+  ]
+}
