@@ -1,0 +1,59 @@
+{
+  "id": "llada3-0-live",
+  "kind": "model-release",
+  "model": "LLaDA3.0-Live",
+  "family": "LLaDA3",
+  "vendor": "蚂蚁集团 / inclusionAI",
+  "eventDate": "2026-12-28",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-30",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "中英文流式语音输入",
+    "中英文流式语音与文本输出",
+    "异步工具/桌面代理委派"
+  ],
+  "previousModel": "LLaDA 系列（首个实时全双工语音版）",
+  "summary": "蚂蚁集团 inclusionAI、AntAfu 与 Venus 团队于 12 月 28 日发布并开源中英文实时全双工语音模型 LLaDA3.0-Live（技术报告 arXiv:2612.44721）。它采用“流式编码器 + 7.9B MoE（1.3B 激活）Thinker + 24 kHz 流式 Talker”架构，可边听边说、自然响应插话，并在对话同时异步委派后台搜索或桌面操作代理。官方报告其在 Artificial Analysis 对话动态基准获 94.3/100，中断停止延迟约 600 毫秒，推理代码与权重采用 Apache 2.0 许可。",
+  "changes": [
+    "统一因果时间线对齐感知、生成与后台委派：编码器每 400 毫秒将 16 kHz 单声道音频转为 5 个向量送入 7.9B MoE Thinker（单步激活 1.3B），支持倾听简短应答（如“嗯”）与随时打断。",
+    "Thinker 在同一主干上联合优化自回归与块扩散（block diffusion）目标实现自投机解码，官方报告自投机模式平均每次前向计算产出 2.63 个词元。",
+    "Talker 以 80 毫秒帧流式输出 24 kHz 语音，首帧延迟约 10 毫秒，支持音高、语速、响度、情绪、方言与副语言控制；支持接入 Agent-Venus 等后台桌面/搜索代理，对话中途可口头改单。",
+    "在 Hugging Face 与 ModelScope 公开完整双目录快照（thinker/、talker/ 与 router/），提供 Transformers 单卡演示与 SGLang 双卡并发部署方案。"
+  ],
+  "useCases": [
+    "需要低延迟自然打断的中英文实时语音助手与客服对话",
+    "边语音聊天边异步委派网页搜索或桌面操作（如结合 Agent-Venus 控制电脑）的交互式代理",
+    "单独部署 Talker 模块作为可控制情绪与韵律的 24 kHz 流式语音合成服务（支持 CPU 或单 GPU）"
+  ],
+  "limits": [
+    "模型卡明确提示可能听错人名与数字、读错词或在错误时机打断；在 6 项语音风格控制测试中，方言控制成功率最低（58.40%）。",
+    "仓库根目录不提供顶层 AutoModel，需分别加载 thinker/ 与 talker/ 并启用 trust_remote_code=True，官方提醒加载前须审阅自定义 Python 代码与依赖。",
+    "模型仅生成委派请求，应用侧必须自行接入工具执行器、校验工具参数并获得用户授权，且仅将校验后的口语文本送入 Talker。",
+    "现有基准分数（94.3/100、53.0% Pass@1、600 ms/990 ms 延迟）均来自作者技术报告与官方模型卡，且对比托管 API 时扣除了网络往返耗时，尚缺独立第三方同条件复现。"
+  ],
+  "comparison": {
+    "capability": "官方报告在 Artificial Analysis Conversational Dynamics 获 94.3/100；Full-Duplex-Bench v1.5 平均轮换 730 ms、打断停止 600 ms、恢复回复 990 ms；Full-Duplex-Bench v3 搭配 Qwen3.5-9B、DeepSeek4.1-Flash 或 Ling3.2-Flash 后端均达 53.0% Pass@1，作者称流式语音合成质量超过 GPT-Realtime-2。未见独立第三方统一口径复核。",
+    "access": "Hugging Face（inclusionAI/LLaDA3.0-Live，2026-12-28 创建、12-29 更新）与 ModelScope 均公开无门禁，含 thinker/、talker/、router/ 完整目录与 2 个 safetensors 权重文件；GitHub 开源推理代码与 cookbook。",
+    "cost": "推理代码与 Thinker 附带 Apache 2.0 许可，权重免费下载。官方硬件要求单张支持 BF16 的 CUDA GPU 即可运行 Thinker+Talker 演示，高并发场景推荐双卡（SGLang 方案）部署，未公布官方托管 API 定价。",
+    "evidence": "架构参数、基准分数、延迟口径、硬件要求、限制说明与 Apache 2.0 许可核对自 Hugging Face 官方模型卡（inclusionAI/LLaDA3.0-Live）、talker/README.md、LEGAL.md 与 arXiv:2612.44721 摘要。"
+  },
+  "sources": [
+    {
+      "title": "Hugging Face 官方模型卡：inclusionAI/LLaDA3.0-Live",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "date": "2026-12-28 发布；2026-12-29 更新；2026-12-30 核实"
+    },
+    {
+      "title": "arXiv 技术报告：LLaDA3.0-Live (2612.44721)",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "date": "2026-12-28 发布；2026-12-30 核实"
+    },
+    {
+      "title": "GitHub 官方推理仓库：inclusionAI/LLaDA3.0-Live",
+      "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
+      "date": "2026-12-28 发布；2026-12-30 核实"
+    }
+  ]
+}

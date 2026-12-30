@@ -1,0 +1,63 @@
+{
+  "id": "hydenovo-1-0",
+  "kind": "model-release",
+  "model": "HyDeNovo-1.0",
+  "family": "HyDeNovo",
+  "vendor": "腾讯混元（Hyra 团队）",
+  "eventDate": "2026-12-26",
+  "dateBasis": "发布日",
+  "checkedAt": "2026-12-30",
+  "eventType": "开放权重",
+  "availability": "公开可用",
+  "modalities": [
+    "分子环境与约束条件输入",
+    "蛋白质序列与全原子三维结构联合生成"
+  ],
+  "previousModel": "首个公开版本（1.0）",
+  "summary": "腾讯混元 Hyra 团队于 12 月 26 日在 GitHub（Tencent-Hunyuan/Hyra-results）公开通用生物分子设计模型 HyDeNovo-1.0 的代码、权重与 12 月 22 日署名的技术报告（28 日修订报告与评测输入说明）。模型核心参数约 4.71 亿（2.14 亿 PairFormer 流主干 + 2.57 亿 Bio-VA-VAE 全原子编解码器，另配 2,855 万参数 SiteHead-v1.5），在单一框架内联合生成蛋白质序列与全原子结构。厂商报告其 AlphaFold 3 计算基准覆盖 168 项条件中的 167 项，软件采用 MIT 许可，但尚无湿实验验证。",
+  "changes": [
+    "用“位置 + 紧凑残基身份与局部几何潜变量”统一表示氨基酸，以 PairFormer 流匹配主干（213.78M 参数）与 Bio-VA-VAE 全原子编解码器（257.17M 参数）联合生成序列与全原子坐标，打破“先画骨架再配序列”的两步管线。",
+    "引入适配流匹配的直接偏好优化（Flow-DPO）及跨 126 项任务的多模态偏好训练（MPT）：消融显示 MPT 将配体口袋 DISCO 通过率提升 4.1 个百分点，但催化支架通过率下降 2.1 个百分点。",
+    "在 168 项靶点条件、共 33,600 次 AlphaFold 3（AF3）计算评估中，167/168 项至少产出 1 个通过设计；蛋白界面任务中骨架输入通过率 32.0%、全原子输入 29.2%（对比 RFD4-Proteina High 的 19.3% 与 16.9%，Holm 校正 P=0.0038）。",
+    "通过 GitHub Release（tag: hydenovo-weights）公开 3 个 SafeTensors 权重文件（flow.safetensors 约 427.6 MB、bio_vavae.safetensors 约 1.03 GB、sitehead_v15_unified.safetensors 约 57.1 MB）及 SHA-256 校验清单。"
+  ],
+  "useCases": [
+    "计算结构生物学中的从头单链蛋白生成（评测覆盖 100～800 残基）",
+    "蛋白质-蛋白质界面、小分子配体结合口袋、催化支架与蛋白-DNA 结合伙伴的假设生成",
+    "结合 SiteHead-v1.5 支路进行功能位点预测与多约束生物分子设计研究"
+  ],
+  "limits": [
+    "所有结果均为 AF3 等计算预测指标，模型卡明确声明结构吻合不等于真实结合亲和力、选择性、催化活性或安全性，证据不足以用于临床或治疗决策。",
+    "性能分布不均：在纳米抗体（nanobody）面板中，160 次尝试无一通过严格联合标准（仅 5 个满足宽松标准）；双链 DNA 结合测试仅含 3 个双链体且单次通过率仅 2.0%～3.0%。",
+    "AF3 等预测器曾参与偏好训练信号，且部分跨预测器复核仅在已过 AF3 筛选的样本上进行，不构成对全部生成样本的独立无偏估计。",
+    "小分子严格标准（strict）下通过率 30.8% 略低于 RFD4-Proteina High 的 34.3%（Holm 校正 P=0.2114，未达显著性）；与对照方法虽尝试次数相同但计算开销不同。"
+  ],
+  "comparison": {
+    "capability": "厂商报告蛋白界面（骨架 +12.7pp、全原子 +12.3pp）与配体口袋 DISCO（+8.1pp）显著高于 RFD4-Proteina High；配体口袋严格标准（-3.5pp）与催化支架（+0.3pp）校正后无显著差异；单体 192 次设计通过率 70.3%。未见湿实验或独立第三方复现。",
+    "access": "代码、模型卡、评测 CSV、PDF 报告公开于 GitHub 仓库 Tencent-Hunyuan/Hyra-results（AI4Science/hydenovo 目录），权重通过同仓库 Release hydenovo-weights 匿名公开下载并附 SHA-256。",
+    "cost": "软件与文档采用 MIT 许可（含 BSD-3 许可的 RFD4-Proteina 第三方组件），全部权重总体积约 1.51 GB，单卡科研环境即可加载运行；无托管 API 收费说明。",
+    "evidence": "发布时间（12 月 22 日报告署名、12 月 26 日 GitHub 首次发布、12 月 28 日更新报告）、参数量、SafeTensors 字节数与 SHA-256、AF3 基准与配对统计、MIT 许可与纳米抗体局限均核对自官方 GitHub 仓库 README.md、MODEL_CARD.md、BENCHMARKS.md、docs/CHECKPOINTS.md、weights/download.sh 与 LICENSE。"
+  },
+  "sources": [
+    {
+      "title": "GitHub 官方目录：Tencent-Hunyuan/Hyra-results (AI4Science/hydenovo)",
+      "url": "https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hydenovo",
+      "date": "2026-12-26 发布；2026-12-28 更新；2026-12-30 核实"
+    },
+    {
+      "title": "HyDeNovo-1.0 模型卡（MODEL_CARD.md）",
+      "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/hydenovo/MODEL_CARD.md",
+      "date": "2026-12-26 发布；2026-12-30 核实"
+    },
+    {
+      "title": "HyDeNovo-1.0 基准与配对统计（BENCHMARKS.md）",
+      "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/hydenovo/BENCHMARKS.md",
+      "date": "2026-12-28 更新；2026-12-30 核实"
+    },
+    {
+      "title": "HyDeNovo-1.0 权重清单（docs/CHECKPOINTS.md）",
+      "url": "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/hydenovo/docs/CHECKPOINTS.md",
+      "date": "2026-12-26 发布；2026-12-30 核实"
+    }
+  ]
+}
