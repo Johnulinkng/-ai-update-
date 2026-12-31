@@ -1,0 +1,30 @@
+scripts/test-cloud.py
+  s_e254112028e51f::t_80742d4a899396 43-47,49-55
+  s_e254112028e51f::t_72ec0d19a5db21 48
+scripts/cloud.py
+  s_e254112028e51f::t_e1dd3b010a2759 17-19,99,102-105,107,109,216
+automation/daily.md
+  s_e254112028e51f::t_71cfc7925843f4 27-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "887d9007b71cebffc3ecf3f33fbb4b0b241e8876",
+  "prompts": {},
+  "sessions": {
+    "s_e254112028e51f": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "068c59bb-4a64-4c13-92af-cf573db3b2aa",
+        "model": "gemini-4-neon-medium"
+      },
+      "human_author": "Johnulinkng <169975907+Johnulinkng@users.noreply.github.com>"
+    }
+  },
+  "trace_turns": {
+    "t_71cfc7925843f4": 4,
+    "t_72ec0d19a5db21": 4,
+    "t_80742d4a899396": 4,
+    "t_e1dd3b010a2759": 4
+  }
+}
