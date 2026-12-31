@@ -14,9 +14,9 @@ TZ = dt.timezone(dt.timedelta(hours=8))
 TODAY = dt.datetime.now(TZ).date()
 CONTENT = Path('content')
 TOPICS = [
-    ('training','推理与后训练',r'后训练|推理能力|强化学习|蒸馏|reasoning|post.train|reinforcement|distill|reward'),
-    ('agents','智能体与软件工程',r'编程|智能体|软件工程|agent|coding|software|terminal'),
-    ('efficiency','开放模型与推理部署',r'开源|开放权重|部署|推理速度|量化|inference|efficien|quantiz|throughput|cache|sparse'),
+    ('training','推理与后训练',r'后训练|推理能力|强化学习|蒸馏|架构|注意力|预训练|reasoning|post.train|pre.train|reinforcement|distill|reward|attention|architecture|transformer|diffusion|moe|long.context'),
+    ('agents','智能体与软件工程',r'编程|智能体|软件工程|工具调用|记忆|编排|agent|coding|software|terminal|harness|mcp|tool.use|memory|orchestrat|workflow|sandbox'),
+    ('efficiency','开放模型与推理部署',r'部署|推理速度|量化|算子|显存|内核|inference|efficien|quantiz|throughput|cache|sparse|kernel|speculative|vllm|sglang|llama\.cpp'),
     ('world','多模态与机器人',r'视频|世界模型|多模态|语音|机器人|robot|speech|video|vision|multimodal|world model'),
     ('science','AI 科研',r'科学|科研|物理|材料|数学|science|scientific|physics|math|material'),
     ('eval','可靠性与评测',r'评测|可靠性|幻觉|benchmark|evaluat|hallucinat|reliab|verification'),
@@ -96,16 +96,17 @@ def candidates(day, feeds, vendors, prior):
                 name=x.get('id','')
                 if not re.fullmatch(r'[\w.-]+/[\w.-]+',name) or x.get('private') or x.get('gated'): continue
                 if not vendor['url'].startswith('https://huggingface.co/api/models?author='+name.split('/')[0]+'&'):continue
-                if norm(name.split('/')[1]) in known or name in prior or re.search('gguf|fp8|awq|gptq|int4|int8|mlx',name,re.I):continue
+                if norm(name.split('/')[1]) in known or name in prior or re.search('gguf|fp8|awq|gptq|int4|int8|mlx|ggml|bnb|lora|adapter|draft|dspark|distill|rerank|embed|avatar|tts|asr|abliterated|preview|quant',name,re.I):continue
                 offer(name,name,'https://huggingface.co/'+name,x.get('createdAt'),'card','',name)
     def priority(x):
-        t=x['title']
-        value={'card':6,'official':5,'paper':3,'code':3,'preview':0}[x['kind']]
-        return value+int(topic(t)!='models')+int(x['date']>=str(day-dt.timedelta(days=2)))
+        t=topic(x['title']+' '+x['body'][:300])
+        value={'paper':5,'official':5,'code':4,'card':2,'preview':0}[x['kind']]
+        bonus=2 if t in ('training','agents','efficiency') else int(t!='models')
+        return value+bonus+int(x['date']>=str(day-dt.timedelta(days=2)))
     ranked=sorted(pool.values(),key=priority,reverse=True)
-    # Reserve places for engineering and primary papers even during a release wave.
+    # Prioritize primary papers, agent/inference engineering, and official tech breakthroughs over generic model cards.
     result=[]
-    for kind in ['card','official','paper','code','preview',None]:
+    for kind in ['paper','code','official','card','preview',None]:
         for x in ranked:
             if len(result)>=20:break
             if x not in result and (not kind or x['kind']==kind):
@@ -212,6 +213,7 @@ def daily(day,preview=False):
     print('Candidates',len(pool),day,flush=True)
     for x in pool:
         kind=x['kind']
+        if kind=='card' and any(i['label']==LABELS['card'] for i in items):continue
         if sum(i['label']==LABELS[kind] for i in items)>=2:continue
         try:
             body=original(x,day)

@@ -40,6 +40,19 @@ class TestCloud(unittest.TestCase):
         report=c.read(c.CONTENT/'reports/monthly-2026-12.json')
         self.assertEqual(report['dimensions'][0]['evidence'][0]['url'],pool[0]['url'])
         self.assertEqual(c.missing(),[c.TODAY])
+    def test_prioritize_tech_over_cards(self):
+        feeds=[
+            dict(source='hf-2027-01-01',items=[dict(id='2701.00002',publishedAt='2027-01-01T00:00:00Z',title='Sparse attention architecture for long-context agents')]),
+            dict(source='github:langchain-ai/langgraph',items=[dict(tag='v2.0.0',url='https://github.com/langchain-ai/langgraph/releases/tag/v2.0.0',publishedAt='2027-01-01T00:00:00Z',prerelease=False,body='New agent memory harness')]),
+        ]
+        vendors=[dict(name='hf-acme',url='https://huggingface.co/api/models?author=acme&sort=lastModified',models=[
+            dict(id='acme/Model-Preview',createdAt='2027-01-01T00:00:00Z'),
+            dict(id='acme/Model-Avatar',createdAt='2027-01-01T00:00:00Z'),
+            dict(id='acme/Model-Base',createdAt='2027-01-01T00:00:00Z'),
+        ])]
+        pool=c.candidates(c.TODAY,feeds,vendors,'')
+        self.assertEqual([x['kind'] for x in pool],['paper','code','card'])
+        self.assertEqual(pool[2]['title'],'acme/Model-Base')
 
 if __name__=='__main__':
     unittest.main()
